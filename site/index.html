@@ -39,7 +39,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .btn:hover{background:var(--plat)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(230,234,240,.4)}
 .btn.ghost:hover{border-color:var(--ink)}
-@media(max-width:760px){.nav nav{display:none}.nav .btn{margin-left:auto}.nav .logo svg{height:30px}}
+/* 3D switch in the nav, and the note that explains the still version */
+.mo{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 11px;border-radius:99px;border:1px solid rgba(230,234,240,.3);background:rgba(6,15,32,.4);color:var(--ink);font:700 14px/1 Manrope,system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:border-color .2s}
+.mo[hidden]{display:none}
+.mo:hover{border-color:var(--ink)}
+.mo-sw{position:relative;flex:none;width:32px;height:18px;border-radius:99px;background:rgba(230,234,240,.24);transition:background .2s}
+.mo-sw::after{content:'';position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:var(--ink);transition:transform .2s}
+.mo[aria-pressed=true] .mo-sw{background:var(--blue)}
+.mo[aria-pressed=true] .mo-sw::after{transform:translateX(14px)}
+.mo[data-state=nogl]{opacity:.65}
+.mo-tip{position:fixed;z-index:31;left:50%;bottom:16px;transform:translateX(-50%);width:min(600px,calc(100% - 24px));display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;padding:12px 10px 12px 18px;border-radius:16px;background:rgba(10,24,48,.97);border:1px solid rgba(230,234,240,.24);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:14px;line-height:1.45}
+.mo-tip[hidden]{display:none}
+.mo-tip p{flex:1 1 240px}
+.mo-tip .btn{min-height:40px;padding:0 18px;font-size:14px}
+.mo-tip .btn[hidden]{display:none}
+.mo-x{flex:none;width:40px;height:40px;margin-left:auto;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
+.mo-x:hover{color:var(--ink);background:rgba(230,234,240,.1)}
+@media(max-width:760px){.nav{gap:10px}.nav nav{display:none}.mo{margin-left:auto;padding:0 12px 0 10px}.mo[hidden]+.btn{margin-left:auto}.mo-l2{display:none}.nav .logo svg{height:30px}}
 
 /* the 3D layer sits behind every scene once html.live is on (WebGL works and motion is welcome) */
 .gl-layer{display:none}
@@ -207,6 +223,10 @@ html.live .vplates{display:block;position:absolute;inset:0;z-index:2;pointer-eve
 .ph img{display:block;width:min(420px,78vw);height:auto;border-radius:6px}
 .ph.tall img{width:min(290px,64vw)}
 .mi figcaption{font-size:13px;color:var(--muted);margin-top:9px;padding-left:2px}
+.mi.vid figcaption{display:flex;flex-direction:column;align-items:center;gap:9px;padding:0}
+.wlink{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 16px 0 13px;border-radius:99px;border:1px solid rgba(230,234,240,.4);background:rgba(10,24,48,.55);color:var(--ink);font:700 14px/1 Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s}
+.wlink:hover{background:rgba(244,246,250,.16);border-color:var(--ink)}
+.wlink svg{width:16px;height:16px;flex:none}
 .facet{width:min(250px,60vw);aspect-ratio:544/960;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%);background:linear-gradient(160deg,#dfe7f2,#7f8ea6);padding:2px}
 .facet video{display:block;width:100%;height:100%;object-fit:cover;clip-path:polygon(50% 0,100% 12%,100% 88%,50% 100%,0 88%,0 12%);background:#000}
 .clients{margin-top:40px}
@@ -267,6 +287,18 @@ html.live .flogo.open{display:block}
 .book .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
 .book h2{font-size:clamp(40px,5vw,52px)}
 .book .lead{font-size:18px;color:#3B4A60;max-width:46ch}
+/* hear her speak: the two full video stories, with sound, above the booking form */
+.watch{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,56px);align-items:center;padding-bottom:clamp(56px,8vw,96px);margin-bottom:clamp(56px,8vw,96px);border-bottom:1px solid #C9CFD8;scroll-margin-top:80px}
+.book .kicker{color:#4A5A72}
+.watch h2{font-size:clamp(40px,5vw,52px)}
+.watch .lead{margin-top:16px}
+.watch-grid{display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2vw,24px)}
+.wv{margin:0;flex:0 1 300px}
+.wv video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:14px;background:#0A1830;box-shadow:0 24px 50px rgba(10,24,48,.28)}
+.wv figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px;color:#3B4A60}
+.wv figcaption b{color:var(--navy)}
+@media(max-width:900px){.watch{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.watch-grid{flex-direction:column;align-items:center}.wv{flex-basis:auto;width:min(100%,320px)}}
 .book-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,56px);align-items:start;margin-top:40px}
 .services{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #C9CFD8}
 .services li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:22px 18px 22px 0;border-bottom:1px solid #C9CFD8}
@@ -301,6 +333,14 @@ footer .logo svg{display:block;height:48px;width:auto}
 .social svg{width:16px;height:16px}
 footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 </style>
+<script>
+// 3D runs unless this device asks for reduced motion; a visitor's own choice from the 3D switch overrides that
+(function () {
+  var pref = null; try { pref = localStorage.getItem('ds-motion'); } catch (e) {}
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.DS_MOTION = { reduce: reduce, pref: pref, want: pref ? pref === 'on' : !reduce };
+})();
+</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
@@ -344,9 +384,15 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 </svg>
 <header class="nav">
   <a class="logo" href="#story" aria-label="Doric Sithole, home"><svg viewBox="0 0 473.22 124"><use href="#logo-h"></use></svg></a>
-  <nav aria-label="Main"><a href="#who">About</a><a href="#ventures">Ventures</a><a href="#milestones">Milestones</a><a href="#follow">Follow</a></nav>
+  <nav aria-label="Main"><a href="#who">About</a><a href="#ventures">Ventures</a><a href="#milestones">Milestones</a><a href="#watch">Watch</a><a href="#follow">Follow</a></nav>
+  <button class="mo" type="button" aria-label="3D motion" aria-pressed="false" hidden><span class="mo-sw" aria-hidden="true"></span><span class="mo-l" aria-hidden="true">3D<span class="mo-l2"> motion</span></span></button>
   <a class="btn" href="#book">Book Doric</a>
 </header>
+<div class="mo-tip" role="region" aria-label="About the 3D version" hidden>
+  <p class="mo-msg"></p>
+  <button class="btn mo-on" type="button">Turn on 3D</button>
+  <button class="mo-x" type="button" aria-label="Close this note">&times;</button>
+</div>
 
 <div class="gl-layer" aria-hidden="true"><canvas id="gl"></canvas></div>
 
@@ -476,11 +522,11 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
       <article class="mi card" data-d="0"><p class="yr">2020</p><h3>Blue Diamond Communications</h3><p>In October she founded her own communications company and became its Managing Director.</p></article>
       <figure class="mi ph" data-d=".7" style="--y:-15vh"><img src="event-panel.webp" alt="Doric Sithole, microphone in hand, in conversation at a launch event" width="960" height="640" loading="lazy"><figcaption>At a launch event</figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2020</p><h3>Diamond Women Africa goes live</h3><p>An online community for dialogue about authenticity, purpose and leadership, with women from 16 African countries.</p></article>
-      <figure class="mi vid" data-d=".35" style="--y:7vh"><div class="facet"><video data-auto muted loop playsinline preload="none" poster="story-1.webp" width="544" height="960" aria-label="Doric Sithole speaking at a podcast microphone"><source src="story-1.mp4" type="video/mp4"></video></div><figcaption>From her video stories</figcaption></figure>
+      <figure class="mi vid" data-d=".35" style="--y:1vh"><div class="facet"><video data-auto muted loop playsinline preload="none" poster="story-1.webp" width="544" height="960" aria-label="Doric Sithole speaking at a podcast microphone"><source src="story-1.mp4" type="video/mp4"></video></div><figcaption>From her video stories<a class="wlink" href="#watch-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Watch with sound</a></figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2021</p><h3>Dream It Possible</h3><p>The DWA conference, themed ‘Unearth the Diamond Within’, helped women discover their authentic selves and thrive in their careers, business and life.</p></article>
       <figure class="mi ph tall" data-d=".7" style="--y:10vh"><img src="event-red-carpet.webp" alt="Doric Sithole and a guest on the red carpet at a launch event" width="640" height="960" loading="lazy"><figcaption>Launch event</figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2023</p><h3>#UnlockWomen</h3><p>Co-created with Khanya Sosibo and hosted by Doric: a podcast on financial freedom for women, sponsored by African Bank with Mail &amp; Guardian for 2 seasons and 15 episodes.</p></article>
-      <figure class="mi vid" data-d=".35" style="--y:-7vh"><div class="facet"><video data-auto muted loop playsinline preload="none" poster="story-2.webp" width="544" height="960" aria-label="Doric Sithole talking to camera at a podcast microphone"><source src="story-2.mp4" type="video/mp4"></video></div><figcaption>From her video stories</figcaption></figure>
+      <figure class="mi vid" data-d=".35" style="--y:-7vh"><div class="facet"><video data-auto muted loop playsinline preload="none" poster="story-2.webp" width="544" height="960" aria-label="Doric Sithole talking to camera at a podcast microphone"><source src="story-2.mp4" type="video/mp4"></video></div><figcaption>From her video stories<a class="wlink" href="#watch-2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Watch with sound</a></figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2024</p><h3>54Collective Accelerator</h3><p>One of 20 business coaches in South Africa chosen for the Mastercard Foundation programme. She coached 10 of its 201 businesses over 12 weeks, judged Pitch Day and ran a sales, marketing and branding workshop.</p></article>
       <article class="mi card" data-d="0"><p class="yr">Next</p><h3>Bring Doric to your stage</h3><p>Keynotes, coaching, personal branding and training.</p><a class="btn" href="#book">Book Doric</a></article>
     </div>
@@ -522,6 +568,17 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 
 <section class="book" id="book">
   <div class="wrap">
+    <div class="watch" id="watch">
+      <div class="watch-head">
+        <p class="kicker">In her own words</p>
+        <h2>Hear Doric speak</h2>
+        <p class="lead">Two of her video stories, in full. Press play for sound.</p>
+      </div>
+      <div class="watch-grid">
+        <figure class="wv"><video id="watch-1" controls playsinline preload="none" poster="story-1.webp" width="540" height="960" aria-label="Doric Sithole video story, 3 minutes 50 seconds"><source src="doric-story-1.mp4" type="video/mp4"></video><figcaption><b>Video story</b><span>3:50</span></figcaption></figure>
+        <figure class="wv"><video id="watch-2" controls playsinline preload="none" poster="story-2.webp" width="540" height="960" aria-label="Doric Sithole video story, 43 seconds"><source src="doric-story-2.mp4" type="video/mp4"></video><figcaption><b>Video story</b><span>0:43</span></figcaption></figure>
+      </div>
+    </div>
     <div class="head">
       <h2>Book Doric</h2>
       <p class="lead">Keynotes, coaching and training for leaders, teams, and women ready to shine.</p>
@@ -566,6 +623,63 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
   </div>
 </footer>
 
+<script>
+// the 3D switch, and the note that explains the still version; plain script so it works even if the 3D code can't load
+(function () {
+  var M = window.DS_MOTION, btn = document.querySelector('.mo'), tip = document.querySelector('.mo-tip');
+  var msg = tip.querySelector('.mo-msg'), on = tip.querySelector('.mo-on'), x = tip.querySelector('.mo-x');
+  var ids = ['story', 'who', 'principles', 'ventures', 'milestones', 'proof', 'book', 'follow'], settled = false;
+  var NOGL = "This browser can't show the 3D version, so you're seeing the still one. Turning on hardware acceleration, or opening the site in another browser, usually fixes it.";
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  // reload into the chosen mode at the section the visitor was reading
+  function reloadInto(mode) {
+    store('ds-motion', mode);
+    var at = 'story';
+    for (var i = 0; i < ids.length; i++) { var el = document.getElementById(ids[i]); if (el && el.getBoundingClientRect().top < innerHeight / 2) at = ids[i]; }
+    try { sessionStorage.setItem('ds-at', at); } catch (e) {}
+    history.scrollRestoration = 'manual';
+    location.reload();
+  }
+  function showTip(text, offer, force) {
+    var closed = false; try { closed = localStorage.getItem('ds-motion-tip') === 'closed'; } catch (e) {}
+    if (closed && !force) return;
+    msg.textContent = text; on.hidden = !offer; tip.hidden = false;
+  }
+  function settle(state) {
+    if (settled) return; settled = true;
+    btn.hidden = false; btn.dataset.state = state;
+    btn.setAttribute('aria-pressed', String(state === 'live'));
+    btn.title = state === 'live' ? 'Switch to the still version' : state === 'off' ? 'Turn on the 3D version' : '3D is not available in this browser';
+    if (state === 'off' && M.reduce && !M.pref) showTip('Your device is set to reduce motion, so this is the still version of the site.', true);
+    if (state === 'nogl') showTip(NOGL, false);
+    var at = null; try { at = sessionStorage.getItem('ds-at'); sessionStorage.removeItem('ds-at'); } catch (e) {}
+    if (at) requestAnimationFrame(function () { var el = document.getElementById(at); if (el && at !== 'story') el.scrollIntoView(); history.scrollRestoration = 'auto'; });
+  }
+  btn.addEventListener('click', function () {
+    var s = btn.dataset.state;
+    if (s === 'live') reloadInto('off'); else if (s === 'off') reloadInto('on'); else showTip(NOGL, false, true);
+  });
+  on.addEventListener('click', function () { reloadInto('on'); });
+  x.addEventListener('click', function () { tip.hidden = true; store('ds-motion-tip', 'closed'); btn.focus(); });
+  addEventListener('ds-motion', function (e) { settle(e.detail); });
+  if (window.DS_GL) settle(window.DS_GL);
+  // if the 3D code never reports (blocked or unsupported), treat it as unavailable
+  addEventListener('load', function () { setTimeout(function () { settle(window.DS_GL || 'nogl'); }, 1500); });
+
+  // full videos with sound: one plays at a time, and each "Watch with sound" link jumps to its video and starts it
+  var full = [].slice.call(document.querySelectorAll('.wv video'));
+  full.forEach(function (v) { v.addEventListener('play', function () { full.forEach(function (o) { if (o !== v) o.pause(); }); }); });
+  [].forEach.call(document.querySelectorAll('.wlink'), function (a) {
+    a.addEventListener('click', function (e) {
+      var v = document.getElementById(a.getAttribute('href').slice(1)); if (!v) return;
+      e.preventDefault();
+      v.scrollIntoView({ block: 'center' }); v.focus({ preventScroll: true });
+      v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  });
+})();
+</script>
+
 <script type="module">
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -574,15 +688,15 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 {
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduce = !window.DS_MOTION.want;
 
-// story clips play while they are on screen; under reduced motion they wait for a click
+// the short silent clips in Milestones loop while on screen; in the still version they show their poster,
+// and their "Watch with sound" links lead to the full videos
 const vids = [...document.querySelectorAll('video[data-auto]')];
-if (reduce || !('IntersectionObserver' in window)) vids.forEach((v) => (v.controls = true));
-else {
+if (!reduce && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
-    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => (v.controls = true)); } else v.pause();
+    if (e.isIntersecting) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause();
   }), { threshold: .4 });
   vids.forEach((v) => io.observe(v));
 }
@@ -596,12 +710,20 @@ addEventListener('scroll', navSolid, { passive: true }); navSolid();
 const form = document.querySelector('.enquiry');
 form.addEventListener('submit', (e) => { e.preventDefault(); const n = form.querySelector('.sent-note'); n.hidden = false; n.focus(); });
 
+// 3D when it's wanted and WebGL starts; the 3D switch hears which way it went ('live', 'off' or 'nogl')
 const canvas = document.getElementById('gl');
-let renderer = null;
+let state = 'off';
 if (!reduce) {
+  let renderer = null;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); } catch (e) { renderer = null; }
+  state = 'nogl';
+  if (renderer) {
+    try { start(renderer); state = 'live'; }
+    catch (e) { console.error(e); document.documentElement.classList.remove('live'); renderer.dispose(); }
+  }
 }
-if (renderer) start(renderer);
+window.DS_GL = state;
+dispatchEvent(new CustomEvent('ds-motion', { detail: state }));
 
 function start(renderer) {
   const root = document.documentElement;
