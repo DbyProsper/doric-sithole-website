@@ -4,13 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doric Sithole · Unearth the Diamond Within</title>
-<meta name="description" content="Doric Sithole: communications coach, keynote speaker and personal brand strategist. Founder of Blue Diamond Communications, the Diamond Women Alliance and The Diamond Touch. Book a keynote, coaching or training.">
-<meta name="theme-color" content="#0A1830">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Doric Sithole · Unearth the Diamond Within">
-<meta property="og:description" content="Doric Sithole: communications coach, keynote speaker and personal brand strategist. Founder of Blue Diamond Communications, the Diamond Women Alliance and The Diamond Touch. Book a keynote, coaching or training.">
-<meta name="twitter:card" content="summary">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="A scroll-driven 3D personal website prototype for a communications coach and speaker. A rough stone is cut into a glowing diamond that reveals her portrait, then the gem turns through who she is, five principle cards orbit it, three smaller gems for her ventures orbit her, a sideways timeline carries photos and short video clips, and the diamond settles into her logo beside testimonials and a booking form. Navy, silver and white with serif headlines, like an interactive portfolio or brand landing page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -133,14 +127,17 @@ html.live .scene>.pin{position:sticky;top:0;width:auto;height:100vh;margin:0;ove
 html.live .s4{height:330vh}
 html.live .s4>.pin{display:block}
 html.live .s4-photo{display:none}
-html.live .s4-txt{position:absolute;z-index:3;left:var(--gx);top:50%;transform:translateY(-50%);width:min(520px,42vw)}
+/* the steps take turns on the left and right while the gem swings across (positions set by the script) */
+html.live .s4-txt{position:absolute;z-index:3;left:var(--gx);right:var(--gx);top:50%;transform:translateY(-50%)}
+html.live .s4-txt .kicker,html.live .step{width:min(520px,42vw)}
+html.live .s4-txt .kicker,html.live .step,html.live .s4 .dots{will-change:opacity,translate}
 html.live .steps{gap:0}
-html.live .step{grid-area:1/1}
-html.live .step .ln{opacity:0;transform:translateY(.7em);transition:opacity .3s ease,transform .4s ease}
-html.live .step.on .ln{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*75ms),transform .85s cubic-bezier(.2,.75,.2,1) calc(var(--i)*75ms)}
+html.live .step{grid-area:1/1;opacity:0}
+html.live .step .ln{opacity:0;will-change:opacity,transform}
 html.live .dots{display:flex;gap:12px;margin-top:30px}
 @media(max-width:760px){
   html.live .s4-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  html.live .s4-txt .kicker,html.live .step{width:auto}
   html.live .step h2{font-size:30px}
   html.live .step p:not(.num){font-size:16px}
   html.live .dots{margin-top:20px}
@@ -185,7 +182,7 @@ html.live .pc.open p{max-height:7em;opacity:1;margin-top:8px;transition:max-heig
 .vvid{display:block;width:100%;height:auto;margin-bottom:20px;border-radius:8px;background:#000}
 .vplates{display:none}
 html.live .s6{height:340vh}
-html.live .s6-txt{position:absolute;z-index:3;left:var(--gx);top:50%;transform:translateY(-50%);width:min(460px,37vw)}
+html.live .s6-txt{position:absolute;z-index:3;left:var(--gx);top:50%;transform:translateY(-50%);width:min(460px,37vw);will-change:opacity,translate}
 html.live .vtabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
 .vtabs button{min-height:40px;padding:0 15px;border-radius:99px;border:1px solid rgba(230,234,240,.35);background:rgba(6,15,32,.35);color:var(--ink);font:700 14px/1 Manrope,system-ui,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
 .vtabs button:hover{border-color:var(--ink)}
@@ -272,8 +269,14 @@ html.live .cl-row>*{flex:none}
 html.live .s8{height:330vh}
 html.live .s8-k{position:absolute;z-index:3;left:0;right:0;top:clamp(84px,13vh,128px);margin:0;text-align:center}
 html.live .quotes{position:absolute;z-index:3;left:50%;top:53%;width:min(800px,100% - 40px);transform:translateX(-50%);margin:0;gap:0;grid-template-columns:minmax(0,1fr)}
-html.live .q{grid-area:1/1;padding:0;background:none;text-align:center;opacity:0;will-change:opacity,transform}
+html.live .q{grid-area:1/1;padding:0;background:none;text-align:center;opacity:0;will-change:opacity,translate}
 html.live .q blockquote{font-size:clamp(20px,1.9vw,26px);line-height:1.4;text-wrap:balance}
+/* on wider screens each quote sits on one side, opposite the gem, and they take turns */
+@media(min-width:761px){
+  html.live .quotes{left:var(--gx);right:var(--gx);width:auto;top:50%;transform:translateY(-50%)}
+  html.live .q{width:min(540px,42vw);text-align:left}
+  html.live .q blockquote{font-size:clamp(19px,1.65vw,24px)}
+}
 html.live .finale{position:absolute;z-index:3;inset:0;margin:0;justify-content:center;opacity:0;visibility:hidden}
 html.live .flogo.full{display:none}
 html.live .flogo.open{display:block}
@@ -739,13 +742,14 @@ function start(renderer) {
   const secs = ['#story', '#who', '#principles', '#ventures', '#milestones', '#proof', '#book'].map($);
   const M = secs.map(() => ({ top: 0, h: 1 })), S = secs.map(() => ({ enter: 0, prog: 0, pin: 0 })), Wt = new Float32Array(secs.length);
   const caps = $$('.cap'), rail = $$('.rail span'), cue = $('.cue'), flash = $('.flash'), art = $('.art'), portrait = $('.portrait');
-  const steps = $$('.step'), sdots = $$('.s4 .dots i');
+  const steps = $$('.step'), sdots = $$('.s4 .dots i'), s4txt = $('.s4-txt'), kick4 = $('#who-k'), dots4 = $('.s4 .dots');
+  let lines4 = [];
   const cards = $$('.pc');
-  const vtabs = $$('.vtabs button'), vps = $$('.vp'), plates = $$('.vplate');
+  const vtabs = $$('.vtabs button'), vps = $$('.vp'), plates = $$('.vplate'), s6txt = $('.s6-txt');
   // the Blue Diamond plate is the logo-reveal clip: it plays from the start each time that venture comes forward
   const pv = plates[0].querySelector('video'); let pvOn = false;
   const track = $('.track'), items = $$('.mi'), s7head = $('.s7-head'), band = $('.cl-row');
-  const s8k = $('.s8-k'), quotes = $$('.q'), finale = $('.finale'), flogo = $('.flogo.open');
+  const s8k = $('.s8-k'), qbox = $('.quotes'), quotes = $$('.q'), finale = $('.finale'), flogo = $('.flogo.open');
 
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const seg = (p, a, b) => clamp((p - a) / (b - a));
@@ -753,6 +757,17 @@ function start(renderer) {
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   const smooth = (t) => t * t * (3 - 2 * t);
   const stair = (x) => { const f = Math.floor(x); return f + ease(clamp((x - f - .15) / .7)); }; // a short dwell on each whole step
+  // the swing used by every scene with steps. st runs 0..n-1; xs are the gem's resting places, one per step.
+  // Between two steps the gem crosses the centre (x = 0) halfway, and pulse is 1 there and 0 at the ends.
+  const swing = (st, xs) => { const i = Math.min(xs.length - 2, Math.max(0, Math.floor(st))), f = clamp(st - i), a = xs[i], b = xs[i + 1];
+    return { x: (1 - f) ** 2 * a - f * (1 - f) * (a + b) + f * f * b, pulse: Math.sin(Math.PI * f) }; };
+  // crossfade for item i: the outgoing one is gone .65 of the way to the next step, and the incoming one starts at .35, so they overlap
+  const beat = (st, i) => { const d = st - i; return d >= 0 ? 1 - smooth(clamp(d / .65)) : smooth(clamp((d + .65) / .65)); };
+  // a block that has to change sides (a heading, the venture tabs) fades out halfway and comes back on the other side
+  const hop = (st) => 1 - smooth(clamp((Math.abs(st - Math.round(st)) - .04) / .44));
+  // text on side 0 (left) or 1 (right): it slides out toward its own side and comes in from it
+  const place = (el, op, side, shift) => { el.style.opacity = op.toFixed(3); el.style.visibility = op > .01 ? 'visible' : 'hidden';
+    el.style.translate = `${(side * shift + (side ? 1 : -1) * (1 - op) * 56).toFixed(1)}px 0`; };
   const TAU = Math.PI * 2, TAN = Math.tan(THREE.MathUtils.degToRad(17.5));
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -911,6 +926,7 @@ function start(renderer) {
 
   // ---- layout per screen shape (world units on the z = 0 plane) ----
   let L = {}, W = 1, H = 1, travel = 0, bandTravel = 0, splitW = 0;
+  let s4shift = 0, s6shift = 0, s8shift = 0; // how far text moves to reach the right-hand side (0 on phones)
   const itemC = [];
   const W2 = (px, py, d = L.camZ) => { const vh = 2 * d * TAN; return [(px / W - .5) * vh * W / H, (.5 - py / H) * vh]; };
   // render resolution; lowered a step at a time if the computer can't keep the frame rate up (see frame)
@@ -936,8 +952,8 @@ function start(renderer) {
       L.vh6 = vh6;
       if (mob) { const ph = vh6 * .46; L.s6 = { px: vw6 * .16, ph, pb: vh6 * .5 - vh6 * .58, ox: vw6 * .16, oy: vh6 * .5 - vh6 * .38, orx: vw6 * .3, orz: .8, vs: .2, f: W2(W * .24, H * .36, d6) }; }
       else { const ph = vh6 * .86; L.s6 = { px: vw6 * .23, ph, pb: -vh6 / 2, ox: vw6 * .23, oy: -vh6 * .05, orx: 1.55, orz: 1, vs: .26, f: W2(W * .52, H * .64, d6) }; } }
-    // 8: gem above the quotes, later inside the logo
-    L.s8 = mob ? { x: 0, y: vh * .23, s: Math.min(.5, vw * .17) } : { x: 0, y: vh * .19, s: .5 };
+    // 8: gem beside the quote (above it on phones), later inside the logo
+    L.s8 = mob ? { x: 0, y: vh * .23, s: Math.min(.5, vw * .17) } : { x: vw * .21, y: -vh * .01, s: .62 };
     // the orbit line for 5
     const p = []; for (let i = 0; i < 160; i++) { const t = i / 160 * TAU; p.push(L.s5.rx * Math.sin(t), -Math.cos(t) * L.s5.tilt, L.s5.rz * Math.cos(t)); }
     ring.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ring.geometry.computeBoundingSphere();
@@ -957,6 +973,7 @@ function start(renderer) {
         lines.forEach((ws) => { const l = document.createElement('span'); l.className = 'ln'; l.style.setProperty('--i', n++); l.textContent = ws.join('').trim(); el.append(l); });
       });
     });
+    lines4 = steps.map((st) => [...st.querySelectorAll('.ln')]);
   }
 
   function measure() {
@@ -972,6 +989,9 @@ function start(renderer) {
     const [lx, ly] = W2(fr.left + fr.width * (197.3 / 380.49), fr.top - pr.top + fr.height * (33 / 217.85));
     const [lw] = W2(W / 2 + fr.width * (76.9 / 380.49), 0);
     Object.assign(L.s8, { lx, ly, ls: lw / 1.97 });
+    s4shift = L.mob ? 0 : Math.max(0, s4txt.clientWidth - steps[0].offsetWidth);
+    s6shift = L.mob ? 0 : Math.max(0, W - 2 * s6txt.offsetLeft - s6txt.offsetWidth);
+    s8shift = L.mob ? 0 : Math.max(0, qbox.clientWidth - quotes[0].offsetWidth);
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); M[i].top = r.top + scrollY; M[i].h = r.height; });
   }
   function resize() { layout(); splitLines(); measure(); }
@@ -1006,6 +1026,10 @@ function start(renderer) {
   const ptW = (pin, vh = L.vh) => -pin / H * vh;
   const s4x = (p) => clamp(p * 2.6 - .3, 0, 2), s5x = (p) => clamp(p * 4.6 - .3, 0, 4), s6x = (p) => clamp(p * 2.6 - .3, 0, 2);
   const venW = (p) => { const sel = stair(s6x(p)); return [0, 1, 2].map((i) => ease(clamp(1 - Math.abs(sel - i) * 1.6))); };
+  // 6: her portrait and the venture gems swing sides (1 = right, -1 = left) opposite the text, crossing the centre between ventures
+  const venK = (p) => swing(stair(s6x(p)), [1, -1, 1]);
+  // 8: 0..2 through the three quotes
+  const s8q = (p) => ease(seg(p, .14, .34)) + ease(seg(p, .4, .6));
   let spin = 0, lastVen = -1;
   // 1-3: the stone swings between the lines. Right for the first, through the centre (larger) to the left for the second,
   // then back through the centre to the right for the third; on phones it dips toward the middle and grows instead.
@@ -1020,18 +1044,25 @@ function start(renderer) {
       return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .04, h.rev),
         spin: .55 * (1 - h.rev) + .06, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - .35 * h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.6 + h.burst * 1.4,
         bloom: .3 + h.burst * .35 + h.rev * .1, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
-    (p, pin) => { const a = L.s4, st = stair(s4x(p)), why = ease(clamp(st - 1)), f = st - Math.floor(st), turn = f > 0 ? Math.sin(f * Math.PI) : 0;
-      return base({ gx: lerp(a.x, a.ax, why), gy: lerp(a.y, a.ay, why) + ptW(pin), gz: why * .35, gs: lerp(a.s, a.as, why), grx: lerp(.42, .3, why), rot: st * TAU / 3, spin: .05,
-        edge: .5, tw: .7 + turn * .3, env: 1.7 + turn * 1.3, bloom: .32 + turn * .1, bx: L.mob ? .5 : .7, by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
-    (p, pin) => { const a = L.s5;
-      return base({ gx: a.x, gy: a.y + ptW(pin), gs: a.s, grx: .3, rot: stair(s5x(p)) * TAU / 10, spin: .12, edge: .4, tw: .85, env: 1.8, bloom: .34, bx: .5, by: .5, tr: .3, tg: .4, tb: 1, ta: .06, dust: .55 }); },
-    (p, pin) => { const a = L.s6, w = venW(p), sw = w[0] + w[1] + w[2] || 1, t = [0, 0, 0];
+    // 4: the gem swings right, through the centre (larger) to the left, then back through the centre to settle on the photo frame's corner;
+    // the steps take the other side each time. On phones it dips toward the middle and grows instead.
+    (p, pin) => { const a = L.s4, st = stair(s4x(p)), sw = swing(st, [a.x, -a.x, a.ax]), pulse = sw.pulse, land = smooth(seg(st, 1.5, 2)), gx = sw.x;
+      return base({ gx, gy: lerp(a.y, a.ay, land) - (L.mob ? a.y * .3 * pulse : 0) + ptW(pin), gz: land * .35, gs: lerp(a.s, a.as, land) * (1 + (L.mob ? .12 : .3) * pulse),
+        grx: lerp(.42, .3, land), rot: st * TAU / 3, spin: .05, edge: .5, tw: .7 + pulse * .3, env: 1.7 + pulse * 1.3, bloom: .32 + pulse * .1,
+        bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
+    // 5: the gem is the hub of the ring, so it swells and flares as the ring turns to the next principle
+    (p, pin) => { const a = L.s5, st = stair(s5x(p)), pulse = Math.sin(Math.PI * (st - Math.floor(st)));
+      return base({ gx: a.x, gy: a.y + ptW(pin), gs: a.s * (1 + .45 * pulse), grx: .3, rot: st * TAU / 10, spin: .12, edge: .4, tw: .85 + .15 * pulse, env: 1.8 + pulse * 1.2,
+        bloom: .34 + pulse * .08, bx: .5, by: .5, tr: .3, tg: .4, tb: 1, ta: .06, dust: .55 }); },
+    (p, pin) => { const a = L.s6, w = venW(p), sw = w[0] + w[1] + w[2] || 1, t = [0, 0, 0], k = venK(p).x;
       w.forEach((x, i) => { t[0] += tints[i].r * x / sw; t[1] += tints[i].g * x / sw; t[2] += tints[i].b * x / sw; });
-      return base({ gx: a.ox, gy: a.oy + ptW(pin, L.vh6), gs: .001, spin: .1, cz: -.35, bx: L.mob ? .6 : .7, by: L.mob ? .68 : .48, tr: t[0], tg: t[1], tb: t[2], ta: .32, dust: .45 }); },
+      return base({ gx: a.ox * k, gy: a.oy + ptW(pin, L.vh6), gs: .001, spin: .1, cz: -.35, bx: .5 + ((L.mob ? .6 : .7) - .5) * k, by: L.mob ? .68 : .48, tr: t[0], tg: t[1], tb: t[2], ta: .32, dust: .45 }); },
     (p, pin) => base({ gx: L.s8.x, gy: L.s8.y - L.vh * .25, gs: .001, spin: .1, bx: .5, by: .5, tr: .15, tg: .25, tb: .6, ta: .05, dust: .7 }),
-    (p, pin) => { const a = L.s8, f = ease(seg(p, .74, .92)), snap = Math.round(spin / (TAU / 16)) * (TAU / 16) - spin;
-      return base({ gx: lerp(a.x, a.lx, f), gy: lerp(a.y, a.ly, f) + ptW(pin), gs: lerp(a.s, a.ls, f), grx: lerp(.28, 0, f), rot: snap * f, spin: .14 * (1 - f),
-        edge: lerp(.4, .22, f), tw: .85, env: 1.8 + f * .5, bloom: .34 + f * .06, bx: .5, by: lerp(.62, .45, f), tr: .55, tg: .72, tb: 1, ta: .05 + f * .07, dust: .5, warm: .15 }); },
+    // 8: the gem swings opposite each quote (right, left, right, larger as it crosses the centre), then settles into her logo
+    (p, pin) => { const a = L.s8, sw = swing(s8q(p), [a.x, -a.x, a.x]), pulse = sw.pulse, f = ease(seg(p, .7, .9)), snap = Math.round(spin / (TAU / 16)) * (TAU / 16) - spin, gx = lerp(sw.x, a.lx, f);
+      return base({ gx, gy: lerp(a.y - (L.mob ? a.y * .4 * pulse : 0), a.ly, f) + ptW(pin), gs: lerp(a.s * (1 + (L.mob ? .3 : .45) * pulse), a.ls, f), grx: lerp(.28, 0, f), rot: snap * f, spin: .14 * (1 - f),
+        edge: lerp(.4, .22, f), tw: .85, env: 1.8 + f * .5 + pulse * 1.1, bloom: .34 + f * .06 + pulse * .08, bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: lerp(L.mob ? .62 : .5, .45, f),
+        tr: .55, tg: .72, tb: 1, ta: .05 + f * .07, dust: .5, warm: .15 }); },
   ];
   const poseOf = (i) => poses[i](S[i].prog, S[i].pin);
 
@@ -1099,10 +1130,17 @@ function start(renderer) {
       portrait.style.filter = `brightness(${1 + (1 - pv) * 1.4})`;
     }
 
-    // 4: three steps, text rising line by line; the photo appears on "why"
-    { const a = L.s4, st = stair(s4x(S[WHO].prog)), act = Math.round(st), why = ease(clamp(st - 1)), on = onScr(WHO) && S[WHO].enter > .55;
-      steps.forEach((el, i) => el.classList.toggle('on', on && i === act));
-      sdots.forEach((d, i) => d.classList.toggle('on', i === act));
+    // 4: three steps taking turns on the left and right, each rising line by line as it comes in; the photo appears on "why"
+    { const a = L.s4, st = stair(s4x(S[WHO].prog)), act = Math.round(st), why = smooth(seg(st, 1.4, 2));
+      if (onScr(WHO)) { const ent = smooth(seg(S[WHO].enter, .4, .9));
+        steps.forEach((el, i) => { const op = beat(st, i) * (i ? 1 : ent), ls = lines4[i] || [], n = ls.length;
+          place(el, op, i % 2, s4shift);
+          ls.forEach((ln, j) => { const r = smooth(clamp(op * (1 + (n - 1) * .07) - j * .07));
+            ln.style.opacity = r.toFixed(3); ln.style.transform = `translateY(${((1 - r) * 12).toFixed(1)}px)`; }); });
+        // the heading and dots follow whichever side the current step is on
+        const ho = s4shift ? hop(st) : 1;
+        [kick4, dots4].forEach((el) => place(el, ho, act % 2, s4shift));
+        sdots.forEach((d, i) => d.classList.toggle('on', i === act)); }
       const vis = why * Wt[WHO];
       photo.visible = vis > .003 && onScr(WHO);
       photo.position.set(a.px, a.py + ptW(S[WHO].pin), -(1 - why) * .8); photo.scale.set(a.ph, a.ph, 1); photo.rotation.set(0, -(1 - why) * .5, 0);
@@ -1122,19 +1160,24 @@ function start(renderer) {
     } else ringMat.opacity = 0;
 
     // 6: three venture gems grow out of the diamond and orbit her; the chosen one flies forward with its logo
-    { const a = L.s6, wv = Wt[VEN], o = ptW(S[VEN].pin, L.vh6), w = venW(S[VEN].prog), act = Math.round(stair(s6x(S[VEN].prog)));
-      her.visible = wv > .003; herMat.opacity = wv; her.position.set(a.px, a.pb + a.ph / 2 + o, 0); her.scale.set(a.ph, a.ph, 1);
+    // (her portrait and the gems swap sides with the text for the middle venture, crossing the centre, slightly larger, on the way)
+    { const a = L.s6, wv = Wt[VEN], o = ptW(S[VEN].pin, L.vh6), w = venW(S[VEN].prog), st = stair(s6x(S[VEN].prog)), act = Math.round(st), vk = venK(S[VEN].prog), k = vk.x, pl6 = vk.pulse;
+      const hs = a.ph * (1 + .05 * pl6);
+      her.visible = wv > .003; herMat.opacity = wv; her.position.set(a.px * k, a.pb + hs / 2 + o, 0); her.scale.set(hs, hs, 1);
       vgems.forEach((g, i) => {
         const th = i * TAU / 3 + T * .32, cs = Math.cos(th), sn = Math.sin(th);
-        va.set(a.ox + a.orx * sn, a.oy + o - cs * .32, a.orz * cs).lerp(vb.set(a.f[0], a.f[1] + o, .25), w[i]).lerp(vb.set(P.gx, P.gy, 0), 1 - wv);
-        g.position.copy(va); g.scale.setScalar(Math.max(.001, a.vs * (1 + w[i] * 1.15) * wv)); g.visible = wv > .01;
+        va.set(a.ox * k + a.orx * sn, a.oy + o - cs * .32, a.orz * cs).lerp(vb.set(a.f[0] * k, a.f[1] + o, .25), w[i]).lerp(vb.set(P.gx, P.gy, 0), 1 - wv);
+        g.position.copy(va); g.scale.setScalar(Math.max(.001, a.vs * (1 + w[i] * 1.15) * (1 + .35 * pl6) * wv)); g.visible = wv > .01;
         g.rotation.set(.32, spin * 1.4 + i * 2.1, 0); g.userData.halo.material.opacity = (.28 + w[i] * .25) * wv;
       });
       if (onScr(VEN)) {
         const on = S[VEN].enter > .5;
         vps.forEach((el, i) => el.classList.toggle('on', on && i === act));
         if (act !== lastVen) { lastVen = act; vtabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === act))); }
-        plates.forEach((pl, i) => { pl.style.opacity = (w[i] * wv).toFixed(3);
+        place(s6txt, s6shift ? hop(st) : 1, act % 2, s6shift);
+        // the logo plates sit beside her, so they mirror with her (47% from the left becomes 52%, clear of the text; 30% becomes 70% on phones)
+        const pdx = ((L.mob ? .2 : .025) * W * (1 - k)).toFixed(1) + 'px 0';
+        plates.forEach((pl, i) => { pl.style.opacity = (w[i] * wv).toFixed(3); pl.style.translate = pdx;
           pl.style.transform = `translate(-50%,-50%) perspective(700px) rotateY(${(Math.sin(T * .8 + i) * 9 + mx * 6).toFixed(2)}deg) rotateX(${(-my * 5).toFixed(2)}deg) translateY(${((1 - w[i]) * 24).toFixed(1)}px) scale(${(.9 + .1 * w[i]).toFixed(3)})`; });
         if (pv) { const vis = w[0] * wv > .5;
           if (vis && !pvOn) { pvOn = true; pv.preload = 'auto'; pv.currentTime = 0; pv.play().catch(() => {}); }
@@ -1155,12 +1198,12 @@ function start(renderer) {
     // 8: quotes rise like sparks, then the gem settles into her logo
     { const wp = Wt[PRO]; sparks.visible = wp > .01; sparks.material.opacity = .75 * wp;
       if (sparks.visible) { for (let i = 0; i < SN; i++) { let yy = spP[i * 3 + 1] + spV[i] * dt; if (yy > 2.6) yy -= 5.2; spP[i * 3 + 1] = yy; spP[i * 3] += Math.sin(T * .7 + i) * dt * .04; }
-        spG.attributes.position.needsUpdate = true; sparks.position.set(0, L.s8.y + ptW(S[PRO].pin) - .6, 0); }
+        spG.attributes.position.needsUpdate = true; sparks.position.set(0, (L.mob ? L.s8.y - .6 : .2) + ptW(S[PRO].pin), 0); }
       if (onScr(PRO)) {
-        const p = S[PRO].prog, ent = seg(S[PRO].enter, .45, .95), f = seg(p, .78, .92);
-        const qo = [ent * (1 - seg(p, .24, .29)), seg(p, .27, .32) * (1 - seg(p, .48, .53)), seg(p, .51, .56) * (1 - seg(p, .71, .76))];
-        quotes.forEach((q, i) => { q.style.opacity = qo[i].toFixed(3); q.style.visibility = qo[i] > .01 ? 'visible' : 'hidden'; q.style.transform = `translateY(${((1 - qo[i]) * 28).toFixed(1)}px)`; });
-        s8k.style.opacity = (ent * (1 - seg(p, .72, .8))).toFixed(3);
+        // each quote slides out toward its side as the next slides in from the other, while the gem swings across
+        const p = S[PRO].prog, q = s8q(p), ent = smooth(seg(S[PRO].enter, .45, .95)), out = 1 - smooth(seg(p, .68, .78)), f = smooth(seg(p, .74, .88));
+        quotes.forEach((el, i) => place(el, beat(q, i) * (i ? 1 : ent) * (i === 2 ? out : 1), i % 2, s8shift));
+        s8k.style.opacity = (ent * out).toFixed(3);
         finale.style.opacity = f.toFixed(3); finale.style.visibility = f > .01 ? 'visible' : 'hidden';
       } }
 
