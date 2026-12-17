@@ -87,9 +87,11 @@ html.live body{background:var(--deep)}
 .rail .on i{background:var(--ink)}
 .cue{position:absolute;z-index:5;left:50%;bottom:26px;transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .cue i{display:block;width:1px;height:38px;background:linear-gradient(var(--muted),transparent)}
-html.live .journey{height:520vh;height:520svh}
+html.live .journey{height:480vh;height:480svh}
 html.live .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background:none}
-html.live .cap{display:block;opacity:0}
+html.live .cap{display:block;opacity:0;will-change:opacity,translate}
+/* the second line sits on the right while the stone swings to the left (clear of the Rough/Cut/Brilliance rail) */
+@media(min-width:761px){html.live .cap.c2{left:auto;right:calc(var(--gx) + 72px)}}
 html.live .c1{opacity:1}
 html.live .rail,html.live .cue{display:flex}
 html.live .backdrop{display:none}
@@ -749,7 +751,8 @@ function start(renderer) {
   const seg = (p, a, b) => clamp((p - a) / (b - a));
   const lerp = (a, b, t) => a + (b - a) * t;
   const ease = (t) => (t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-  const stair = (x) => { const f = Math.floor(x); return f + ease(clamp((x - f - .3) / .4)); }; // dwell on each whole step
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const stair = (x) => { const f = Math.floor(x); return f + ease(clamp((x - f - .15) / .7)); }; // a short dwell on each whole step
   const TAU = Math.PI * 2, TAN = Math.tan(THREE.MathUtils.degToRad(17.5));
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -910,9 +913,12 @@ function start(renderer) {
   let L = {}, W = 1, H = 1, travel = 0, bandTravel = 0, splitW = 0;
   const itemC = [];
   const W2 = (px, py, d = L.camZ) => { const vh = 2 * d * TAN; return [(px / W - .5) * vh * W / H, (.5 - py / H) * vh]; };
+  // render resolution; lowered a step at a time if the computer can't keep the frame rate up (see frame)
+  let prCap = 2, prNow = 1;
+  function setRes() { const pr = prNow = Math.min(devicePixelRatio, W < 761 ? 1.5 : 1.75, prCap); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); composer.setPixelRatio(pr); composer.setSize(W, H); }
   function layout() {
-    W = innerWidth; H = innerHeight; const asp = W / H, mob = W < 761, pr = Math.min(devicePixelRatio, mob ? 1.5 : 1.75);
-    renderer.setPixelRatio(pr); renderer.setSize(W, H, false); composer.setPixelRatio(pr); composer.setSize(W, H); bloom.resolution.set(W / 2, H / 2);
+    W = innerWidth; H = innerHeight; const asp = W / H, mob = W < 761;
+    setRes(); bloom.resolution.set(W / 2, H / 2);
     camera.aspect = asp; camera.updateProjectionMatrix();
     const camZ = mob ? 9 : 7, vh = 2 * camZ * TAN, vw = vh * asp;
     L = { camZ, vh, vw, mob };
@@ -978,6 +984,21 @@ function start(renderer) {
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { tmx = e.clientX / W * 2 - 1; tmy = e.clientY / H * 2 - 1; } }, { passive: true });
 
+  // smooth wheel scrolling: a mouse-wheel step glides over several frames instead of jumping, so every scene gets
+  // its in-between frames. Touch, keyboard, scrollbar and links keep the browser's own scrolling.
+  const glide = { y: scrollY, to: scrollY, busy: false };
+  const ownScroll = (el) => { for (; el && el !== document.body && el.nodeType === 1; el = el.parentElement) {
+    const o = getComputedStyle(el).overflowY; if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1) return true; } return false; };
+  addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.defaultPrevented || Math.abs(e.deltaX) > Math.abs(e.deltaY) || ownScroll(e.target)) return;
+    e.preventDefault();
+    const d = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaMode === 2 ? e.deltaY * H : e.deltaY;
+    if (!glide.busy) glide.y = glide.to = scrollY;
+    glide.to = clamp(glide.to + d, 0, document.documentElement.scrollHeight - H); glide.busy = true;
+  }, { passive: false });
+  // any other scroll (keyboard, scrollbar, a link) takes over from the glide
+  addEventListener('scroll', () => { if (glide.busy && Math.abs(scrollY - glide.y) > 4) glide.busy = false; if (!glide.busy) glide.y = glide.to = scrollY; }, { passive: true });
+
   // ---- poses: every scene says where the shared gem is and how the light looks; the frame blends neighbours ----
   const KEYS = ['gx', 'gy', 'gz', 'gs', 'grx', 'rot', 'spin', 'edge', 'er', 'tw', 'env', 'bloom', 'cz', 'bx', 'by', 'tr', 'tg', 'tb', 'ta', 'dust', 'warm'];
   const base = (o) => Object.assign({ gx: 0, gy: 0, gz: 0, gs: .001, grx: .25, rot: 0, spin: .1, edge: .45, er: 1, tw: .75, env: 1.7, bloom: .32, cz: 0, bx: .5, by: .52, tr: 0, tg: 0, tb: 0, ta: 0, dust: .5, warm: 0 }, o);
@@ -986,12 +1007,19 @@ function start(renderer) {
   const s4x = (p) => clamp(p * 2.6 - .3, 0, 2), s5x = (p) => clamp(p * 4.6 - .3, 0, 4), s6x = (p) => clamp(p * 2.6 - .3, 0, 2);
   const venW = (p) => { const sel = stair(s6x(p)); return [0, 1, 2].map((i) => ease(clamp(1 - Math.abs(sel - i) * 1.6))); };
   let spin = 0, lastVen = -1;
-  const heroBits = (p) => ({ cut: ease(seg(p, .26, .6)), grow: ease(seg(p, .3, .56)), lines: seg(p, .28, .5), rev: ease(seg(p, .6, .88)), burst: Math.exp(-(((p - .665) / .04) ** 2)) });
+  // 1-3: the stone swings between the lines. Right for the first, through the centre (larger) to the left for the second,
+  // then back through the centre to the right for the third; on phones it dips toward the middle and grows instead.
+  // t1 and t2 are the two swings; pulse is 1 at the centre of each and 0 at the sides.
+  const heroBits = (p) => { const t1 = ease(seg(p, .05, .3)), t2 = ease(seg(p, .52, .78));
+    return { t1, t2, p1: Math.sin(Math.PI * t1), p2: Math.sin(Math.PI * t2), cut: ease(seg(p, .26, .6)), grow: ease(seg(p, .3, .56)), lines: seg(p, .28, .5),
+      rev: ease(seg(p, .56, .84)), burst: Math.exp(-(((p - .655) / .04) ** 2)) }; };
+  const heroX = (h) => lerp(lerp(L.x0, -L.x0, h.t1), L.rx, h.t2);
+  const heroDip = (h) => (L.mob ? -L.y0 * .55 * (h.p1 + h.p2) : 0);
   const poses = [
-    (p, pin) => { const h = heroBits(p);
-      return base({ gx: lerp(L.x0, L.rx, h.rev), gy: lerp(L.y0, L.ry, h.rev) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev)), grx: lerp(.5, .04, h.rev),
+    (p, pin) => { const h = heroBits(p), gx = heroX(h);
+      return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .04, h.rev),
         spin: .55 * (1 - h.rev) + .06, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - .35 * h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.6 + h.burst * 1.4,
-        bloom: .3 + h.burst * .35 + h.rev * .1, cz: -h.rev * .3, bx: .62, by: .53, dust: .35 + .35 * h.cut }); },
+        bloom: .3 + h.burst * .35 + h.rev * .1, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
     (p, pin) => { const a = L.s4, st = stair(s4x(p)), why = ease(clamp(st - 1)), f = st - Math.floor(st), turn = f > 0 ? Math.sin(f * Math.PI) : 0;
       return base({ gx: lerp(a.x, a.ax, why), gy: lerp(a.y, a.ay, why) + ptW(pin), gz: why * .35, gs: lerp(a.s, a.as, why), grx: lerp(.42, .3, why), rot: st * TAU / 3, spin: .05,
         edge: .5, tw: .7 + turn * .3, env: 1.7 + turn * 1.3, bloom: .32 + turn * .1, bx: L.mob ? .5 : .7, by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
@@ -1010,11 +1038,19 @@ function start(renderer) {
   const v3 = new THREE.Vector3(), va = new THREE.Vector3(), vb = new THREE.Vector3();
   const toScreen = (x, y, z = 0) => { v3.set(x, y, z).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
   const onScr = (i) => S[i].pin < H && S[i].pin > -H;
-  let sy = scrollY, last = performance.now(), T = 0, first = true;
+  let sy = scrollY, last = performance.now(), T = 0, first = true, fAcc = 0, fN = 0;
 
   function frame(now) {
-    const dt = Math.min(.05, (now - last) / 1000); last = now; T += dt;
-    const y = scrollY; sy += (y - sy) * Math.min(1, dt * 6); if (Math.abs(y - sy) < .5) sy = y;
+    const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; T += dt;
+    if (glide.busy) {
+      glide.y += (glide.to - glide.y) * (1 - Math.exp(-dt * 9));
+      if (Math.abs(glide.to - glide.y) < .5) { glide.y = glide.to; glide.busy = false; }
+      scrollTo(0, glide.y);
+    }
+    const y = scrollY; sy += (y - sy) * (1 - Math.exp(-dt * 8)); if (Math.abs(y - sy) < .5) sy = y;
+    // below about 48 frames a second over two seconds of drawing, render at a slightly lower resolution
+    if (M[BOOK].top - y > 0 && raw < .25) { fAcc += raw; fN++;
+      if (fAcc > 2) { if (fAcc / fN > 1 / 48 && prNow > 1) { prCap = Math.max(1, prNow - .25); setRes(); } fAcc = fN = 0; } }
     for (let i = 0; i < secs.length; i++) { const m = M[i], s = S[i], tr = m.top - y, ts = m.top - sy;
       s.pin = Math.min(Math.max(tr, 0), tr + m.h - H); s.enter = clamp((H - ts) / H); s.prog = clamp(-ts / Math.max(1, m.h - H)); }
     mx += (tmx - mx) * Math.min(1, dt * 3); my += (tmy - my) * Math.min(1, dt * 3);
@@ -1045,11 +1081,13 @@ function start(renderer) {
     rock.scale.setScalar(L.rock); rock.rotation.y += dt * .22; rock.rotation.x = .35 + hp * .8;
     glow.material.opacity = clamp(seg(hp, .22, .38) * .6 + hb.burst * .2, 0, .7) * (1 - .75 * seg(hp, .5, .7));
     glow.scale.setScalar((1.2 + hb.cut * .8 + hb.burst * .5) * (L.rock + .2));
-    heroG.position.set(L.x0, L.y0 + ptW(S[HERO].pin), 0);
+    heroG.position.set(heroX(hb), L.y0 + heroDip(hb) + ptW(S[HERO].pin), 0);
+    heroG.scale.setScalar(1 + (L.mob ? .22 : .3) * (hb.p1 + hb.p2));
     if (onScr(HERO)) {
-      const ops = [1 - seg(hp, .15, .23), seg(hp, .31, .38) * (1 - seg(hp, .52, .59)), seg(hp, .74, .86)];
-      caps.forEach((c, i) => { c.style.opacity = ops[i]; c.style.visibility = ops[i] > .01 ? 'visible' : 'hidden'; c.style.translate = `0 ${(1 - ops[i]) * 18}px`; });
-      const act = hp < .27 ? 0 : hp < .64 ? 1 : 2; rail.forEach((d, i) => d.classList.toggle('on', i === act));
+      // each line slides out toward its own side as the next slides in from the other; they overlap while the stone passes the centre
+      const ops = [1 - smooth(seg(hp, .04, .19)), smooth(seg(hp, .17, .29)) * (1 - smooth(seg(hp, .55, .66))), smooth(seg(hp, .645, .76))], side = [-1, 1, -1];
+      caps.forEach((c, i) => { c.style.opacity = ops[i]; c.style.visibility = ops[i] > .01 ? 'visible' : 'hidden'; c.style.translate = `${(side[i] * (1 - ops[i]) * 56).toFixed(1)}px 0`; });
+      const act = hp < .18 ? 0 : hp < .62 ? 1 : 2; rail.forEach((d, i) => d.classList.toggle('on', i === act));
       cue.style.opacity = 1 - seg(hp, 0, .04);
       const h0 = poses[HERO](hp, 0), s = h0.gs, [cx, cy] = toScreen(h0.gx, h0.gy);
       flash.style.setProperty('--fx', cx + 'px'); flash.style.setProperty('--fy', cy + 'px'); flash.style.opacity = hb.burst * .35;
