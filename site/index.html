@@ -334,11 +334,12 @@ footer .logo svg{display:block;height:48px;width:auto}
 footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 </style>
 <script>
-// 3D runs unless this device asks for reduced motion; a visitor's own choice from the 3D switch overrides that
+// 3D runs for every visitor unless they chose the still version with the 3D switch; devices that ask for
+// reduced motion still start in 3D, and get a note offering the still version
 (function () {
   var pref = null; try { pref = localStorage.getItem('ds-motion'); } catch (e) {}
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.DS_MOTION = { reduce: reduce, pref: pref, want: pref ? pref === 'on' : !reduce };
+  window.DS_MOTION = { reduce: reduce, pref: pref, want: pref ? pref === 'on' : true };
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -640,26 +641,29 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
     history.scrollRestoration = 'manual';
     location.reload();
   }
+  // offer: null, or the switch the note's button makes ({ label, mode })
   function showTip(text, offer, force) {
     var closed = false; try { closed = localStorage.getItem('ds-motion-tip') === 'closed'; } catch (e) {}
     if (closed && !force) return;
-    msg.textContent = text; on.hidden = !offer; tip.hidden = false;
+    msg.textContent = text; on.hidden = !offer;
+    if (offer) { on.textContent = offer.label; on.dataset.mode = offer.mode; }
+    tip.hidden = false;
   }
   function settle(state) {
     if (settled) return; settled = true;
     btn.hidden = false; btn.dataset.state = state;
     btn.setAttribute('aria-pressed', String(state === 'live'));
     btn.title = state === 'live' ? 'Switch to the still version' : state === 'off' ? 'Turn on the 3D version' : '3D is not available in this browser';
-    if (state === 'off' && M.reduce && !M.pref) showTip('Your device is set to reduce motion, so this is the still version of the site.', true);
-    if (state === 'nogl') showTip(NOGL, false);
+    if (state === 'live' && M.reduce && !M.pref) showTip('This site moves as you scroll. If you prefer less motion, there is a still version.', { label: 'Switch to still', mode: 'off' });
+    if (state === 'nogl') showTip(NOGL, null);
     var at = null; try { at = sessionStorage.getItem('ds-at'); sessionStorage.removeItem('ds-at'); } catch (e) {}
     if (at) requestAnimationFrame(function () { var el = document.getElementById(at); if (el && at !== 'story') el.scrollIntoView(); history.scrollRestoration = 'auto'; });
   }
   btn.addEventListener('click', function () {
     var s = btn.dataset.state;
-    if (s === 'live') reloadInto('off'); else if (s === 'off') reloadInto('on'); else showTip(NOGL, false, true);
+    if (s === 'live') reloadInto('off'); else if (s === 'off') reloadInto('on'); else showTip(NOGL, null, true);
   });
-  on.addEventListener('click', function () { reloadInto('on'); });
+  on.addEventListener('click', function () { reloadInto(on.dataset.mode || 'on'); });
   x.addEventListener('click', function () { tip.hidden = true; store('ds-motion-tip', 'closed'); btn.focus(); });
   addEventListener('ds-motion', function (e) { settle(e.detail); });
   if (window.DS_GL) settle(window.DS_GL);
