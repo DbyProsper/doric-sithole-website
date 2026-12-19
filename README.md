@@ -1,8 +1,8 @@
-# Doric Sithole · Unearth the Diamond Within
+# Doric Sithole · Reveal. Refine. Radiate.
 
 Personal brand website for Doric Sithole: communications coach, keynote speaker and personal brand strategist.
 
-The site is a single scroll-driven 3D page. A rough stone is cut into a glowing diamond that reveals her portrait. The gem then turns through who she is, the five Diamond principles orbit it, three smaller gems carry her ventures, a sideways timeline runs through her milestones, and the diamond finally settles into her logo beside testimonials and the booking section.
+The site is a single scroll-driven 3D page built around her signature philosophy, The Diamond Touch®, and its tagline, Reveal. Refine. Radiate. A rough stone is cut into a ray-traced diamond with real refraction and fire. The diamond then carries the story: who she is (one photo, with a single jewel on its corner), the three stages of The Diamond Touch Leadership Framework®, the five Diamond principles, her ventures, a sideways timeline of milestones, and finally her logo beside testimonials. Her signature expertise and speaking work sit in a plain section between the principles and the ventures, and the booking section closes the page. The copy comes from the website text she supplied.
 
 ## What's here
 
@@ -34,10 +34,10 @@ Vercel project settings: root directory `site`, framework preset "Other", no bui
 
 - **Enquiries:** the booking form doesn't send anything yet. It shows a note pointing people to her Instagram until it's decided where enquiries should go (email, a form service or a CRM).
 - **Domain:** none registered yet. Add it in Vercel under Settings → Domains once it's bought.
-- **Services and prices:** the services listed are placeholders based on her profile.
+- **Prices:** the services listed come from her website text; there are no prices on the site.
 
 ## Content and permissions
 
-Doric approved the logo choice, the Diamond principle names, the use of her portraits and launch-event photos, the video clips, the client logos and the three named testimonials. The testimonials are quoted word for word.
+Doric approved the logo choice, the Diamond principle names, the use of her portraits and launch-event photos, the video clips, the client logos and the three named testimonials. The testimonials are quoted word for word. She asked for a realistic diamond, no diamonds circling her photos, one diamond beside her image, and the Reveal Refine Radiate tagline; the framework, expertise, speaking, podcast and booking copy is hers.
 
 The concept board and storyboard were made in Claude's design canvas and stay there; they only render inside it.

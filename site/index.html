@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doric Sithole · Unearth the Diamond Within</title>
-<meta name="claude:search" content="A scroll-driven 3D personal website prototype for a communications coach and speaker. A rough stone is cut into a glowing diamond that reveals her portrait, then the gem turns through who she is, five principle cards orbit it, three smaller gems for her ventures orbit her, a sideways timeline carries photos and short video clips, and the diamond settles into her logo beside testimonials and a booking form. Navy, silver and white with serif headlines, like an interactive portfolio or brand landing page.">
+<title>Doric Sithole · Reveal. Refine. Radiate.</title>
+<meta name="claude:search" content="A scroll-driven 3D personal website prototype for a faith-driven leadership, personal branding and communication coach, speaker and MC. A rough stone breaks open into a realistic, ray-traced brilliant-cut diamond with rainbow fire, then the diamond swings beside her story and through her Reveal, Refine, Radiate leadership framework, five principle cards orbit it, her ventures' clip and logos take the stage, a sideways timeline carries photos and clips, and the diamond settles into her logo beside testimonials and a booking form. Navy, silver and white with serif headlines, like an interactive portfolio or brand landing page.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,12 +18,13 @@ h1,h2,h3{font-family:'Bodoni Moda',Georgia,serif;font-weight:500;line-height:1.0
 p{margin:0}
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.wrap{width:min(1240px,100% - 2 * clamp(16px,4vw,48px));margin-inline:auto}
 .kicker{margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
 .lead2{color:var(--muted);font-size:17px;max-width:48ch;margin-top:16px}
 
 .nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:28px;padding:12px clamp(16px,4vw,40px) 28px;background:linear-gradient(to bottom,rgba(6,15,32,.9),rgba(6,15,32,0));transition:background .3s,padding .3s}
 .nav.solid{padding-bottom:12px;background:rgba(6,15,32,.94)}
+html:not(.live) .nav,.nav.solid{background:rgba(6,15,32,.95);padding-bottom:12px;box-shadow:0 1px 0 rgba(255,255,255,.06)}
 .nav .logo{display:block;flex:none}
 .nav .logo svg{display:block;height:36px;width:auto}
 .nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
@@ -49,6 +50,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .mo-tip .btn[hidden]{display:none}
 .mo-x{flex:none;width:40px;height:40px;margin-left:auto;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
 .mo-x:hover{color:var(--ink);background:rgba(230,234,240,.1)}
+@media(max-width:1200px){.nav nav{gap:20px;font-size:14px}}
+@media(max-width:1060px){.nav nav{display:none}.mo{margin-left:auto}.mo[hidden]+.btn{margin-left:auto}}
 @media(max-width:760px){.nav{gap:10px}.nav nav{display:none}.mo{margin-left:auto;padding:0 12px 0 10px}.mo[hidden]+.btn{margin-left:auto}.mo-l2{display:none}.nav .logo svg{height:30px}}
 
 /* the 3D layer sits behind every scene once html.live is on (WebGL works and motion is welcome) */
@@ -64,16 +67,18 @@ html.live body{background:var(--deep)}
 .stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(110% 80% at 68% 42%,#1a3a70 0%,#0c1c3a 42%,#060f20 100%)}
 .art{position:absolute;right:5vw;top:15vh;top:15svh;height:70vh;height:70svh;aspect-ratio:1.25;pointer-events:none}
 .backdrop{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(170,200,255,.35))}
-.portrait{position:absolute;left:50%;top:0;height:132%;aspect-ratio:931/1400;transform:translateX(-50%);-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 96%);mask-image:linear-gradient(to bottom,#000 62%,transparent 96%)}
-.portrait img{display:block;width:100%;height:100%}
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,60%) var(--fy,45%),rgba(240,246,255,.95) 0,rgba(170,200,255,.35) 14%,rgba(10,24,48,0) 42%)}
 .cap{position:absolute;z-index:5;left:var(--gx);top:50%;transform:translateY(-50%);width:min(500px,40vw);display:none}
-.cap.c3{display:block}
+.cap.c1{display:block;width:min(660px,50vw)}
 .cap h1,.cap h2{font-size:clamp(36px,4vw,52px)}
+.c1 h1{font-size:clamp(32px,3.4vw,52px);line-height:1.08}
+.c1 h1 span{display:block}
 .cap p{color:var(--muted);font-size:17px;max-width:42ch;margin-top:18px}
-.c3 h2{font-size:clamp(44px,5vw,52px)}
-.c3 .roles{color:var(--plat);font-size:16px;font-weight:600;margin-top:14px}
-.c3 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cap .kicker{margin-bottom:14px}
+.c3 h2{font-size:clamp(44px,5vw,60px)}
+.c2 h2{font-size:clamp(30px,3.2vw,46px)}
+.cap .roles{color:var(--plat);font-size:15px;font-weight:600;margin-top:14px;max-width:46ch}
+.cap .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .rail{position:absolute;z-index:5;right:clamp(14px,2.4vw,36px);top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:16px;font-size:13px;color:var(--muted)}
 .rail span{display:flex;align-items:center;justify-content:flex-end;gap:10px;transition:color .3s}
 .rail i{width:9px;height:9px;transform:rotate(45deg);border:1px solid currentColor;transition:background .3s}
@@ -84,32 +89,31 @@ html.live body{background:var(--deep)}
 html.live .journey{height:480vh;height:480svh}
 html.live .stage{position:sticky;top:0;height:100vh;height:100svh;min-height:0;background:none}
 html.live .cap{display:block;opacity:0;will-change:opacity,translate}
-/* the second line sits on the right while the stone swings to the left (clear of the Rough/Cut/Brilliance rail) */
+/* the second line sits on the right while the stone swings to the left (clear of the Reveal/Refine/Radiate rail) */
 @media(min-width:761px){html.live .cap.c2{left:auto;right:calc(var(--gx) + 72px)}}
 html.live .c1{opacity:1}
 html.live .rail,html.live .cue{display:flex}
-html.live .backdrop{display:none}
-html.live .art{right:auto;aspect-ratio:auto}
-html.live .portrait{opacity:0;will-change:transform,opacity,filter}
+html.live .art{display:none}
 @media(max-width:760px){
-  .art{right:50%;transform:translateX(50%);top:13svh;height:36svh}
-  html.live .art{transform:none}
-  .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(to top,rgba(6,15,32,.96) 30%,rgba(6,15,32,0));pointer-events:none;z-index:2}
-  .cap{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
-  .cap h1,.cap h2{font-size:34px}
-  .c3 h2{font-size:44px}
-  .cap p{font-size:16px;margin-top:12px}
-  .c3 .cta{margin-top:20px}
+  .art{right:50%;transform:translateX(50%);top:9svh;height:30svh}
+  .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(6,15,32,.96) 40%,rgba(6,15,32,0));pointer-events:none;z-index:2}
+  .cap,.cap.c1{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  .cap h1,.cap h2,.c1 h1{font-size:31px}
+  .c3 h2{font-size:42px}
+  .cap p{font-size:15.5px;margin-top:12px}
+  .cap .roles{font-size:14px}
+  .cap .cta{margin-top:20px}
+  .cap .cta .btn{padding:0 18px}
   html.live .rail,html.live .cue{display:none}
 }
 
 /* 4-8: plain sections by default; when live each one pins and plays against the 3D layer */
 .scene{position:relative;padding:clamp(72px,10vw,128px) 0;background:var(--navy)}
-.scene>.pin{width:min(1240px,100% - 32px);margin-inline:auto}
+.scene>.pin{width:min(1240px,100% - 2 * clamp(16px,4vw,48px));margin-inline:auto}
 .scene h2{font-size:clamp(34px,4vw,52px)}
 html.live .scene{padding:0;background:none}
 html.live .scene>.pin{position:sticky;top:0;width:auto;height:100vh;margin:0;overflow:hidden}
-@media(max-width:760px){html.live .s4>.pin::after,html.live .s6>.pin::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,rgba(6,15,32,.96) 38%,rgba(6,15,32,0));z-index:2;pointer-events:none}}
+@media(max-width:760px){html.live .s4>.pin::after,html.live .fw>.pin::after,html.live .s6>.pin::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,rgba(6,15,32,.96) 38%,rgba(6,15,32,0));z-index:2;pointer-events:none}}
 
 /* 4 who · how · why */
 .s4>.pin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -141,6 +145,44 @@ html.live .dots{display:flex;gap:12px;margin-top:30px}
   html.live .step h2{font-size:30px}
   html.live .step p:not(.num){font-size:16px}
   html.live .dots{margin-top:20px}
+}
+
+/* the Diamond Touch Leadership Framework: the tagline, three stages, then the verse */
+.fw-head{max-width:760px}
+.fw-head h2{font-size:clamp(34px,4.2vw,58px);line-height:1.08}
+.fw-head h2 span{display:block}
+.fw-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:40px}
+.fw-step{padding:26px;border:1px solid var(--line);border-radius:12px;background:rgba(20,48,92,.35)}
+.fw-step .num{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--silver)}
+.fw-step h3{font-size:clamp(30px,3vw,42px);margin-top:10px}
+.fw-step p:not(.num){color:var(--muted);font-size:16px;margin-top:12px}
+.fw-step .ln{display:block}
+.fw-verse{margin:56px 0 0;text-align:center}
+.fw-verse blockquote{margin:0 auto;max-width:32ch;font:italic 400 clamp(24px,2.5vw,34px)/1.3 'Bodoni Moda',Georgia,serif;color:var(--plat);text-wrap:balance}
+.fw-verse blockquote::before{content:"\201C"}
+.fw-verse blockquote::after{content:"\201D"}
+.fw-verse figcaption{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--silver)}
+.fw .dots{display:none}
+html.live .fw{height:460vh}
+html.live .fw-head{position:absolute;z-index:3;left:var(--gx);top:50%;transform:translateY(-50%);width:min(620px,47vw);will-change:opacity,translate}
+html.live .fw-txt{position:absolute;z-index:3;left:var(--gx);right:var(--gx);top:50%;transform:translateY(-50%)}
+html.live .fw-steps{margin:0;gap:0;grid-template-columns:minmax(0,1fr)}
+html.live .fw-step{grid-area:1/1;width:min(520px,42vw);padding:0;border:0;background:none;opacity:0;will-change:opacity,translate}
+html.live .fw-step h3{font-size:clamp(36px,3.8vw,56px)}
+html.live .fw-step p:not(.num){font-size:17px;max-width:44ch;margin-top:14px}
+html.live .fw-step .ln{opacity:0;will-change:opacity,transform}
+html.live .fw-verse{position:absolute;z-index:3;left:var(--gx);right:var(--gx);bottom:clamp(36px,8vh,90px);margin:0;opacity:0;visibility:hidden;will-change:opacity,translate}
+html.live .fw .dots{display:flex;gap:12px;position:absolute;z-index:3;left:50%;bottom:clamp(24px,5vh,44px);transform:translateX(-50%);opacity:0}
+@media(max-width:760px){
+  html.live .fw-head,html.live .fw-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  html.live .fw-head h2{font-size:30px}
+  html.live .fw-head .lead2{font-size:15px;margin-top:12px}
+  html.live .fw-step{width:auto}
+  html.live .fw-step h3{font-size:34px}
+  html.live .fw-step p:not(.num){font-size:15px;margin-top:10px}
+  html.live .fw-verse{left:20px;right:20px;bottom:max(40px,env(safe-area-inset-bottom))}
+  html.live .fw-verse blockquote{font-size:23px}
+  html.live .fw .dots{display:none}
 }
 
 /* 5 the Diamond principles */
@@ -192,10 +234,11 @@ html.live .vp{grid-area:1/1;padding:0;border:0;background:none;opacity:0;transfo
 html.live .vp.on{opacity:1;transform:none;transition:opacity .6s .1s,transform .8s cubic-bezier(.2,.75,.2,1) .1s;pointer-events:auto}
 html.live .vp .vlogo,html.live .vp .vvid{display:none}
 html.live .vplates{display:block;position:absolute;inset:0;z-index:2;pointer-events:none}
-.vplate{position:absolute;left:47%;top:35%;width:230px;padding:16px 20px;border-radius:12px;background:rgba(244,246,250,.95);box-shadow:0 24px 60px rgba(0,0,0,.4),0 0 0 1px rgba(255,255,255,.5);opacity:0;will-change:transform,opacity}
+/* each venture's own clip or logo takes the stage, on the side away from the text */
+.vplate{position:absolute;left:50%;top:50%;width:min(380px,28vw);padding:24px 30px;border-radius:14px;background:rgba(244,246,250,.95);box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.5);opacity:0;will-change:transform,opacity,translate}
 .vplate img{display:block;width:100%;height:auto}
-.vplate.dark{padding:0;overflow:hidden;background:#12082a;width:210px}
-.vplate.vid{padding:0;overflow:hidden;background:#000;width:270px;top:29%}
+.vplate.dark{padding:0;overflow:hidden;background:#12082a;width:min(440px,31vw)}
+.vplate.vid{padding:0;overflow:hidden;background:#000;width:min(640px,42vw);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(200,220,255,.28),0 0 80px rgba(80,140,255,.18)}
 .vplate.vid video{display:block;width:100%;height:auto}
 @media(max-width:760px){
   html.live .s6-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
@@ -204,9 +247,9 @@ html.live .vplates{display:block;position:absolute;inset:0;z-index:2;pointer-eve
   .vtabs button{min-height:36px;padding:0 12px;font-size:13px}
   html.live .vp h3{font-size:24px}
   html.live .vp p:not(.meta){font-size:15px}
-  .vplate{left:30%;top:17%;width:150px;padding:10px 12px}
-  .vplate.dark{width:140px;padding:0}
-  .vplate.vid{width:180px;padding:0}
+  .vplate{top:30%;width:62vw;padding:14px 18px}
+  .vplate.dark{width:64vw;padding:0}
+  .vplate.vid{width:88vw;padding:0}
 }
 
 /* 7 milestones and stage */
@@ -287,6 +330,38 @@ html.live .flogo.open{display:block}
   html.live .q figcaption{font-size:13px}
 }
 
+/* signature expertise and speaking: a plain section that scrolls over the 3D layer */
+.xp{position:relative;z-index:1;background:linear-gradient(180deg,var(--deep) 0,#0b1a34 45%,var(--deep) 100%);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
+.xp::before{content:"";position:absolute;right:-12vw;top:-8vw;width:46vw;aspect-ratio:1;background:radial-gradient(circle,rgba(46,111,200,.22),rgba(46,111,200,0) 62%);pointer-events:none}
+.xp>.wrap{position:relative}
+.xp-head{max-width:760px}
+.xp-head h2,.sp h2{font-size:clamp(34px,4vw,52px)}
+.xp-grid{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.xp-grid li{position:relative;padding:26px 22px 28px;border-radius:14px;border:1px solid rgba(230,234,240,.16);background:linear-gradient(160deg,rgba(244,246,250,.08),rgba(244,246,250,.02))}
+.xp-grid li::before{content:"";display:block;width:12px;height:12px;margin:4px 0 26px 3px;transform:rotate(45deg);background:linear-gradient(135deg,#fff,#9fb6d8);box-shadow:0 0 16px rgba(170,200,255,.7)}
+.xp-grid .xn{position:absolute;right:20px;top:22px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--silver)}
+.xp-grid h3{font-size:24px;line-height:1.12}
+.xp-grid p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:10px}
+.xp-grid .boss{background:linear-gradient(160deg,rgba(46,111,200,.42),rgba(20,48,92,.28));border-color:rgba(230,234,240,.36)}
+.xp-grid .boss b{color:var(--ink)}
+.sp{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,84px);align-items:center;margin-top:clamp(80px,11vw,140px);scroll-margin-top:80px}
+.sp .lead2{max-width:52ch}
+.sp h3{font:800 13px/1.4 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--silver);margin-top:30px}
+.sp-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+.sp-list li{position:relative;padding-left:24px;font-size:16px;line-height:1.5;color:var(--plat)}
+.sp-list li::before{content:"";position:absolute;left:2px;top:.5em;width:8px;height:8px;transform:rotate(45deg);border:1px solid var(--silver)}
+.sp-mix{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0}
+.sp-mix li{padding:8px 14px;border-radius:99px;border:1px solid rgba(230,234,240,.3);font-size:14px;color:var(--plat)}
+.sp-goal{margin-top:30px;padding-left:18px;border-left:2px solid var(--blue);color:var(--muted);font-size:16px;max-width:54ch}
+.sp-ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.sp-ph figure{margin:0}
+.sp-ph figure+figure{margin-top:64px}
+.sp-ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;clip-path:polygon(16% 0,84% 0,100% 13%,100% 100%,0 100%,0 13%)}
+.sp-ph figcaption{font-size:13px;color:var(--muted);margin-top:10px}
+@media(max-width:1100px){.xp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.sp{grid-template-columns:minmax(0,1fr)}.sp-ph{max-width:560px}}
+@media(max-width:620px){.xp-grid{grid-template-columns:minmax(0,1fr)}.xp-grid li::before{margin-bottom:18px}.sp-ph figure+figure{margin-top:40px}}
+
 /* booking */
 .book{position:relative;z-index:1;background:var(--plat);color:var(--navy);padding:clamp(72px,10vw,120px) 0}
 .book .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
@@ -337,6 +412,14 @@ footer .logo svg{display:block;height:48px;width:auto}
 .social a:hover{border-color:var(--ink)}
 .social svg{width:16px;height:16px}
 footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
+footer .tag{font:italic 400 20px/1.3 'Bodoni Moda',Georgia,serif;color:var(--plat)}
+.book h2.big{max-width:22ch;font-size:clamp(34px,4.2vw,54px);line-height:1.1}
+.book h2.big span{display:block}
+.book .head{align-items:start}
+.book .head>div:first-child{flex:1 1 520px}.book .head>div:last-child{flex:0 1 440px;padding-top:30px}
+h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px}
+.book .head .lead{max-width:52ch}
+.book .head .lead+.lead{margin-top:14px}
 </style>
 <script>
 // 3D runs for every visitor unless they chose the still version with the 3D switch; devices that ask for
@@ -390,7 +473,7 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 </svg>
 <header class="nav">
   <a class="logo" href="#story" aria-label="Doric Sithole, home"><svg viewBox="0 0 473.22 124"><use href="#logo-h"></use></svg></a>
-  <nav aria-label="Main"><a href="#who">About</a><a href="#ventures">Ventures</a><a href="#milestones">Milestones</a><a href="#watch">Watch</a><a href="#follow">Follow</a></nav>
+  <nav aria-label="Main"><a href="#who">About</a><a href="#framework">The Framework</a><a href="#expertise">Expertise</a><a href="#ventures">Ventures</a><a href="#watch">Watch</a></nav>
   <button class="mo" type="button" aria-label="3D motion" aria-pressed="false" hidden><span class="mo-sw" aria-hidden="true"></span><span class="mo-l" aria-hidden="true">3D<span class="mo-l2"> motion</span></span></button>
   <a class="btn" href="#book">Book Doric</a>
 </header>
@@ -403,57 +486,58 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 <div class="gl-layer" aria-hidden="true"><canvas id="gl"></canvas></div>
 
 <main>
-<section class="journey" id="story" aria-label="Unearth the diamond within">
+<section class="journey" id="story" aria-label="Reveal, refine, radiate">
   <div class="stage">
     <div class="flash"></div>
-    <div class="art">
-      <svg class="backdrop" viewBox="8 8 84 68" aria-hidden="true">
+    <div class="art" aria-hidden="true">
+      <svg class="backdrop" viewBox="8 8 84 68">
         <g fill="none" stroke="#DDE4EE" stroke-width=".5" stroke-linejoin="round">
           <polygon points="30,10 70,10 90,28 50,74 10,28" fill="rgba(220,230,255,.06)"/>
           <path d="M10 28H90M30 10L36 28L50 10L64 28L70 10M36 28L50 74L64 28"/>
         </g>
       </svg>
-      <div class="portrait"><img src="doric-cutout.webp" alt="Doric Sithole smiling, in a grey check blazer" width="931" height="1400"></div>
     </div>
     <div class="cap c1">
-      <h1>Every diamond begins as a rough stone.</h1>
-      <p>Unseen, unpolished and full of light that hasn’t found its way out yet. That is where Doric starts with every person she coaches.</p>
+      <h1><span>Lead with Purpose.</span> <span>Communicate with Power.</span> <span>Shine with Excellence.</span></h1>
+      <p>Faith-Driven Leadership, Personal Branding &amp; Communication Coaching designed to help you discover your identity, clarify your purpose, and lead with excellence for God’s glory.</p>
+      <div class="cta"><a class="btn" href="#book">Book Doric to Speak</a><a class="btn ghost" href="#expertise">Work With Doric</a></div>
     </div>
     <div class="cap c2">
-      <h2>Pressure, patience and the right cut.</h2>
-      <p>She finds the grain, shapes the message and helps the confidence come through, facet by facet.</p>
+      <h2>Every diamond begins hidden beneath layers of pressure and obscurity.</h2>
+      <p>Yet once revealed, refined, and polished, it becomes a symbol of brilliance. Human potential works the same way.</p>
     </div>
     <div class="cap c3">
-      <h2>Doric Sithole</h2>
-      <p class="roles">Communications coach · Speaker · Personal branding strategist</p>
-      <p>Founder of Blue Diamond Communications, with more than a decade in communications and brand management. She helps people unearth the diamond within.</p>
-      <div class="cta"><a class="btn" href="#book">Book Doric</a><a class="btn ghost" href="#who">Her story</a></div>
+      <p class="kicker">The Diamond Touch®</p>
+      <h2>Reveal. Refine. Radiate.</h2>
+      <p>Every person carries God-given brilliance meant to shine in leadership, career, business, and service.</p>
+      <p class="roles">Doric Sithole · Communications &amp; Personal Branding Coach · Speaker · Podcast Host · Corporate MC</p>
+      <div class="cta"><a class="btn" href="#framework">The Framework</a><a class="btn ghost" href="#who">Meet Doric</a></div>
     </div>
-    <div class="rail" aria-hidden="true"><span>Rough<i></i></span><span>Cut<i></i></span><span>Brilliance<i></i></span></div>
+    <div class="rail" aria-hidden="true"><span>Reveal<i></i></span><span>Refine<i></i></span><span>Radiate<i></i></span></div>
     <div class="cue" aria-hidden="true">Scroll<i></i></div>
   </div>
 </section>
 
 <section class="scene s4" id="who" aria-labelledby="who-k">
   <div class="pin">
-    <figure class="s4-photo"><img src="doric-african-print.webp" alt="Doric Sithole in an African-print outfit" width="720" height="1020" loading="lazy"></figure>
+    <figure class="s4-photo"><img src="doric-portrait.webp" alt="Doric Sithole in a blue and purple print top, hand at her chin" width="720" height="1020" loading="lazy"></figure>
     <div class="s4-txt">
-      <p class="kicker" id="who-k">Who · How · Why</p>
+      <p class="kicker" id="who-k">Welcome · About Doric</p>
       <div class="steps">
         <article class="step">
-          <p class="num">01 · Who she is</p>
-          <h2>Founder of Blue Diamond Communications</h2>
-          <p>Doric specialises in marketing and branding strategy, PR and risk management, and communication skills training, with more than a decade in communications and brand management.</p>
+          <p class="num">01 · Welcome</p>
+          <h2>I’m Doric Sithole</h2>
+          <p>A Communications &amp; Personal Branding Coach, Speaker, Podcast Host, and Corporate MC passionate about helping leaders discover who they are and step boldly into the purpose God has placed inside them.</p>
         </article>
         <article class="step">
-          <p class="num">02 · How she helps</p>
-          <h2>Coach, speaker and personal branding strategist</h2>
-          <p>Through her signature Diamond principles of personal branding, she helps people grow their confidence, speak with clarity and build authentic connections.</p>
+          <p class="num">02 · Over 15 years</p>
+          <h2>Leaders who communicate with confidence</h2>
+          <p>For over 15 years, Doric has helped leaders and professionals communicate with confidence, build powerful personal brands, and lead with clarity and purpose, with workshops for government, NGOs, corporate leaders, entrepreneurs and university students.</p>
         </article>
         <article class="step">
-          <p class="num">03 · Why it matters</p>
-          <h2>In the business of mining human diamonds</h2>
-          <p>She believes every person carries a unique gem within: a talent, story or purpose waiting to be discovered. Her mission is to help people unearth and refine it, so they can shine with confidence and thrive in life.</p>
+          <p class="num">03 · Her message</p>
+          <h2>You were created to shine.</h2>
+          <p>Your identity is not defined by the world, your title, or your circumstances. Your identity is rooted in who God created you to be—and when that identity is discovered, your life begins to reflect His glory.</p>
         </article>
       </div>
       <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -461,20 +545,93 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
   </div>
 </section>
 
+<section class="scene fw" id="framework" aria-labelledby="fw-h">
+  <div class="pin">
+    <header class="fw-head">
+      <p class="kicker">The Diamond Touch Leadership Framework®</p>
+      <h2 id="fw-h"><span>Reveal your identity.</span> <span>Refine your leadership.</span> <span>Radiate Excellence.</span></h2>
+      <p class="lead2">Just like a diamond must be revealed, refined, and polished to shine, leaders must clarify their identity, cultivate their character, and apply their gifts with excellence.</p>
+    </header>
+    <div class="fw-txt">
+      <div class="fw-steps">
+        <article class="fw-step">
+          <p class="num">01 · Identity</p>
+          <h3>Revealed</h3>
+          <p>Leadership begins with identity. Clarity about who you are and why you were created comes first. This stage helps leaders discover their God-given purpose, strengths, and calling, moving beyond external validation.</p>
+        </article>
+        <article class="fw-step">
+          <p class="num">02 · Growth</p>
+          <h3>Refined</h3>
+          <p>Diamonds are refined under pressure—and leaders are refined through growth, discipline, and intentional development. This stage develops mindset, character, and skills to steward influence wisely, including communication mastery, resilience, and personal branding.</p>
+        </article>
+        <article class="fw-step">
+          <p class="num">03 · Impact &amp; Legacy</p>
+          <h3>Radiate Excellence</h3>
+          <p>A diamond that has been revealed and refined shines brilliantly. Leaders in this stage show up boldly in corporate, business, ministry, or academia, leading with clarity, confidence, and excellence.</p>
+          <p>Their leadership reflects God’s glory and inspires others to pursue the same path, creating a lasting legacy of faith-driven excellence.</p>
+        </article>
+      </div>
+    </div>
+    <figure class="fw-verse"><blockquote>Arise, shine, for your light has come, and the glory of the Lord rises upon you.</blockquote><figcaption>Isaiah 60:1</figcaption></figure>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
 <section class="scene s5" id="principles" aria-labelledby="pr-h">
   <div class="pin">
     <header class="s5-head">
-      <p class="kicker">The Diamond principles</p>
+      <p class="kicker">Reveal · Refine · Radiate</p>
       <h2 id="pr-h">Five facets of a brand that shines</h2>
-      <p class="lead2">Her signature approach to personal branding, one facet at a time.</p>
+      <p class="lead2">A diamond goes through five stages before it shines, and so does a leader’s brand: her signature approach, one facet at a time.</p>
     </header>
     <ol class="ring">
-      <li class="pc"><span class="pn">01</span><b>Unearth</b><p>Find the talent, story and purpose you already carry.</p></li>
-      <li class="pc"><span class="pn">02</span><b>Cut</b><p>Shape a clear message, so people understand you the first time.</p></li>
-      <li class="pc"><span class="pn">03</span><b>Polish</b><p>Build the confidence and presence to deliver it well.</p></li>
-      <li class="pc"><span class="pn">04</span><b>Shine</b><p>Show up as your authentic brand, online and in the room.</p></li>
-      <li class="pc"><span class="pn">05</span><b>Endure</b><p>Hold your value under pressure, the way a diamond does.</p></li>
+      <li class="pc"><span class="pn">01 · Reveal</span><b>Unearth</b><p>Find the talent, story and purpose you already carry.</p></li>
+      <li class="pc"><span class="pn">02 · Refine</span><b>Cut</b><p>Shape a clear message, so people understand you the first time.</p></li>
+      <li class="pc"><span class="pn">03 · Refine</span><b>Polish</b><p>Build the confidence and presence to deliver it well.</p></li>
+      <li class="pc"><span class="pn">04 · Radiate</span><b>Shine</b><p>Show up as your authentic brand, online and in the room.</p></li>
+      <li class="pc"><span class="pn">05 · Radiate</span><b>Endure</b><p>Hold your value under pressure, the way a diamond does.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="xp" id="expertise" aria-labelledby="xp-h">
+  <div class="wrap">
+    <header class="xp-head">
+      <p class="kicker">Signature expertise</p>
+      <h2 id="xp-h">Empowering leaders through five core areas</h2>
+    </header>
+    <ol class="xp-grid">
+      <li><span class="xn">01</span><h3>Personal Branding</h3><p>Helping leaders clarify their message, influence, and visibility so they can stand out authentically.</p></li>
+      <li><span class="xn">02</span><h3>Identity &amp; Purpose</h3><p>Helping individuals discover who they are and the assignment placed on their lives.</p></li>
+      <li><span class="xn">03</span><h3>Faith-Driven Excellence</h3><p>Teaching leaders to pursue excellence not for recognition but as stewardship for God’s glory.</p></li>
+      <li><span class="xn">04</span><h3>Leadership Development</h3><p>Equipping leaders with principles that transform influence and impact.</p></li>
+      <li class="boss"><span class="xn">05</span><h3>Communication Mastery</h3><p>Through Doric’s signature training, <b>Communicate Like A B.O.S.S</b>, leaders learn how to speak with clarity, authority, and confidence.</p></li>
+    </ol>
+    <div class="sp" id="speaking">
+      <div class="sp-txt">
+        <p class="kicker">Speaking · MC · Moderator · Voice Over</p>
+        <h2>Bold, elegant and transformational</h2>
+        <p class="lead2">Doric Sithole is a dynamic speaker and Master of Ceremonies known for delivering bold, elegant, and transformational messages.</p>
+        <h3>Her speaker sessions include</h3>
+        <ul class="sp-list">
+          <li>Keynote addresses that inspire leaders to discover their identity and purpose</li>
+          <li>Workshops and training sessions for personal development and leadership excellence</li>
+          <li>Panel discussions and breakout sessions tailored to corporate, academic, and ministry audiences</li>
+        </ul>
+        <h3>She also serves as</h3>
+        <ul class="sp-list">
+          <li>Moderator for conferences and panel discussions</li>
+          <li>Voice Over Artist for corporate videos, podcasts, and brand campaigns</li>
+        </ul>
+        <h3>Her sessions combine</h3>
+        <ul class="sp-mix"><li>Faith principles</li><li>Leadership development</li><li>Communication strategy</li><li>Personal growth insights</li></ul>
+        <p class="sp-goal">Doric’s goal is simple: to challenge audiences to think differently, grow spiritually, and lead with excellence, while ensuring events are engaging, seamless, and unforgettable.</p>
+      </div>
+      <div class="sp-ph">
+        <figure><img src="stage-tut.webp" alt="Doric Sithole speaking into a microphone at a Tshwane University of Technology event" width="468" height="585" loading="lazy"><figcaption>At Tshwane University of Technology</figcaption></figure>
+        <figure><img src="stage-wim.webp" alt="Doric Sithole seated on a sofa, speaking into a microphone, in front of a Women in the Marketplace backdrop" width="640" height="800" loading="lazy"><figcaption>At Women in the Marketplace, I AM NEXT</figcaption></figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -503,9 +660,9 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
         </article>
         <article class="vp">
           <img class="vlogo dark" src="diamond-touch.webp" alt="The Diamond Touch with Doric Sithole: Refined and Radiant Leaders, coming soon" width="540" height="540" loading="lazy">
-          <h3>The Diamond Touch</h3>
-          <p class="meta">Her new YouTube show · coming soon</p>
-          <p>The Diamond Touch with Doric Sithole, for refined and radiant leaders. She also co-created and hosts #UnlockWomen, a podcast on financial freedom for women.</p>
+          <h3>The Diamond Touch Podcast<sup>®</sup></h3>
+          <p class="meta">Identity in Christ · Purpose · Leadership · Communication · Growth</p>
+          <p>A podcast for leaders and aspiring leaders who want to grow spiritually while developing the skills to lead in today’s world. Rooted in the wisdom of scripture, it helps leaders anchor their influence in God and become agents of impact in their spheres.</p>
         </article>
       </div>
     </div>
@@ -566,8 +723,8 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
     <div class="finale">
       <svg class="flogo full" viewBox="0 0 380.49 217.85" role="img" aria-label="Doric Sithole"><use href="#logo-st"></use></svg>
       <svg class="flogo open" viewBox="0 0 380.49 217.85" role="img" aria-label="Doric Sithole"><use href="#logo-st-open"></use></svg>
-      <p>Unearth the diamond within.</p>
-      <a class="btn" href="#book">Book Doric</a>
+      <p>Reveal. Refine. Radiate.</p>
+      <a class="btn" href="#book">Book Doric to Speak</a>
     </div>
   </div>
 </section>
@@ -586,17 +743,23 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
       </div>
     </div>
     <div class="head">
-      <h2>Book Doric</h2>
-      <p class="lead">Keynotes, coaching and training for leaders, teams, and women ready to shine.</p>
+      <div>
+        <p class="kicker">Book Doric</p>
+        <h2 class="big"><span>Your life carries purpose.</span> <span>Your voice carries influence.</span> <span>Your leadership carries impact.</span></h2>
+      </div>
+      <div>
+        <p class="lead">The question is not whether you have potential—it’s whether you are ready to shine with excellence.</p>
+        <p class="lead">If you’re ready to discover your identity, refine your leadership, and radiate excellence in your career, business, ministry, or studies, let’s take that next step together.</p>
+      </div>
     </div>
     <div class="book-grid">
       <ul class="services">
-        <li><i></i><b>Keynote speaking</b><span>Conferences, summits and women’s events.</span></li>
-        <li><i></i><b>One-on-one coaching</b><span>Life and communications coaching that builds resilience.</span></li>
-        <li><i></i><b>Personal branding strategy</b><span>Find your story, your voice and how you show up.</span></li>
-        <li><i></i><b>Corporate training</b><span>Communication skills, emotional intelligence and change.</span></li>
-        <li><i></i><b>Women in leadership</b><span>Workshops and conversations that grow confident leaders.</span></li>
-        <li><i></i><b>Host and presenter</b><span>Events, panels and corporate broadcasts.</span></li>
+        <li><i></i><b>Speaking engagements</b><span>Keynote addresses that inspire leaders to discover their identity and purpose.</span></li>
+        <li><i></i><b>Leadership training</b><span>Equipping leaders with principles that transform influence and impact.</span></li>
+        <li><i></i><b>Corporate workshops</b><span>Workshops and training sessions for personal development and leadership excellence.</span></li>
+        <li><i></i><b>Master of Ceremonies / Moderator</b><span>Conferences, panel discussions and events that are engaging, seamless, and unforgettable.</span></li>
+        <li><i></i><b>Voice Over projects</b><span>Corporate videos, podcasts, and brand campaigns.</span></li>
+        <li><i></i><b>Personal branding coaching</b><span>Clarify your message, influence, and visibility so you can stand out authentically.</span></li>
       </ul>
       <form class="enquiry" aria-labelledby="enq-h">
         <h3 id="enq-h">Send an enquiry</h3>
@@ -604,7 +767,7 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
         <label>Email<input type="email" name="email" autocomplete="email" required></label>
         <label>Organisation <span>(optional)</span><input name="org" autocomplete="organization"></label>
         <div class="row2">
-          <label>Service<select name="service"><option>Keynote speaking</option><option>One-on-one coaching</option><option>Personal branding strategy</option><option>Corporate training</option><option>Women in leadership</option><option>Host and presenter</option><option>Something else</option></select></label>
+          <label>Service<select name="service"><option>Speaking engagement</option><option>Leadership training</option><option>Corporate workshop</option><option>Master of Ceremonies / Moderator</option><option>Voice Over project</option><option>Personal branding coaching</option><option>Something else</option></select></label>
           <label>Preferred date<input type="date" name="date"></label>
         </div>
         <label>Message<textarea name="message" rows="4"></textarea></label>
@@ -612,7 +775,6 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
         <p class="sent-note" role="status" tabindex="-1" hidden>Thank you. Online enquiries open soon; for now, please message Doric on <a href="https://www.instagram.com/doricsithole/">Instagram</a>.</p>
       </form>
     </div>
-    <p class="note">Sample services taken from her profile; Doric will confirm the final list and where enquiries go.</p>
   </div>
 </section>
 </main>
@@ -620,6 +782,7 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 <footer id="follow">
   <div class="wrap">
     <a class="logo" href="#story" aria-label="Back to top"><svg viewBox="0 0 473.22 124"><use href="#logo-h"></use></svg></a>
+    <p class="tag">Reveal. Refine. Radiate.</p>
     <div class="social">
       <a href="https://www.instagram.com/doricsithole/"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="13" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="4" r=".9" fill="currentColor"/></svg>Instagram @doricsithole</a>
       <a href="https://www.tiktok.com/@doricsithole"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1.5v8.3a2.6 2.6 0 1 1-2.6-2.6M9.5 1.5c.3 2 1.6 3.3 3.6 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>TikTok @doricsithole</a>
@@ -632,9 +795,14 @@ footer small{flex-basis:100%;font-size:13px;color:#7F8BA0}
 <script>
 // the 3D switch, and the note that explains the still version; plain script so it works even if the 3D code can't load
 (function () {
+  // the top bar turns solid while the plain Expertise section scrolls beneath it, so its text never runs under the menu
+  var navEl = document.querySelector('.nav'), xpS = document.getElementById('expertise');
+  if (navEl && xpS && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { navEl.classList.toggle('solid', en[0].isIntersecting); }, { rootMargin: '0px 0px -90% 0px' }).observe(xpS);
+})();
+(function () {
   var M = window.DS_MOTION, btn = document.querySelector('.mo'), tip = document.querySelector('.mo-tip');
   var msg = tip.querySelector('.mo-msg'), on = tip.querySelector('.mo-on'), x = tip.querySelector('.mo-x');
-  var ids = ['story', 'who', 'principles', 'ventures', 'milestones', 'proof', 'book', 'follow'], settled = false;
+  var ids = ['story', 'who', 'framework', 'principles', 'expertise', 'ventures', 'milestones', 'proof', 'book', 'follow'], settled = false;
   var NOGL = "This browser can't show the 3D version, so you're seeing the still one. Turning on hardware acceleration, or opening the site in another browser, usually fixes it.";
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   // reload into the chosen mode at the section the visitor was reading
@@ -738,12 +906,15 @@ function start(renderer) {
   const root = document.documentElement;
   root.classList.add('live');
   const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-  const HERO = 0, WHO = 1, PRI = 2, VEN = 3, MIL = 4, PRO = 5, BOOK = 6;
-  const secs = ['#story', '#who', '#principles', '#ventures', '#milestones', '#proof', '#book'].map($);
+  const HERO = 0, WHO = 1, FW = 2, PRI = 3, VEN = 4, MIL = 5, PRO = 6, BOOK = 7;
+  const secs = ['#story', '#who', '#framework', '#principles', '#ventures', '#milestones', '#proof', '#book'].map($);
   const M = secs.map(() => ({ top: 0, h: 1 })), S = secs.map(() => ({ enter: 0, prog: 0, pin: 0 })), Wt = new Float32Array(secs.length);
-  const caps = $$('.cap'), rail = $$('.rail span'), cue = $('.cue'), flash = $('.flash'), art = $('.art'), portrait = $('.portrait');
+  // the expertise section is plain and opaque: while it fills the screen the 3D layer behind it isn't drawn
+  const xpEl = $('#expertise'), XP = { top: 0, h: 0 };
+  const caps = $$('.cap'), rail = $$('.rail span'), cue = $('.cue'), flash = $('.flash');
   const steps = $$('.step'), sdots = $$('.s4 .dots i'), s4txt = $('.s4-txt'), kick4 = $('#who-k'), dots4 = $('.s4 .dots');
-  let lines4 = [];
+  const fwHead = $('.fw-head'), fwTxt = $('.fw-txt'), fwSteps = $$('.fw-step'), fwVerse = $('.fw-verse'), fwDotBox = $('.fw .dots'), fwDots = $$('.fw .dots i');
+  let lines4 = [], linesFw = [], fwShift = 0;
   const cards = $$('.pc');
   const vtabs = $$('.vtabs button'), vps = $$('.vp'), plates = $$('.vplate'), s6txt = $('.s6-txt');
   // the Blue Diamond plate is the logo-reveal clip: it plays from the start each time that venture comes forward
@@ -789,14 +960,21 @@ function start(renderer) {
         gl_FragColor = vec4(col, 1.0); }` }));
   bg.frustumCulled = false; bg.renderOrder = -100; scene.add(bg);
 
-  // studio light box: dark room with bright soft boxes, so the facets flash black and white like a real stone
+  const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
+  // studio light box for the diamond: a dark room with bright soft boxes and a scatter of small lamps, rendered once into
+  // a cube map. A real stone flashes black and white because each facet sees a different part of the room.
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const studio = new THREE.Scene(); studio.background = new THREE.Color(0x0d1830);
+  const studio = new THREE.Scene(); studio.background = new THREE.Color(0x0e1830);
   const box = (w, h, x, y, z, k, tint = 0xffffff) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };
-  box(6, 1.2, 0, 7, 0, 7); box(1.2, 5, 7, 1, 2, 5); box(1.2, 5, -7, 1, -2, 4, 0xcfe0ff); box(4, .8, 2, -2, 7, 6);
-  box(.6, 3, -3, 3, 6, 9); box(.6, 3, 4, 2, -6, 8, 0xdde8ff); box(3, .5, -4, -4, -5, 3, 0x9fbfff); box(8, 8, 0, -9, 0, .25, 0x2a4a8a);
-  const studioEnv = pmrem.fromScene(studio, .02).texture;
+  box(5, .9, 0, 7, 1.5, 4.5); box(1.2, 5, 7, 1, 2, 5); box(1.2, 5, -7, 1, -2, 4, 0xcfe0ff); box(4, .8, 2, -2, 7, 6);
+  box(.6, 3, -3, 3, 6, 9); box(.6, 3, 4, 2, -6, 8, 0xdde8ff); box(3, .5, -4, -4, -5, 3, 0x9fbfff); box(8, 8, 0, -9, 0, .2, 0x2a4a8a);
+  // soft boxes around the viewer, so the stone face-up throws back white light rather than the dark room
+  box(2.6, 1.2, 5, 3, 5, 4.5); box(2.6, 1.2, -5, 3, 5, 4); box(1.4, 2.6, -5.5, -1.5, 4.5, 3, 0xd8e6ff); box(1.4, 2.6, 5.5, -1.5, 4.5, 3); box(3.5, .7, 0, 5.5, 5, 3.5);
+  for (let i = 0; i < 60; i++) { const y = 1 - (i + .5) / 60 * 2, r = Math.sqrt(1 - y * y), a = i * 2.39996, s = .2 + hash(i, 3, 1) * .45;
+    box(s, s, Math.cos(a) * r * 8, y * 8, Math.sin(a) * r * 8, 2 + hash(i, 1, 9) * 10, hash(i, 5, 5) > .78 ? 0xc8dcff : 0xffffff); }
+  const envRT = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType });
+  new THREE.CubeCamera(.1, 30, envRT).update(renderer, studio);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), .04).texture;
   const key = new THREE.DirectionalLight(0xd8e6ff, 2.2); key.position.set(3, 4, 5); scene.add(key);
   const rim = new THREE.DirectionalLight(0x5b8fe0, 3); rim.position.set(-4, 1, -3); scene.add(rim);
@@ -809,7 +987,6 @@ function start(renderer) {
   const dotTex = spriteTex([[0, 'rgba(255,255,255,1)'], [.3, 'rgba(200,220,255,.5)'], [1, 'rgba(200,220,255,0)']]);
 
   // ---- 1-3: rough stone, a displaced icosahedron split into chunks that fly apart ----
-  const hash = (x, y, z) => { const h = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return h - Math.floor(h); };
   const noise = (x, y, z) => { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z); const s = (t) => t * t * (3 - 2 * t);
     const u = s(x - xi), v = s(y - yi), w = s(z - zi); let r = 0;
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) r += hash(xi + a, yi + b, zi + c) * (a ? u : 1 - u) * (b ? v : 1 - v) * (c ? w : 1 - w);
@@ -837,23 +1014,73 @@ function start(renderer) {
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
   const heroG = new THREE.Group(); heroG.add(rock, glow); scene.add(heroG);
 
-  // ---- the brilliant-cut diamond (same proportions as the logo's diamond) ----
-  const N = 16, R = 1, Tt = .5, HC = .45, HP = 1.15, G = .035;
+  // ---- the diamond: a round brilliant of 57 facets, with the outline of the logo's diamond ----
+  // girdle radius 1, crown .45 high, pavilion 1.15 deep; table, 8 stars, 8 bezels, 16 upper and 16 lower girdle facets, 8 pavilion mains.
+  // The star and lower-girdle points sit at the heights that keep every kite facet flat, so the stone is convex.
+  const N8 = 8, HC = .45, HP = 1.15, G = .035, RT = .5, RS = .76, RQ = .3, C8 = Math.cos(Math.PI / 8);
+  const HS = HC * (1 - RS * C8) / (1 - RT), HQ = -HP + (HP - G) * RQ * C8;
+  const at = (r, y, k) => [Math.cos(k / N8 * TAU) * r, y, Math.sin(k / N8 * TAU) * r];
   const pts = [], tri = (a, b, c) => { const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], ac = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
     const n = [ab[1] * ac[2] - ab[2] * ac[1], ab[2] * ac[0] - ab[0] * ac[2], ab[0] * ac[1] - ab[1] * ac[0]];
     const m = [(a[0] + b[0] + c[0]) / 3, (a[1] + b[1] + c[1]) / 3 + .2, (a[2] + b[2] + c[2]) / 3];
     if (n[0] * m[0] + n[1] * m[1] + n[2] * m[2] < 0) pts.push(...a, ...c, ...b); else pts.push(...a, ...b, ...c); };
-  const ringPts = (r, y, off) => Array.from({ length: N }, (_, k) => { const a = (k + off) / N * TAU; return [Math.cos(a) * r, y, Math.sin(a) * r]; });
-  const A = ringPts(Tt, HC, 0), B = ringPts(R, 0, .5), B2 = ringPts(R, -G, .5), C = ringPts(.5, -.62, 0), top = [0, HC, 0], cul = [0, -HP, 0];
-  for (let k = 0; k < N; k++) { const n = (k + 1) % N;
-    tri(top, A[k], A[n]); tri(A[k], A[n], B[k]); tri(A[n], B[n], B[k]);
-    tri(B[k], B[n], B2[k]); tri(B[n], B2[n], B2[k]);
-    tri(C[k], C[n], B2[k]); tri(C[n], B2[n], B2[k]); tri(cul, C[k], C[n]); }
+  const top = [0, HC, 0], cul = [0, -HP, 0], crown = [];
+  for (let k = 0; k < N8; k++) {
+    const T = at(RT, HC, k), T1 = at(RT, HC, k + 1), St = at(RS, HS, k + .5), Sm = at(RS, HS, k - .5);
+    const Gk = at(1, 0, k), Hk = at(1, 0, k + .5), G1 = at(1, 0, k + 1);
+    const Gb = at(1, -G, k), Hb = at(1, -G, k + .5), G1b = at(1, -G, k + 1), Q = at(RQ, HQ, k + .5), Qm = at(RQ, HQ, k - .5);
+    tri(top, T, T1); tri(T, T1, St);                                        // table, star
+    tri(T, St, Gk); tri(T, Gk, Sm);                                         // bezel
+    tri(St, Gk, Hk); tri(St, Hk, G1);                                       // upper girdle
+    tri(Gk, Hk, Gb); tri(Hk, Hb, Gb); tri(Hk, G1, Hb); tri(G1, G1b, Hb);    // girdle
+    tri(Gb, Hb, Q); tri(Hb, G1b, Q);                                        // lower girdle
+    tri(Gb, Q, cul); tri(Gb, cul, Qm);                                      // pavilion main
+    crown.push(T, St, Hk);
+  }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3)); dg.computeVertexNormals();
-  const dMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .02, transmission: 1, thickness: 1.3, ior: 2.42, dispersion: 2.5,
-    envMap: studioEnv, envMapIntensity: 1.6, specularIntensity: 1, attenuationColor: new THREE.Color('#d9e4ff'), attenuationDistance: 2.6, flatShading: true });
+  // the facet planes (outward normal, distance): inside a convex stone a ray only has to test these to find where it meets the surface
+  const planes = [], pa = new THREE.Vector3(), pb = new THREE.Vector3(), pc = new THREE.Vector3();
+  for (let i = 0; i < pts.length; i += 9) {
+    pa.fromArray(pts, i); pb.fromArray(pts, i + 3).sub(pa); pc.fromArray(pts, i + 6).sub(pa);
+    const n = pb.clone().cross(pc).normalize(), d = n.dot(pa);
+    if (!planes.some((p) => p.x * n.x + p.y * n.y + p.z * n.z > .9999 && Math.abs(p.w - d) < 1e-5)) planes.push(new THREE.Vector4(n.x, n.y, n.z, d));
+  }
+  // The stone is traced like a real one: light refracts in, bounces off the inside of the facets (mostly total internal reflection),
+  // and leaves wherever it can, picking up the studio behind it. Red, green and blue bend by slightly different amounts, which is the fire.
+  const dU = { env: { value: envRT.texture }, pl: { value: planes }, cam: { value: new THREE.Vector3() }, rot: { value: new THREE.Matrix3() }, gain: { value: 1 }, fire: { value: 1 } }, GAIN = .44;
+  const dMat = new THREE.ShaderMaterial({ uniforms: dU, defines: { NP: planes.length, BOUNCES: innerWidth < 761 ? 4 : 5 },
+    vertexShader: `varying vec3 vP; varying vec3 vN;
+      void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform samplerCube env; uniform vec4 pl[NP]; uniform vec3 cam; uniform mat3 rot; uniform float gain, fire;
+      varying vec3 vP; varying vec3 vN;
+      vec3 look(vec3 d){ return textureCube(env, rot * d).rgb; }
+      float schlick(float c, float f0){ return f0 + (1.0 - f0) * pow(1.0 - c, 5.0); }
+      vec3 inside(vec3 p, vec3 d, float ior){
+        float f0 = pow((ior - 1.0) / (ior + 1.0), 2.0), k = 1.0; vec3 acc = vec3(0.0);
+        for (int b = 0; b < BOUNCES; b++) {
+          float tm = 1e4; vec3 nh = vec3(0.0, 1.0, 0.0);
+          for (int i = 0; i < NP; i++) { float dn = dot(d, pl[i].xyz);
+            if (dn > 1e-4) { float t = max((pl[i].w - dot(p, pl[i].xyz)) / dn, 0.0); if (t < tm) { tm = t; nh = pl[i].xyz; } } }
+          p += d * tm;
+          vec3 o = refract(d, -nh, ior);
+          if (dot(o, o) > 0.0) { float F = schlick(dot(o, nh), f0); acc += k * (1.0 - F) * look(o); k *= F; }
+          d = reflect(d, -nh);
+        }
+        return acc + k * look(d) * 0.5;
+      }
+      void main(){
+        vec3 n = normalize(vN), rd = normalize(vP - cam);
+        float F = schlick(clamp(-dot(rd, n), 0.0, 1.0), 0.172), sp = 0.022 * fire;
+        vec3 t = vec3(inside(vP, refract(rd, n, 1.0 / (2.418 - sp)), 2.418 - sp).r,
+                      inside(vP, refract(rd, n, 1.0 / 2.418), 2.418).g,
+                      inside(vP, refract(rd, n, 1.0 / (2.418 + sp)), 2.418 + sp).b);
+        vec3 col = F * look(reflect(rd, n)) * 1.3 + (1.0 - F) * t * vec3(0.97, 0.985, 1.03);
+        gl_FragColor = vec4(col * gain, 1.0);
+      }` });
   dMat.polygonOffset = true; dMat.polygonOffsetFactor = 1; dMat.polygonOffsetUnits = 2;
-  const diamond = new THREE.Mesh(dg, dMat);
+  const diamond = new THREE.Mesh(dg, dMat), dInv = new THREE.Matrix4();
+  diamond.onBeforeRender = (r, s, cam) => { dInv.copy(diamond.matrixWorld).invert(); dU.cam.value.copy(cam.position).applyMatrix4(dInv); dU.rot.value.setFromMatrix4(diamond.matrixWorld); };
+  // the facet lines only show while the stone is being cut in the opening scene
   const eg = new THREE.EdgesGeometry(dg, 1), eCount = eg.attributes.position.count / 2;
   const eMat = new THREE.LineBasicMaterial({ color: 0xe6eef8, transparent: true, opacity: 0, depthWrite: false });
   const gem = new THREE.Group(); gem.add(diamond, new THREE.LineSegments(eg, eMat)); scene.add(gem);
@@ -864,9 +1091,18 @@ function start(renderer) {
     const gr = g.createRadialGradient(0, 0, 0, 0, 0, 22); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(1, 'rgba(190,215,255,0)'); g.fillStyle = gr; g.fillRect(-64, -64, 128, 128);
     g.fillStyle = '#fff'; for (let r = 0; r < 2; r++) { g.beginPath(); g.moveTo(0, -62); g.lineTo(3, 0); g.lineTo(0, 62); g.lineTo(-3, 0); g.closePath(); g.fill(); g.rotate(Math.PI / 2); } }
   const starTex = new THREE.CanvasTexture(starC); starTex.colorSpace = THREE.SRGBColorSpace;
-  const twinkles = [...A.filter((_, k) => k % 2 === 0), ...B.filter((_, k) => k % 3 === 1), top].map((v, i) => {
+  const twinkles = [...crown.filter((_, k) => k % 4 === 0), top].map((v, i) => {
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: starTex, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, opacity: 0, rotation: hash(i, 4, 4) * .8 }));
     s.position.set(v[0] * 1.01, v[1] + .01, v[2] * 1.01); s.userData = { ph: hash(i, 7, 3) * 6.28, sp: .9 + hash(i, 2, 9) * 1.4 }; gem.add(s); return s; });
+  // a horizontal lens streak across the stone when it radiates, like the light catching a camera lens in her logo reveal
+  const streakC = document.createElement('canvas'); streakC.width = 512; streakC.height = 64;
+  { const g = streakC.getContext('2d'), gr = g.createLinearGradient(0, 0, 512, 0);
+    gr.addColorStop(0, 'rgba(120,160,255,0)'); gr.addColorStop(.35, 'rgba(170,200,255,.35)'); gr.addColorStop(.5, 'rgba(255,255,255,1)'); gr.addColorStop(.65, 'rgba(170,200,255,.35)'); gr.addColorStop(1, 'rgba(120,160,255,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 512, 64); g.globalCompositeOperation = 'destination-in';
+    const gv = g.createLinearGradient(0, 0, 0, 64); gv.addColorStop(0, 'rgba(0,0,0,0)'); gv.addColorStop(.5, 'rgba(0,0,0,1)'); gv.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gv; g.fillRect(0, 0, 512, 64); }
+  const streakTex = new THREE.CanvasTexture(streakC); streakTex.colorSpace = THREE.SRGBColorSpace;
+  const streak = new THREE.Sprite(new THREE.SpriteMaterial({ map: streakTex, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false, transparent: true, opacity: 0 }));
+  streak.scale.set(4.6, .18, 1); streak.position.y = .1; gem.add(streak);
 
   // ---- dust ----
   const DN = 700, dp = new Float32Array(DN * 3);
@@ -880,9 +1116,9 @@ function start(renderer) {
   const photoTex = (url) => { const t = tl.load(url, () => renderer.initTexture(t)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   const maskTex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; draw(g, w, h); return new THREE.CanvasTexture(c); };
 
-  // ---- 4: the African-print portrait in a facet-cut frame ----
+  // ---- 4: her portrait in a facet-cut frame ----
   const FACET = [[.16, 0], [.84, 0], [1, .13], [1, 1], [0, 1], [0, .13]], PA = 720 / 1020;
-  const photoMat = new THREE.MeshBasicMaterial({ map: photoTex('doric-african-print.webp'), transparent: true, opacity: 0, depthWrite: false,
+  const photoMat = new THREE.MeshBasicMaterial({ map: photoTex('doric-portrait.webp'), color: 0xe4e4e4, transparent: true, opacity: 0, depthWrite: false,
     alphaMap: maskTex(256, 362, (g, w, h) => { g.beginPath(); FACET.forEach(([x, y], i) => g[i ? 'lineTo' : 'moveTo'](x * w, y * h)); g.closePath(); g.fill(); }) });
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(PA, 1), photoMat);
   const frameMat = new THREE.LineBasicMaterial({ color: 0xdfe7f2, transparent: true, opacity: 0, depthWrite: false });
@@ -893,23 +1129,8 @@ function start(renderer) {
   const ringMat = new THREE.LineBasicMaterial({ color: 0xcfdcf0, transparent: true, opacity: 0, depthWrite: false });
   const ring = new THREE.LineLoop(new THREE.BufferGeometry(), ringMat); scene.add(ring);
 
-  // ---- 6: her cut-out portrait, with three smaller gems for her ventures ----
-  const herMat = new THREE.MeshBasicMaterial({ map: photoTex('doric-cutout.webp'), transparent: true, opacity: 0, depthWrite: false,
-    alphaMap: maskTex(4, 256, (g) => { const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#fff'); gr.addColorStop(.62, '#fff'); gr.addColorStop(.97, '#000'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); }) });
-  const her = new THREE.Mesh(new THREE.PlaneGeometry(931 / 1400, 1), herMat); scene.add(her);
-  const VC = [{ c: '#d4ebff', a: '#2E9BE6' }, { c: '#fff0d2', a: '#E2A33A' }, { c: '#efe6ff', a: '#8F63F2' }];
-  const tints = VC.map((v) => new THREE.Color(v.a)), veg = new THREE.EdgesGeometry(dg, 1);
-  const vgems = VC.map((v) => {
-    const g = new THREE.Group();
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: new THREE.Color(v.a), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
-    halo.scale.setScalar(3.4);
-    const body = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(v.c), metalness: 0, roughness: .02, transmission: 1, thickness: 1, ior: 2.2, dispersion: 1.2,
-      envMap: studioEnv, envMapIntensity: 2.6, specularIntensity: 1, attenuationColor: new THREE.Color(v.a), attenuationDistance: 2.4, flatShading: true });
-    body.polygonOffset = true; body.polygonOffsetFactor = 1; body.polygonOffsetUnits = 2;
-    // facet lines in a pale version of the venture colour, so each reads as a cut stone like the main diamond
-    const lines = new THREE.LineSegments(veg, new THREE.LineBasicMaterial({ color: new THREE.Color(v.a).lerp(new THREE.Color(0xffffff), .55), transparent: true, opacity: .85, depthWrite: false }));
-    g.add(halo, new THREE.Mesh(dg, body), lines);
-    g.userData.halo = halo; g.visible = false; scene.add(g); return g; });
+  // ---- 6: each venture tints the room in its own colour ----
+  const tints = ['#2E9BE6', '#E2A33A', '#8F63F2'].map((c) => new THREE.Color(c));
 
   // ---- 8: sparks rising behind the testimonials ----
   const SN = 240, spP = new Float32Array(SN * 3), spV = new Float32Array(SN);
@@ -938,20 +1159,21 @@ function start(renderer) {
     camera.aspect = asp; camera.updateProjectionMatrix();
     const camZ = mob ? 9 : 7, vh = 2 * camZ * TAN, vw = vh * asp;
     L = { camZ, vh, vw, mob };
-    if (mob) { const s = Math.min(1.2, vw * .46); Object.assign(L, { x0: 0, y0: vh * .17, rock: Math.min(.7, vw * .22), rx: 0, rs: s, ry: vh / 2 - vh * .31 + .3675 * s }); }
-    else { const rs = Math.min(1.35, vh * .56 / 1.635, vw * .34 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .85, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs + vh * .06 }); }
+    if (mob) { const s = Math.min(.95, vw * .34); Object.assign(L, { x0: 0, y0: vh * .17, rock: Math.min(.7, vw * .22), rx: 0, rs: s, ry: vh / 2 - vh * .31 + .3675 * s }); }
+    else { const rs = Math.min(1.45, vh * .6 / 1.635, vw * .3 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .85, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs }); }
     // 4: gem on the right, then the photo takes its place and the gem becomes a small jewel on the frame's corner
-    { const ph = mob ? vh * .4 : vh * .7, px = mob ? 0 : vw * .2, py = mob ? vh * .2 : 0, pw = ph * PA;
+    { const ph = mob ? vh * .4 : vh * .7, px = mob ? 0 : vw * .2, py = mob ? vh * .225 : 0, pw = ph * PA;
       L.s4 = { x: px, y: mob ? vh * .2 : vh * .02, s: mob ? Math.min(.95, vw * .36, vh * .3 / 1.635) : Math.min(1.15, vh * .5 / 1.635, vw * .3 / 2),
         px, py, ph, ax: px - pw * .41, ay: py + ph * .45, as: pw * .1 }; }
+    // the framework: the gem stands opposite each stage, crossing the centre between them, then takes the centre for the verse.
+    // y is where the middle of the stone sits (its origin is the girdle, .3675 of its size above the middle)
+    L.fw = mob ? { x: 0, y: vh * .2, s: Math.min(.8, vw * .3), big: Math.min(1, vw * .38) }
+               : { x: vw * .21, y: 0, s: Math.min(1.15, vh * .5 / 1.635, vw * .28 / 2), big: Math.min(1.3, vh * .5 / 1.635), vy: vh * .1 };
     // 5: small gem at the centre of a tilted ring of cards
     L.s5 = mob ? { x: 0, y: -vh * .04, s: Math.min(.42, vw * .16), rx: vw * .3, rz: 1.2, tilt: .62, yc: -vh * .1 }
                : { x: 0, y: vh * .02, s: .5, rx: Math.min(vw * .33, 3.1), rz: 1.5, tilt: .62, yc: -vh * .04 };
-    // 6: the camera moves in a little; her portrait on the right, the chosen venture gem flies out to her left
-    { const d6 = camZ - .35, vh6 = 2 * d6 * TAN, vw6 = vh6 * asp;
-      L.vh6 = vh6;
-      if (mob) { const ph = vh6 * .46; L.s6 = { px: vw6 * .16, ph, pb: vh6 * .5 - vh6 * .58, ox: vw6 * .16, oy: vh6 * .5 - vh6 * .38, orx: vw6 * .3, orz: .8, vs: .2, f: W2(W * .24, H * .36, d6) }; }
-      else { const ph = vh6 * .86; L.s6 = { px: vw6 * .23, ph, pb: -vh6 / 2, ox: vw6 * .23, oy: -vh6 * .05, orx: 1.55, orz: 1, vs: .26, f: W2(W * .52, H * .64, d6) }; } }
+    // 6: the camera moves in a little; the venture's own clip or logo takes the stage
+    L.vh6 = 2 * (camZ - .35) * TAN;
     // 8: gem beside the quote (above it on phones), later inside the logo
     L.s8 = mob ? { x: 0, y: vh * .23, s: Math.min(.5, vw * .17) } : { x: vw * .21, y: -vh * .01, s: .62 };
     // the orbit line for 5
@@ -959,21 +1181,23 @@ function start(renderer) {
     ring.geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); ring.geometry.computeBoundingSphere();
   }
 
-  // break the scene 4 text into lines so each one can rise in turn
+  // break the step text of "About" and the framework into lines so each one can rise in turn
   function splitLines() {
     if (W === splitW) return; splitW = W;
-    steps.forEach((st) => { let n = 0;
-      st.querySelectorAll('h2, p').forEach((el) => {
+    [...steps, ...fwSteps].forEach((st) => { let n = 0;
+      st.querySelectorAll('h2, h3, p').forEach((el) => {
         const text = el.dataset.t || (el.dataset.t = el.textContent.trim().replace(/\s+/g, ' '));
         el.textContent = '';
-        const spans = text.split(' ').map((w, i) => { const s = document.createElement('span'); s.textContent = (i ? ' ' : '') + w; el.append(s); return s; });
+        // words are measured unbreakable (so "faith-driven" can't split at its hyphen), with plain spaces between them
+        const spans = text.split(' ').map((w, i) => { if (i) el.append(' '); const s = document.createElement('span'); s.style.whiteSpace = 'nowrap'; s.textContent = w; el.append(s); return s; });
         const lines = []; let top = null;
         spans.forEach((s) => { const t = s.offsetTop; if (top === null || t > top + 4) { lines.push([]); top = t; } lines[lines.length - 1].push(s.textContent); });
         el.textContent = '';
-        lines.forEach((ws) => { const l = document.createElement('span'); l.className = 'ln'; l.style.setProperty('--i', n++); l.textContent = ws.join('').trim(); el.append(l); });
+        lines.forEach((ws) => { const l = document.createElement('span'); l.className = 'ln'; l.style.setProperty('--i', n++); l.textContent = ws.join(' '); el.append(l); });
       });
     });
     lines4 = steps.map((st) => [...st.querySelectorAll('.ln')]);
+    linesFw = fwSteps.map((st) => [...st.querySelectorAll('.ln')]);
   }
 
   function measure() {
@@ -990,6 +1214,8 @@ function start(renderer) {
     const [lw] = W2(W / 2 + fr.width * (76.9 / 380.49), 0);
     Object.assign(L.s8, { lx, ly, ls: lw / 1.97 });
     s4shift = L.mob ? 0 : Math.max(0, s4txt.clientWidth - steps[0].offsetWidth);
+    fwShift = L.mob ? 0 : Math.max(0, fwTxt.clientWidth - fwSteps[0].offsetWidth);
+    { const r = xpEl.getBoundingClientRect(); XP.top = r.top + scrollY; XP.h = r.height; }
     s6shift = L.mob ? 0 : Math.max(0, W - 2 * s6txt.offsetLeft - s6txt.offsetWidth);
     s8shift = L.mob ? 0 : Math.max(0, qbox.clientWidth - quotes[0].offsetWidth);
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); M[i].top = r.top + scrollY; M[i].h = r.height; });
@@ -1020,13 +1246,20 @@ function start(renderer) {
   addEventListener('scroll', () => { if (glide.busy && Math.abs(scrollY - glide.y) > 4) glide.busy = false; if (!glide.busy) glide.y = glide.to = scrollY; }, { passive: true });
 
   // ---- poses: every scene says where the shared gem is and how the light looks; the frame blends neighbours ----
-  const KEYS = ['gx', 'gy', 'gz', 'gs', 'grx', 'rot', 'spin', 'edge', 'er', 'tw', 'env', 'bloom', 'cz', 'bx', 'by', 'tr', 'tg', 'tb', 'ta', 'dust', 'warm'];
-  const base = (o) => Object.assign({ gx: 0, gy: 0, gz: 0, gs: .001, grx: .25, rot: 0, spin: .1, edge: .45, er: 1, tw: .75, env: 1.7, bloom: .32, cz: 0, bx: .5, by: .52, tr: 0, tg: 0, tb: 0, ta: 0, dust: .5, warm: 0 }, o);
+  // env is how bright the stone is, fl the lens streak across it
+  const KEYS = ['gx', 'gy', 'gz', 'gs', 'grx', 'rot', 'spin', 'edge', 'er', 'tw', 'env', 'fl', 'bloom', 'cz', 'bx', 'by', 'tr', 'tg', 'tb', 'ta', 'dust', 'warm'];
+  const base = (o) => Object.assign({ gx: 0, gy: 0, gz: 0, gs: .001, grx: .25, rot: 0, spin: .1, edge: 0, er: 1, tw: .75, env: 1.7, fl: .25, bloom: .32, cz: 0, bx: .5, by: .52, tr: 0, tg: 0, tb: 0, ta: 0, dust: .5, warm: 0 }, o);
   const mixP = (a, b, t) => { const o = {}; for (const k of KEYS) o[k] = a[k] + (b[k] - a[k]) * t; return o; };
   const ptW = (pin, vh = L.vh) => -pin / H * vh;
   const s4x = (p) => clamp(p * 2.6 - .3, 0, 2), s5x = (p) => clamp(p * 4.6 - .3, 0, 4), s6x = (p) => clamp(p * 2.6 - .3, 0, 2);
+  // the framework runs 0..4: the tagline, Revealed, Refined, Radiate Excellence, then the verse
+  const fwx = (p) => clamp(p * 4.5 - .2, 0, 4);
+  // how the stone looks at each of those five beats: brightness, lens streak, bloom, twinkle, warmth. Revealed is still half in shadow,
+  // Refined turns faster under the light, Radiate Excellence blazes.
+  const FWL = [[1.9, .35, .34, .8, 0], [1.05, .1, .28, .45, 0], [1.8, .3, .34, .8, .05], [2.9, 1, .52, 1, .2], [2.6, .85, .48, 1, .15]];
+  const fwLook = (st) => { const i = Math.min(3, Math.floor(st)), f = smooth(clamp(st - i)); return FWL[i].map((v, j) => lerp(v, FWL[i + 1][j], f)); };
   const venW = (p) => { const sel = stair(s6x(p)); return [0, 1, 2].map((i) => ease(clamp(1 - Math.abs(sel - i) * 1.6))); };
-  // 6: her portrait and the venture gems swing sides (1 = right, -1 = left) opposite the text, crossing the centre between ventures
+  // 6: the venture's clip or logo swings sides (1 = right, -1 = left) opposite the text, crossing the centre between ventures
   const venK = (p) => swing(stair(s6x(p)), [1, -1, 1]);
   // 8: 0..2 through the three quotes
   const s8q = (p) => ease(seg(p, .14, .34)) + ease(seg(p, .4, .6));
@@ -1041,27 +1274,39 @@ function start(renderer) {
   const heroDip = (h) => (L.mob ? -L.y0 * .55 * (h.p1 + h.p2) : 0);
   const poses = [
     (p, pin) => { const h = heroBits(p), gx = heroX(h);
-      return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .04, h.rev),
-        spin: .55 * (1 - h.rev) + .06, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - .35 * h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.6 + h.burst * 1.4,
-        bloom: .3 + h.burst * .35 + h.rev * .1, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
+      return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .1, h.rev),
+        spin: .55 * (1 - h.rev) + .08, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.5 + h.burst * 1.4 + h.rev * .5, fl: h.rev * .65,
+        bloom: .3 + h.burst * .35 + h.rev * .14, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
     // 4: the gem swings right, through the centre (larger) to the left, then back through the centre to settle on the photo frame's corner;
     // the steps take the other side each time. On phones it dips toward the middle and grows instead.
     (p, pin) => { const a = L.s4, st = stair(s4x(p)), sw = swing(st, [a.x, -a.x, a.ax]), pulse = sw.pulse, land = smooth(seg(st, 1.5, 2)), gx = sw.x;
       return base({ gx, gy: lerp(a.y, a.ay, land) - (L.mob ? a.y * .3 * pulse : 0) + ptW(pin), gz: land * .35, gs: lerp(a.s, a.as, land) * (1 + (L.mob ? .12 : .3) * pulse),
-        grx: lerp(.42, .3, land), rot: st * TAU / 3, spin: .05, edge: .5, tw: .7 + pulse * .3, env: 1.7 + pulse * 1.3, bloom: .32 + pulse * .1,
+        grx: lerp(.42, .3, land), rot: st * TAU / 3, spin: .05, tw: .7 + pulse * .3, env: 1.7 + pulse * 1.1, fl: .2 + pulse * .4, bloom: .32 + pulse * .1,
         bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
+    // the framework: the stone waits on the right beside the tagline, swings opposite each stage (crossing the centre, larger, between them),
+    // then comes to the centre for the verse. On phones it stays centred above the text and dips and grows instead.
+    (p, pin) => { const a = L.fw, st = stair(fwx(p)), lk = fwLook(st);
+      let gx = a.x, yc = a.y, gs = a.s * 1.12, pulse = 0;
+      if (st >= 1 && st <= 3) { const sw = swing(st - 1, [a.x, -a.x, a.x]); gx = sw.x; pulse = sw.pulse; gs = a.s * (1 + (L.mob ? .12 : .3) * pulse); }
+      else if (st < 1) gs = lerp(a.s * 1.12, a.s, smooth(st));
+      else { const f = smooth(st - 3); gx = lerp(a.x, 0, f); yc = lerp(a.y, a.vy || a.y, f); gs = lerp(a.s, a.big, f); }
+      if (L.mob) { gx = 0; yc = a.y - a.y * .3 * pulse; }
+      return base({ gx, gy: yc + .3675 * gs + ptW(pin), gs, grx: .34, rot: st * TAU / 4, spin: lerp(.07, .22, clamp(1 - Math.abs(st - 2))),
+        tw: lk[3], env: lk[0] + pulse * .8, fl: lk[1] + pulse * .3, bloom: lk[2] + pulse * .08, warm: lk[4],
+        bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: L.mob ? .3 : .5, tr: .3 + lk[4], tg: .45, tb: 1, ta: .03 + lk[4] * .25, dust: .45 + lk[4] }); },
     // 5: the gem is the hub of the ring, so it swells and flares as the ring turns to the next principle
     (p, pin) => { const a = L.s5, st = stair(s5x(p)), pulse = Math.sin(Math.PI * (st - Math.floor(st)));
-      return base({ gx: a.x, gy: a.y + ptW(pin), gs: a.s * (1 + .45 * pulse), grx: .3, rot: st * TAU / 10, spin: .12, edge: .4, tw: .85 + .15 * pulse, env: 1.8 + pulse * 1.2,
+      return base({ gx: a.x, gy: a.y + ptW(pin), gs: a.s * (1 + .45 * pulse), grx: .3, rot: st * TAU / 10, spin: .12, tw: .85 + .15 * pulse, env: 1.8 + pulse * 1.1, fl: .25 + pulse * .5,
         bloom: .34 + pulse * .08, bx: .5, by: .5, tr: .3, tg: .4, tb: 1, ta: .06, dust: .55 }); },
-    (p, pin) => { const a = L.s6, w = venW(p), sw = w[0] + w[1] + w[2] || 1, t = [0, 0, 0], k = venK(p).x;
+    // 6: no stone here; the room takes each venture's colour and glows behind its clip or logo
+    (p, pin) => { const w = venW(p), sw = w[0] + w[1] + w[2] || 1, t = [0, 0, 0], k = L.mob ? 0 : venK(p).x;
       w.forEach((x, i) => { t[0] += tints[i].r * x / sw; t[1] += tints[i].g * x / sw; t[2] += tints[i].b * x / sw; });
-      return base({ gx: a.ox * k, gy: a.oy + ptW(pin, L.vh6), gs: .001, spin: .1, cz: -.35, bx: .5 + ((L.mob ? .6 : .7) - .5) * k, by: L.mob ? .68 : .48, tr: t[0], tg: t[1], tb: t[2], ta: .32, dust: .45 }); },
+      return base({ gx: 0, gy: ptW(pin, L.vh6), gs: .001, spin: .1, cz: -.35, bx: .5 + .24 * k, by: L.mob ? .3 : .5, tr: t[0], tg: t[1], tb: t[2], ta: .32, dust: .45 }); },
     (p, pin) => base({ gx: L.s8.x, gy: L.s8.y - L.vh * .25, gs: .001, spin: .1, bx: .5, by: .5, tr: .15, tg: .25, tb: .6, ta: .05, dust: .7 }),
     // 8: the gem swings opposite each quote (right, left, right, larger as it crosses the centre), then settles into her logo
-    (p, pin) => { const a = L.s8, sw = swing(s8q(p), [a.x, -a.x, a.x]), pulse = sw.pulse, f = ease(seg(p, .7, .9)), snap = Math.round(spin / (TAU / 16)) * (TAU / 16) - spin, gx = lerp(sw.x, a.lx, f);
-      return base({ gx, gy: lerp(a.y - (L.mob ? a.y * .4 * pulse : 0), a.ly, f) + ptW(pin), gs: lerp(a.s * (1 + (L.mob ? .3 : .45) * pulse), a.ls, f), grx: lerp(.28, 0, f), rot: snap * f, spin: .14 * (1 - f),
-        edge: lerp(.4, .22, f), tw: .85, env: 1.8 + f * .5 + pulse * 1.1, bloom: .34 + f * .06 + pulse * .08, bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: lerp(L.mob ? .62 : .5, .45, f),
+    (p, pin) => { const a = L.s8, sw = swing(s8q(p), [a.x, -a.x, a.x]), pulse = sw.pulse, f = ease(seg(p, .7, .9)), snap = Math.round(spin / (TAU / 8)) * (TAU / 8) - spin, gx = lerp(sw.x, a.lx, f);
+      return base({ gx, gy: lerp(a.y - (L.mob ? a.y * .4 * pulse : 0), a.ly, f) + ptW(pin), gs: lerp(a.s * (1 + (L.mob ? .3 : .45) * pulse), a.ls, f), grx: lerp(.28, .05, f), rot: snap * f, spin: .14 * (1 - f),
+        tw: .85, env: 1.8 + f * .6 + pulse * 1, fl: .25 + pulse * .4 + f * .45, bloom: .34 + f * .08 + pulse * .08, bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: lerp(L.mob ? .62 : .5, .45, f),
         tr: .55, tg: .72, tb: 1, ta: .05 + f * .07, dust: .5, warm: .15 }); },
   ];
   const poseOf = (i) => poses[i](S[i].prog, S[i].pin);
@@ -1085,7 +1330,7 @@ function start(renderer) {
     for (let i = 0; i < secs.length; i++) { const m = M[i], s = S[i], tr = m.top - y, ts = m.top - sy;
       s.pin = Math.min(Math.max(tr, 0), tr + m.h - H); s.enter = clamp((H - ts) / H); s.prog = clamp(-ts / Math.max(1, m.h - H)); }
     mx += (tmx - mx) * Math.min(1, dt * 3); my += (tmy - my) * Math.min(1, dt * 3);
-    if (M[BOOK].top - y > 0) draw(dt);
+    if (M[BOOK].top - y > 0 && !(XP.top <= y && XP.top + XP.h >= y + H)) draw(dt);
     requestAnimationFrame(frame);
   }
 
@@ -1099,13 +1344,14 @@ function start(renderer) {
     spin += dt * P.spin;
     gem.visible = P.gs > .004; gem.position.set(P.gx, P.gy, P.gz); gem.scale.setScalar(Math.max(.001, P.gs)); gem.rotation.set(P.grx, spin + P.rot, 0);
     eg.setDrawRange(0, Math.floor(eCount * P.er) * 2); eMat.opacity = P.edge;
-    dMat.envMapIntensity = P.env; bloom.strength = P.bloom;
+    dU.gain.value = P.env * GAIN; bloom.strength = P.bloom;
     twinkles.forEach((s) => { const f = Math.max(0, Math.sin(T * s.userData.sp + s.userData.ph)) ** 14; s.material.opacity = P.tw * f; s.scale.setScalar(.12 + .3 * f); });
+    streak.material.opacity = P.fl * (.6 + .4 * Math.sin(T * 1.1) ** 2);
     bgU.ctr.value.set(P.bx, P.by); bgU.tint.value.setRGB(P.tr * P.ta, P.tg * P.ta, P.tb * P.ta);
     key.color.copy(keyCool).lerp(keyWarm, P.warm);
     dust.material.opacity = P.dust; dust.rotation.y += dt * .02;
 
-    // 1-3: stone, inner light, captions, portrait locked to the diamond
+    // 1-3: stone, inner light, captions
     const hp = S[HERO].prog, hb = heroBits(hp);
     U.explode.value = hb.cut;
     rockMat.opacity = 1 - seg(hp, .42, .58); rock.visible = rockMat.opacity > .01 && onScr(HERO);
@@ -1120,14 +1366,8 @@ function start(renderer) {
       caps.forEach((c, i) => { c.style.opacity = ops[i]; c.style.visibility = ops[i] > .01 ? 'visible' : 'hidden'; c.style.translate = `${(side[i] * (1 - ops[i]) * 56).toFixed(1)}px 0`; });
       const act = hp < .18 ? 0 : hp < .62 ? 1 : 2; rail.forEach((d, i) => d.classList.toggle('on', i === act));
       cue.style.opacity = 1 - seg(hp, 0, .04);
-      const h0 = poses[HERO](hp, 0), s = h0.gs, [cx, cy] = toScreen(h0.gx, h0.gy);
+      const h0 = poses[HERO](hp, 0), [cx, cy] = toScreen(h0.gx, h0.gy);
       flash.style.setProperty('--fx', cx + 'px'); flash.style.setProperty('--fy', cy + 'px'); flash.style.opacity = hb.burst * .35;
-      const topY = toScreen(h0.gx, h0.gy + HC * s)[1], botY = toScreen(h0.gx, h0.gy - (HP + G) * s)[1], D = Math.max(1, botY - topY);
-      const pv = seg(hp, .655, .8);
-      art.style.left = (cx - D * .66) + 'px'; art.style.top = (topY - D * .02) + 'px'; art.style.width = (D * 1.32) + 'px'; art.style.height = D + 'px';
-      portrait.style.opacity = pv * (k === WHO ? 1 - .85 * e : 1);
-      portrait.style.transform = `translateX(-50%) translateY(${(1 - pv) * 26}px) scale(${.94 + .06 * pv})`;
-      portrait.style.filter = `brightness(${1 + (1 - pv) * 1.4})`;
     }
 
     // 4: three steps taking turns on the left and right, each rising line by line as it comes in; the photo appears on "why"
@@ -1146,6 +1386,21 @@ function start(renderer) {
       photo.position.set(a.px, a.py + ptW(S[WHO].pin), -(1 - why) * .8); photo.scale.set(a.ph, a.ph, 1); photo.rotation.set(0, -(1 - why) * .5, 0);
       photoMat.opacity = vis; frameMat.opacity = vis * .55; }
 
+    // the framework: the tagline, then each stage on the side away from the stone, rising line by line, then the verse
+    if (onScr(FW)) {
+      const st = stair(fwx(S[FW].prog)), ent = smooth(seg(S[FW].enter, .35, .9)), act = clamp(Math.round(st) - 1, 0, 2);
+      const ho = (1 - smooth(clamp(st / .6))) * ent;
+      fwHead.style.opacity = ho.toFixed(3); fwHead.style.visibility = ho > .01 ? 'visible' : 'hidden'; fwHead.style.translate = `0 ${(-(1 - ho) * 30 * (st > .1 ? 1 : 0) + (1 - ent) * 30).toFixed(1)}px`;
+      fwSteps.forEach((el, i) => { const op = beat(st, i + 1), ls = linesFw[i] || [], n = ls.length;
+        place(el, op, i % 2, fwShift);
+        ls.forEach((ln, j) => { const r = smooth(clamp(op * (1 + (n - 1) * .07) - j * .07));
+          ln.style.opacity = r.toFixed(3); ln.style.transform = `translateY(${((1 - r) * 12).toFixed(1)}px)`; }); });
+      const vo = smooth(clamp((st - 3.3) / .6));
+      fwVerse.style.opacity = vo.toFixed(3); fwVerse.style.visibility = vo > .01 ? 'visible' : 'hidden'; fwVerse.style.translate = `0 ${((1 - vo) * 24).toFixed(1)}px`;
+      fwDots.forEach((d, i) => d.classList.toggle('on', i === act));
+      fwDotBox.style.opacity = (clamp(st * 2 - .4) * (1 - clamp((st - 3) * 2))).toFixed(3);
+    }
+
     // 5: cards ride the ring; the one nearest the viewer opens
     if (onScr(PRI)) {
       const a = L.s5, o = ptW(S[PRI].pin), ang = stair(s5x(S[PRI].prog)) * TAU / 5;
@@ -1159,26 +1414,16 @@ function start(renderer) {
       });
     } else ringMat.opacity = 0;
 
-    // 6: three venture gems grow out of the diamond and orbit her; the chosen one flies forward with its logo
-    // (her portrait and the gems swap sides with the text for the middle venture, crossing the centre, slightly larger, on the way)
-    { const a = L.s6, wv = Wt[VEN], o = ptW(S[VEN].pin, L.vh6), w = venW(S[VEN].prog), st = stair(s6x(S[VEN].prog)), act = Math.round(st), vk = venK(S[VEN].prog), k = vk.x, pl6 = vk.pulse;
-      const hs = a.ph * (1 + .05 * pl6);
-      her.visible = wv > .003; herMat.opacity = wv; her.position.set(a.px * k, a.pb + hs / 2 + o, 0); her.scale.set(hs, hs, 1);
-      vgems.forEach((g, i) => {
-        const th = i * TAU / 3 + T * .32, cs = Math.cos(th), sn = Math.sin(th);
-        va.set(a.ox * k + a.orx * sn, a.oy + o - cs * .32, a.orz * cs).lerp(vb.set(a.f[0] * k, a.f[1] + o, .25), w[i]).lerp(vb.set(P.gx, P.gy, 0), 1 - wv);
-        g.position.copy(va); g.scale.setScalar(Math.max(.001, a.vs * (1 + w[i] * 1.15) * (1 + .35 * pl6) * wv)); g.visible = wv > .01;
-        g.rotation.set(.32, spin * 1.4 + i * 2.1, 0); g.userData.halo.material.opacity = (.28 + w[i] * .25) * wv;
-      });
+    // 6: the chosen venture's clip or logo takes the stage on the side away from the text, crossing the centre (slightly larger) between ventures
+    { const wv = Wt[VEN], w = venW(S[VEN].prog), st = stair(s6x(S[VEN].prog)), act = Math.round(st), vk = venK(S[VEN].prog), k = L.mob ? 0 : vk.x, pl6 = L.mob ? 0 : vk.pulse;
       if (onScr(VEN)) {
         const on = S[VEN].enter > .5;
         vps.forEach((el, i) => el.classList.toggle('on', on && i === act));
         if (act !== lastVen) { lastVen = act; vtabs.forEach((b, i) => b.setAttribute('aria-pressed', String(i === act))); }
         place(s6txt, s6shift ? hop(st) : 1, act % 2, s6shift);
-        // the logo plates sit beside her, so they mirror with her (47% from the left becomes 52%, clear of the text; 30% becomes 70% on phones)
-        const pdx = ((L.mob ? .2 : .025) * W * (1 - k)).toFixed(1) + 'px 0';
+        const pdx = (.24 * W * k).toFixed(1) + 'px 0';
         plates.forEach((pl, i) => { pl.style.opacity = (w[i] * wv).toFixed(3); pl.style.translate = pdx;
-          pl.style.transform = `translate(-50%,-50%) perspective(700px) rotateY(${(Math.sin(T * .8 + i) * 9 + mx * 6).toFixed(2)}deg) rotateX(${(-my * 5).toFixed(2)}deg) translateY(${((1 - w[i]) * 24).toFixed(1)}px) scale(${(.9 + .1 * w[i]).toFixed(3)})`; });
+          pl.style.transform = `translate(-50%,-50%) perspective(900px) rotateY(${(Math.sin(T * .7 + i) * 4 + mx * 4).toFixed(2)}deg) rotateX(${(-my * 3).toFixed(2)}deg) translateY(${((1 - w[i]) * 24).toFixed(1)}px) scale(${((.92 + .08 * w[i]) * (1 + .07 * pl6)).toFixed(3)})`; });
         if (pv) { const vis = w[0] * wv > .5;
           if (vis && !pvOn) { pvOn = true; pv.preload = 'auto'; pv.currentTime = 0; pv.play().catch(() => {}); }
           else if (!vis && pvOn) { pvOn = false; pv.pause(); } }
@@ -1214,8 +1459,8 @@ function start(renderer) {
   // warm up: compile every shader and fill the glass render targets before anything is shown, so scrolling never stalls or flashes
   (async () => {
     gem.visible = true; gem.scale.setScalar(.6); U.explode.value = .4; glow.material.opacity = .5;
-    twinkles.forEach((s) => (s.material.opacity = .5)); eg.setDrawRange(0, Infinity); eMat.opacity = .5;
-    vgems.forEach((g) => { g.visible = true; g.scale.setScalar(.3); }); photo.visible = her.visible = sparks.visible = true; photoMat.opacity = herMat.opacity = frameMat.opacity = ringMat.opacity = .3;
+    twinkles.forEach((s) => (s.material.opacity = .5)); eg.setDrawRange(0, Infinity); eMat.opacity = .5; streak.material.opacity = .3;
+    photo.visible = sparks.visible = true; photoMat.opacity = frameMat.opacity = ringMat.opacity = .3;
     camera.position.set(0, 0, L.camZ); camera.lookAt(0, 0, 0);
     try { if (renderer.compileAsync) await renderer.compileAsync(scene, camera); } catch (e) {}
     composer.render(); composer.render();
