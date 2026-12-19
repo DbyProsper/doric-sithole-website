@@ -964,7 +964,14 @@ function start(renderer) {
   // studio light box for the diamond: a dark room with bright soft boxes and a scatter of small lamps, rendered once into
   // a cube map. A real stone flashes black and white because each facet sees a different part of the room.
   const pmrem = new THREE.PMREMGenerator(renderer);
-  const studio = new THREE.Scene(); studio.background = new THREE.Color(0x0e1830);
+  const studio = new THREE.Scene();
+  // the room itself is bright and soft (light above, blue-grey below): a clear stone mostly shows its surroundings through it,
+  // so a light room makes it read as nearly transparent instead of dark, while the boxes and lamps still give the flashes
+  studio.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+    vertexShader: `varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `uniform vec3 top, mid, low; varying vec3 vD;
+      void main(){ float y = vD.y; gl_FragColor = vec4(y > 0.0 ? mix(mid, top, y) : mix(mid, low, -y), 1.0); }`,
+    uniforms: { top: { value: new THREE.Vector3(.8, .86, .95) }, mid: { value: new THREE.Vector3(.46, .52, .64) }, low: { value: new THREE.Vector3(.2, .25, .38) } } })));
   const box = (w, h, x, y, z, k, tint = 0xffffff) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };
   box(5, .9, 0, 7, 1.5, 4.5); box(1.2, 5, 7, 1, 2, 5); box(1.2, 5, -7, 1, -2, 4, 0xcfe0ff); box(4, .8, 2, -2, 7, 6);
@@ -1344,7 +1351,8 @@ function start(renderer) {
     spin += dt * P.spin;
     gem.visible = P.gs > .004; gem.position.set(P.gx, P.gy, P.gz); gem.scale.setScalar(Math.max(.001, P.gs)); gem.rotation.set(P.grx, spin + P.rot, 0);
     eg.setDrawRange(0, Math.floor(eCount * P.er) * 2); eMat.opacity = P.edge;
-    dU.gain.value = P.env * GAIN; bloom.strength = P.bloom;
+    // in the light room the brightest moments ease off above 1.8, so the facets stay readable instead of turning to glare
+    dU.gain.value = GAIN * (P.env > 1.8 ? 1.8 + (P.env - 1.8) * .35 : P.env); bloom.strength = P.bloom;
     twinkles.forEach((s) => { const f = Math.max(0, Math.sin(T * s.userData.sp + s.userData.ph)) ** 14; s.material.opacity = P.tw * f; s.scale.setScalar(.12 + .3 * f); });
     streak.material.opacity = P.fl * (.6 + .4 * Math.sin(T * 1.1) ** 2);
     bgU.ctr.value.set(P.bx, P.by); bgU.tint.value.setRGB(P.tr * P.ta, P.tg * P.ta, P.tb * P.ta);
