@@ -912,7 +912,7 @@ function start(renderer) {
   // the expertise section is plain and opaque: while it fills the screen the 3D layer behind it isn't drawn
   const xpEl = $('#expertise'), XP = { top: 0, h: 0 };
   const caps = $$('.cap'), rail = $$('.rail span'), cue = $('.cue'), flash = $('.flash');
-  const steps = $$('.step'), sdots = $$('.s4 .dots i'), s4txt = $('.s4-txt'), kick4 = $('#who-k'), dots4 = $('.s4 .dots');
+  const steps = $$('.step'), sdots = $$('.s4 .dots i'), s4txt = $('.s4-txt'), kick4 = $('#who-k'), dots4 = $('.s4 .dots'), navBar = $('.nav');
   const fwHead = $('.fw-head'), fwTxt = $('.fw-txt'), fwSteps = $$('.fw-step'), fwVerse = $('.fw-verse'), fwDotBox = $('.fw .dots'), fwDots = $$('.fw .dots i');
   let lines4 = [], linesFw = [], fwShift = 0;
   const cards = $$('.pc');
@@ -1168,8 +1168,8 @@ function start(renderer) {
     L = { camZ, vh, vw, mob };
     if (mob) { const s = Math.min(.95, vw * .34); Object.assign(L, { x0: 0, y0: vh * .17, rock: Math.min(.7, vw * .22), rx: 0, rs: s, ry: vh / 2 - vh * .31 + .3675 * s }); }
     else { const rs = Math.min(1.45, vh * .6 / 1.635, vw * .3 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .85, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs }); }
-    // 4: gem on the right, then the photo takes its place and the gem becomes a small jewel on the frame's corner
-    { const ph = mob ? vh * .4 : vh * .7, px = mob ? 0 : vw * .2, py = mob ? vh * .225 : 0, pw = ph * PA;
+    // 4: her photo on the right (on top on phones), with the gem as a small jewel on the frame's corner (ax, ay, as)
+    { const ph = mob ? vh * .34 : vh * .7, px = mob ? 0 : vw * .2, py = mob ? vh * .2 : 0, pw = ph * PA;
       L.s4 = { x: px, y: mob ? vh * .2 : vh * .02, s: mob ? Math.min(.95, vw * .36, vh * .3 / 1.635) : Math.min(1.15, vh * .5 / 1.635, vw * .3 / 2),
         px, py, ph, ax: px - pw * .41, ay: py + ph * .45, as: pw * .1 }; }
     // the framework: the gem stands opposite each stage, crossing the centre between them, then takes the centre for the verse.
@@ -1221,6 +1221,10 @@ function start(renderer) {
     const [lw] = W2(W / 2 + fr.width * (76.9 / 380.49), 0);
     Object.assign(L.s8, { lx, ly, ls: lw / 1.97 });
     s4shift = L.mob ? 0 : Math.max(0, s4txt.clientWidth - steps[0].offsetWidth);
+    // phones: her photo fills the space between the top bar and the tallest step's text (which sits at the bottom), so neither covers the other
+    if (L.mob) { const a = L.s4, top = navBar.offsetHeight + 22, bot = s4txt.offsetTop - 16, php = Math.max(90, Math.min(H * .34, bot - top));
+      a.ph = php / H * L.vh; a.py = (.5 - (top + bot) / 2 / H) * L.vh;
+      const pw = a.ph * PA; Object.assign(a, { ax: a.px - pw * .41, ay: a.py + a.ph * .45, as: pw * .1 }); }
     fwShift = L.mob ? 0 : Math.max(0, fwTxt.clientWidth - fwSteps[0].offsetWidth);
     { const r = xpEl.getBoundingClientRect(); XP.top = r.top + scrollY; XP.h = r.height; }
     s6shift = L.mob ? 0 : Math.max(0, W - 2 * s6txt.offsetLeft - s6txt.offsetWidth);
@@ -1284,12 +1288,12 @@ function start(renderer) {
       return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .1, h.rev),
         spin: .55 * (1 - h.rev) + .08, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.5 + h.burst * 1.4 + h.rev * .5, fl: h.rev * .65,
         bloom: .3 + h.burst * .35 + h.rev * .14, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
-    // 4: the gem swings right, through the centre (larger) to the left, then back through the centre to settle on the photo frame's corner;
-    // the steps take the other side each time. On phones it dips toward the middle and grows instead.
-    (p, pin) => { const a = L.s4, st = stair(s4x(p)), sw = swing(st, [a.x, -a.x, a.ax]), pulse = sw.pulse, land = smooth(seg(st, 1.5, 2)), gx = sw.x;
-      return base({ gx, gy: lerp(a.y, a.ay, land) - (L.mob ? a.y * .3 * pulse : 0) + ptW(pin), gz: land * .35, gs: lerp(a.s, a.as, land) * (1 + (L.mob ? .12 : .3) * pulse),
-        grx: lerp(.42, .3, land), rot: st * TAU / 3, spin: .05, tw: .7 + pulse * .3, env: 1.7 + pulse * 1.1, fl: .2 + pulse * .4, bloom: .32 + pulse * .1,
-        bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
+    // 4: her photo is there from the first step, and the gem flies in from the hero to sit as the one jewel on the frame's corner,
+    // flashing a little as each step comes in
+    (p, pin) => { const a = L.s4, st = stair(s4x(p)), pulse = Math.sin(Math.PI * (st % 1));
+      return base({ gx: a.ax, gy: a.ay + ptW(pin), gz: .35, gs: a.as * (1 + .15 * pulse), grx: .3, rot: st * TAU / 3, spin: .05, tw: .8 + pulse * .2,
+        env: 1.8 + pulse * .8, fl: .2 + pulse * .3, bloom: .32 + pulse * .08,
+        bx: L.mob ? .5 : clamp(.5 + a.px / L.vw * .9, .2, .8), by: L.mob ? .72 : .52, tr: .1, tg: .3, tb: .8, ta: .06 }); },
     // the framework: the stone waits on the right beside the tagline, swings opposite each stage (crossing the centre, larger, between them),
     // then comes to the centre for the verse. On phones it stays centred above the text and dips and grows instead.
     (p, pin) => { const a = L.fw, st = stair(fwx(p)), lk = fwLook(st);
@@ -1378,20 +1382,18 @@ function start(renderer) {
       flash.style.setProperty('--fx', cx + 'px'); flash.style.setProperty('--fy', cy + 'px'); flash.style.opacity = hb.burst * .35;
     }
 
-    // 4: three steps taking turns on the left and right, each rising line by line as it comes in; the photo appears on "why"
-    { const a = L.s4, st = stair(s4x(S[WHO].prog)), act = Math.round(st), why = smooth(seg(st, 1.4, 2));
+    // 4: three steps on the left, each rising line by line as it comes in, beside her photo, which turns in as the section arrives
+    { const a = L.s4, st = stair(s4x(S[WHO].prog)), act = Math.round(st), show = smooth(seg(S[WHO].enter, .25, .85));
       if (onScr(WHO)) { const ent = smooth(seg(S[WHO].enter, .4, .9));
         steps.forEach((el, i) => { const op = beat(st, i) * (i ? 1 : ent), ls = lines4[i] || [], n = ls.length;
-          place(el, op, i % 2, s4shift);
+          place(el, op, 0, s4shift);
           ls.forEach((ln, j) => { const r = smooth(clamp(op * (1 + (n - 1) * .07) - j * .07));
             ln.style.opacity = r.toFixed(3); ln.style.transform = `translateY(${((1 - r) * 12).toFixed(1)}px)`; }); });
-        // the heading and dots follow whichever side the current step is on
-        const ho = s4shift ? hop(st) : 1;
-        [kick4, dots4].forEach((el) => place(el, ho, act % 2, s4shift));
+        [kick4, dots4].forEach((el) => place(el, 1, 0, s4shift));
         sdots.forEach((d, i) => d.classList.toggle('on', i === act)); }
-      const vis = why * Wt[WHO];
+      const vis = show * Wt[WHO], turn = 1 - Math.min(show, Wt[WHO]);
       photo.visible = vis > .003 && onScr(WHO);
-      photo.position.set(a.px, a.py + ptW(S[WHO].pin), -(1 - why) * .8); photo.scale.set(a.ph, a.ph, 1); photo.rotation.set(0, -(1 - why) * .5, 0);
+      photo.position.set(a.px, a.py + ptW(S[WHO].pin), -turn * .8); photo.scale.set(a.ph, a.ph, 1); photo.rotation.set(0, -turn * .5, 0);
       photoMat.opacity = vis; frameMat.opacity = vis * .55; }
 
     // the framework: the tagline, then each stage on the side away from the stone, rising line by line, then the verse
