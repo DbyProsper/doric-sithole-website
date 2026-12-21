@@ -112,7 +112,18 @@ html.live .art{display:none}
 .scene>.pin{width:min(1240px,100% - 2 * clamp(16px,4vw,48px));margin-inline:auto}
 .scene h2{font-size:clamp(34px,4vw,52px)}
 html.live .scene{padding:0;background:none}
-html.live .scene>.pin{position:sticky;top:0;width:auto;height:100vh;margin:0;overflow:hidden}
+html.live .scene>.pin{position:sticky;top:0;width:auto;height:100vh;height:100svh;margin:0;overflow:hidden}
+/* phones: every pinned scene is as tall as the screen with the browser's bars showing, so text set at its foot is never under them;
+   the 3D layer is as tall as the screen with them hidden, so it never has to resize while you scroll. Scenes are shorter, so one swipe moves one step. */
+@media(max-width:760px){
+  html.live .gl-layer{bottom:auto;height:100vh;height:100lvh}
+  html.live .journey.journey{height:380svh}
+  html.live .scene.s4{height:250vh}
+  html.live .scene.fw{height:340vh}
+  html.live .scene.s5{height:290vh}
+  html.live .scene.s6{height:260vh}
+  html.live .scene.s8{height:260vh}
+}
 @media(max-width:760px){html.live .s4>.pin::after,html.live .fw>.pin::after,html.live .s6>.pin::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,rgba(6,15,32,.96) 38%,rgba(6,15,32,0));z-index:2;pointer-events:none}}
 
 /* 4 who · how · why */
@@ -998,25 +1009,84 @@ function start(renderer) {
     const u = s(x - xi), v = s(y - yi), w = s(z - zi); let r = 0;
     for (let a = 0; a < 2; a++) for (let b = 0; b < 2; b++) for (let c = 0; c < 2; c++) r += hash(xi + a, yi + b, zi + c) * (a ? u : 1 - u) * (b ? v : 1 - v) * (c ? w : 1 - w);
     return r * 2 - 1; };
-  let rg = new THREE.IcosahedronGeometry(1.25, 2); if (rg.index) rg = rg.toNonIndexed();
-  const rp = rg.attributes.position, vv = new THREE.Vector3();
-  for (let i = 0; i < rp.count; i++) { vv.fromBufferAttribute(rp, i).normalize();
-    const d = 1 + .42 * noise(vv.x * 1.1 + 3, vv.y * 1.1, vv.z * 1.1) + .16 * noise(vv.x * 2.6, vv.y * 2.6 + 7, vv.z * 2.6) + .05 * noise(vv.x * 6, vv.y * 6, vv.z * 6 + 2);
-    rp.setXYZ(i, vv.x * 1.3 * d, vv.y * 1.05 * d, vv.z * 1.15 * d); }
+  // the shape: lumpy, then broken off along flat fracture faces, with chipped creases and a fine grain
+  const ridge = (x, y, z) => 1 - Math.abs(noise(x, y, z));
+  const cuts = Array.from({ length: 11 }, (_, k) => { const y = 1 - (k + .5) / 11 * 2, r = Math.sqrt(1 - y * y), a = k * 2.39996 + hash(k, 4, 4) * .8;
+    return { n: new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), d: .8 + hash(k, 2, 7) * .17 }; });
+  const rockR = (v) => {
+    let r = 1 + .34 * noise(v.x * 1.1 + 3, v.y * 1.1, v.z * 1.1) + .13 * noise(v.x * 2.4, v.y * 2.4 + 7, v.z * 2.4);
+    for (const c of cuts) { const dn = v.dot(c.n); if (dn > .05) r = Math.min(r, c.d / dn); }
+    return r - .05 * ridge(v.x * 3.4 + 11, v.y * 3.4, v.z * 3.4) ** 4 - .02 * ridge(v.x * 8, v.y * 8 + 4, v.z * 8) ** 4 + .008 * noise(v.x * 19, v.y * 19, v.z * 19 + 9); };
+  const RSC = new THREE.Vector3(1.3, 1.05, 1.15).multiplyScalar(1.25);
+  const rockP = (v, out) => { const r = rockR(v); return out.copy(v).multiplyScalar(r).multiply(RSC); };
+  let rg = new THREE.IcosahedronGeometry(1, 28); if (rg.index) rg = rg.toNonIndexed();
+  const rp = rg.attributes.position, rn = rg.attributes.normal, vv = new THREE.Vector3(), cen = new THREE.Vector3(), cache = new Map();
+  { const t1 = new THREE.Vector3(), t2 = new THREE.Vector3(), p0 = new THREE.Vector3(), pa = new THREE.Vector3(), pb = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let i = 0; i < rp.count; i++) { vv.fromBufferAttribute(rp, i).normalize();
+      const key = `${vv.x.toFixed(4)},${vv.y.toFixed(4)},${vv.z.toFixed(4)}`; let c = cache.get(key);
+      if (!c) { rockP(vv, p0);
+        // the surface normal, from two points just beside this one
+        t1.set(0, 1, 0).cross(vv); if (t1.lengthSq() < 1e-4) t1.set(1, 0, 0).cross(vv); t1.normalize(); t2.crossVectors(vv, t1);
+        rockP(pa.copy(vv).addScaledVector(t1, .004).normalize(), pa).sub(p0); rockP(pb.copy(vv).addScaledVector(t2, .004).normalize(), pb).sub(p0);
+        n.crossVectors(pa, pb).normalize(); if (n.dot(p0) < 0) n.negate();
+        c = [p0.x, p0.y, p0.z, n.x, n.y, n.z]; cache.set(key, c); }
+      rp.setXYZ(i, c[0], c[1], c[2]); rn.setXYZ(i, c[3], c[4], c[5]); } }
+  rg.computeBoundingSphere(); const RB = rg.boundingSphere.radius;
+  // the chunks it breaks into: each face goes to the nearest of K directions; each chunk tumbles about its own centre
   const K = 34, dirs = Array.from({ length: K }, (_, k) => { const y = 1 - (k + .5) / K * 2, r = Math.sqrt(1 - y * y), a = k * 2.39996; return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); });
-  const aDir = new Float32Array(rp.count * 3), aSeed = new Float32Array(rp.count), cen = new THREE.Vector3();
+  const aDir = new Float32Array(rp.count * 3), aSeed = new Float32Array(rp.count), aCen = new Float32Array(rp.count * 3);
+  const chunkOf = new Uint8Array(rp.count / 3), sums = dirs.map(() => [0, 0, 0, 0]);
   for (let f = 0; f < rp.count; f += 3) {
-    cen.set(0, 0, 0); for (let j = 0; j < 3; j++) cen.add(vv.fromBufferAttribute(rp, f + j)); cen.normalize();
-    let best = 0, bd = -2; dirs.forEach((d, k) => { const dd = d.dot(cen); if (dd > bd) { bd = dd; best = k; } });
-    for (let j = 0; j < 3; j++) { aDir.set([dirs[best].x, dirs[best].y, dirs[best].z], (f + j) * 3); aSeed[f + j] = hash(best, 1, 2); }
+    cen.set(0, 0, 0); for (let j = 0; j < 3; j++) cen.add(vv.fromBufferAttribute(rp, f + j)); cen.divideScalar(3); vv.copy(cen).normalize();
+    let best = 0, bd = -2; dirs.forEach((d, k) => { const dd = d.dot(vv); if (dd > bd) { bd = dd; best = k; } });
+    chunkOf[f / 3] = best; const s = sums[best]; s[0] += cen.x; s[1] += cen.y; s[2] += cen.z; s[3]++;
   }
+  for (let f = 0; f < rp.count; f += 3) { const k = chunkOf[f / 3], d = dirs[k], s = sums[k];
+    for (let j = 0; j < 3; j++) { aDir.set([d.x, d.y, d.z], (f + j) * 3); aSeed[f + j] = hash(k, 1, 2); aCen.set([s[0] / s[3], s[1] / s[3], s[2] / s[3]], (f + j) * 3); } }
   rg.setAttribute('aDir', new THREE.BufferAttribute(aDir, 3));
   rg.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 1));
+  rg.setAttribute('aCen', new THREE.BufferAttribute(aCen, 3));
   const U = { explode: { value: 0 } };
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x2b3446, roughness: .88, metalness: .25, envMapIntensity: .55, flatShading: true, transparent: true });
+  // the look: dark kimberlite with grey patches, a little rust, pale mineral veins, a fine pitted grain and tiny crystals that glint
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .9, metalness: .05, envMapIntensity: .8, transparent: true });
   rockMat.onBeforeCompile = (sh) => { sh.uniforms.uExplode = U.explode;
-    sh.vertexShader = 'attribute vec3 aDir;\nattribute float aSeed;\nuniform float uExplode;\n' + sh.vertexShader.replace('#include <begin_vertex>',
-      '#include <begin_vertex>\nfloat e = uExplode * (0.55 + aSeed);\ntransformed = transformed * (1.0 - 0.25 * uExplode) + aDir * e * 2.6;'); };
+    sh.vertexShader = `attribute vec3 aDir, aCen;\nattribute float aSeed;\nuniform float uExplode;\nvarying vec3 vRockP;
+vec3 rotA(vec3 p, vec3 ax, float a){ return p * cos(a) + cross(ax, p) * sin(a) + ax * dot(ax, p) * (1.0 - cos(a)); }\n` + sh.vertexShader
+      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
+        vec3 rAx = normalize(cross(aDir, vec3(.3 + aSeed, 1.0, .2))); float rAn = uExplode * (1.2 + 2.2 * aSeed);
+        objectNormal = rotA(objectNormal, rAx, rAn);`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        vRockP = position;
+        transformed = aCen + rotA(transformed - aCen, rAx, rAn);
+        transformed = transformed * (1.0 - .25 * uExplode) + aDir * uExplode * (.55 + aSeed) * 2.6;`);
+    sh.fragmentShader = `uniform float uExplode;\nvarying vec3 vRockP;
+float h3(vec3 p){ p = fract(p * .3183099 + .1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+float vn(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
+             mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
+float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a * vn(p); p = p * 2.03 + vec3(1.7, 9.2, 3.1); a *= .5; } return s; }\n` + sh.fragmentShader
+      .replace('#include <color_fragment>', `#include <color_fragment>
+        float rN = fbm(vRockP * 1.6);
+        vec3 rC = mix(vec3(.07, .075, .085), vec3(.27, .28, .3), smoothstep(.3, .72, rN));
+        rC = mix(rC, vec3(.2, .15, .11), smoothstep(.55, .85, vn(vRockP * 2.7 + 5.0)) * .55);
+        float vein = 1.0 - smoothstep(.0, .028, abs(fbm(vRockP * 2.2 + 11.0) - .5));
+        rC = mix(rC, vec3(.62, .64, .68), vein * .6);
+        rC *= .75 + .5 * vn(vRockP * 26.0);
+        float speck = smoothstep(.86, .93, vn(vRockP * 38.0 + 3.0));
+        rC = mix(rC, vec3(.75, .8, .9), speck * .5);
+        diffuseColor.rgb = rC;`)
+      .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+        roughnessFactor = clamp(mix(.93, .22, speck) - vein * .25, .05, 1.0);`)
+      .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+        metalnessFactor = mix(.04, .7, speck);`)
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        float bH = (fbm(vRockP * 5.0) * .7 + vn(vRockP * 20.0) * .3) * .05;
+        vec3 sX = dFdx(-vViewPosition), sY = dFdy(-vViewPosition), r1 = cross(sY, normal), r2 = cross(normal, sX);
+        float fD = dot(sX, r1);
+        normal = normalize(abs(fD) * normal - sign(fD) * (dFdx(bH) * r1 + dFdy(bH) * r2));`)
+      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+        // as it starts to break, light from the stone inside shows through the veins and the crystals
+        totalEmissiveRadiance += vec3(.55, .72, 1.0) * (vein * 2.2 + speck * .8) * smoothstep(.0, .3, uExplode);`); };
   const rock = new THREE.Mesh(rg, rockMat);
   const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, opacity: 0 }));
   const heroG = new THREE.Group(); heroG.add(rock, glow); scene.add(heroG);
@@ -1153,7 +1223,11 @@ function start(renderer) {
   composer.addPass(new OutputPass());
 
   // ---- layout per screen shape (world units on the z = 0 plane) ----
-  let L = {}, W = 1, H = 1, travel = 0, bandTravel = 0, splitW = 0;
+  // H is the 3D layer's height; PH the height of a pinned scene. They differ only on phones: the layer is the screen with the
+  // browser's bars hidden (so it never resizes as they come and go), a scene the screen with them showing (so no text hides under them)
+  let L = {}, W = 1, H = 1, PH = 1, travel = 0, bandTravel = 0, splitW = 0;
+  const probe = (u) => { const d = document.createElement('div'); d.style.cssText = `position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100vh;height:100${u}`; document.body.append(d); return d; };
+  const lvhEl = probe('lvh'), svhEl = probe('svh');
   let s4shift = 0, s6shift = 0, s8shift = 0; // how far text moves to reach the right-hand side (0 on phones)
   const itemC = [];
   const W2 = (px, py, d = L.camZ) => { const vh = 2 * d * TAN; return [(px / W - .5) * vh * W / H, (.5 - py / H) * vh]; };
@@ -1161,13 +1235,17 @@ function start(renderer) {
   let prCap = 2, prNow = 1;
   function setRes() { const pr = prNow = Math.min(devicePixelRatio, W < 761 ? 1.5 : 1.75, prCap); renderer.setPixelRatio(pr); renderer.setSize(W, H, false); composer.setPixelRatio(pr); composer.setSize(W, H); }
   function layout() {
-    W = innerWidth; H = innerHeight; const asp = W / H, mob = W < 761;
+    W = innerWidth; const mob = W < 761;
+    H = mob ? Math.max(lvhEl.offsetHeight, innerHeight) : innerHeight; PH = mob ? Math.min(svhEl.offsetHeight || H, H) : H;
+    const asp = W / H;
     setRes(); bloom.resolution.set(W / 2, H / 2);
     camera.aspect = asp; camera.updateProjectionMatrix();
     const camZ = mob ? 9 : 7, vh = 2 * camZ * TAN, vw = vh * asp;
     L = { camZ, vh, vw, mob };
     if (mob) { const s = Math.min(.95, vw * .34); Object.assign(L, { x0: 0, y0: vh * .17, rock: Math.min(.7, vw * .22), rx: 0, rs: s, ry: vh / 2 - vh * .31 + .3675 * s }); }
-    else { const rs = Math.min(1.45, vh * .6 / 1.635, vw * .3 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .85, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs }); }
+    else { const rs = Math.min(1.45, vh * .6 / 1.635, vw * .3 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .8, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs }); }
+    // the newly cut gem during the second line: its size and where its girdle sits (on phones measure() fits it above the text)
+    L.g2 = .95; L.y2 = L.y0;
     // 4: her photo on the right (on top on phones), with the gem as a small jewel on the frame's corner (ax, ay, as)
     { const ph = mob ? vh * .34 : vh * .7, px = mob ? 0 : vw * .2, py = mob ? vh * .2 : 0, pw = ph * PA;
       L.s4 = { x: px, y: mob ? vh * .2 : vh * .02, s: mob ? Math.min(.95, vw * .36, vh * .3 / 1.635) : Math.min(1.15, vh * .5 / 1.635, vw * .3 / 2),
@@ -1211,7 +1289,7 @@ function start(renderer) {
     // 7: one pixel of scroll moves the track about one pixel
     track.style.transform = 'none'; items.forEach((it) => (it.style.transform = 'none'));
     travel = Math.max(0, track.scrollWidth - W);
-    secs[MIL].style.height = Math.round(travel * 1.1 + H) + 'px';
+    secs[MIL].style.height = Math.round(travel * 1.1 + PH) + 'px';
     items.forEach((it, i) => (itemC[i] = it.offsetLeft + it.offsetWidth / 2 - W / 2));
     band.style.transform = 'none';
     bandTravel = Math.max(0, band.scrollWidth - band.parentElement.clientWidth);
@@ -1221,10 +1299,33 @@ function start(renderer) {
     const [lw] = W2(W / 2 + fr.width * (76.9 / 380.49), 0);
     Object.assign(L.s8, { lx, ly, ls: lw / 1.97 });
     s4shift = L.mob ? 0 : Math.max(0, s4txt.clientWidth - steps[0].offsetWidth);
-    // phones: her photo fills the space between the top bar and the tallest step's text (which sits at the bottom), so neither covers the other
-    if (L.mob) { const a = L.s4, top = navBar.offsetHeight + 22, bot = s4txt.offsetTop - 16, php = Math.max(90, Math.min(H * .34, bot - top));
-      a.ph = php / H * L.vh; a.py = (.5 - (top + bot) / 2 / H) * L.vh;
-      const pw = a.ph * PA; Object.assign(a, { ax: a.px - pw * .41, ay: a.py + a.ph * .45, as: pw * .1 }); }
+    // phones: each stone, photo or clip sits in the space between the top bar and the text below it: just above the text,
+    // or shrunk and centred in that space if it can't fit at full size. (Scenes are pinned at the top, so pin and 3D layer share y.)
+    if (L.mob) {
+      const k = L.vh / H, nb = navBar.offsetHeight - 14;
+      // something hr times its size tall, at most maxS: where its middle goes (world y) and its size
+      const fit = (textTop, hr, maxS, top = nb + 12, gap = 30) => { const bot = textTop - gap, s = Math.min(maxS, Math.max(40, bot - top) * k / hr), hp = s * hr / k;
+        return { y: (.5 - Math.max(top + hp / 2, bot - hp / 2) / H) * L.vh, s }; };
+      const GH = 1.7;
+      // 4: her photo above the tallest step (the jewel on its corner rises a little above the frame)
+      { const a = L.s4, top = nb + 40, bot = s4txt.offsetTop - 22, php = Math.max(90, Math.min(H * .4, bot - top)), mid = Math.max(top + php / 2, bot - php / 2);
+        a.ph = php * k; a.py = (.5 - mid / H) * L.vh;
+        const pw = a.ph * PA; Object.assign(a, { ax: a.px - pw * .41, ay: a.py + a.ph * .45, as: pw * .1 }); }
+      // 1-3: the rock above the first two lines, the cut gem above the second, the diamond above the third
+      const t12 = Math.min(caps[0].offsetTop, caps[1].offsetTop), f1 = fit(t12, 2 * RB * .82, Math.min(.7, L.vw * .22));
+      L.rock = f1.s; L.y0 = f1.y;
+      const f2 = fit(caps[1].offsetTop, GH, .95); L.g2 = f2.s; L.y2 = f2.y + .3675 * f2.s;
+      const f3 = fit(caps[2].offsetTop, GH, Math.min(.95, L.vw * .34)); L.rs = f3.s; L.ry = f3.y + .3675 * f3.s;
+      // the framework: above the tagline, each stage, then the verse
+      const fs = fit(fwTxt.offsetTop, GH, Math.min(.85, L.vw * .3));
+      L.fw.fit = [fit(fwHead.offsetTop, GH, Math.min(.85, L.vw * .3)), fs, fs, fs, fit(fwVerse.offsetTop, GH, Math.min(1, L.vw * .38))];
+      // 8: between the heading and the quotes
+      const f8 = fit(qbox.offsetTop, GH, Math.min(.5, L.vw * .17), s8k.offsetTop + s8k.offsetHeight + 10, 22); L.s8.y = f8.y + .3675 * f8.s; L.s8.s = f8.s;
+      // 6: each venture's clip or logo
+      const pt = nb + 12, pb = s6txt.offsetTop - 22;
+      plates.forEach((pl) => { pl.style.width = ''; let h = pl.offsetHeight; if (h > pb - pt) { pl.style.width = (pl.offsetWidth * (pb - pt) / h).toFixed(1) + 'px'; h = pl.offsetHeight; }
+        pl.style.top = Math.max(pt + h / 2, pb - h / 2).toFixed(1) + 'px'; });
+    } else plates.forEach((pl) => { pl.style.width = pl.style.top = ''; });
     fwShift = L.mob ? 0 : Math.max(0, fwTxt.clientWidth - fwSteps[0].offsetWidth);
     { const r = xpEl.getBoundingClientRect(); XP.top = r.top + scrollY; XP.h = r.height; }
     s6shift = L.mob ? 0 : Math.max(0, W - 2 * s6txt.offsetLeft - s6txt.offsetWidth);
@@ -1232,12 +1333,14 @@ function start(renderer) {
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); M[i].top = r.top + scrollY; M[i].h = r.height; });
   }
   function resize() { layout(); splitLines(); measure(); }
-  addEventListener('resize', resize); resize();
+  // on phones the browser's bars sliding in and out change only the height: nothing needs redoing then
+  addEventListener('resize', () => { if (W < 761 && innerWidth === W && Math.max(lvhEl.offsetHeight, innerHeight) <= H) return; resize(); });
+  resize();
   document.fonts?.ready.then(() => { splitW = 0; resize(); });
   addEventListener('load', measure);
 
   // scene 6 buttons jump to each venture's stretch of the scroll
-  vtabs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: M[VEN].top + (M[VEN].h - H) * clamp((i + .4) / 2.6), behavior: 'smooth' })));
+  vtabs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: M[VEN].top + (M[VEN].h - PH) * clamp((i + .4) / 2.6), behavior: 'smooth' })));
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { tmx = e.clientX / W * 2 - 1; tmy = e.clientY / H * 2 - 1; } }, { passive: true });
 
@@ -1255,6 +1358,39 @@ function start(renderer) {
   }, { passive: false });
   // any other scroll (keyboard, scrollbar, a link) takes over from the glide
   addEventListener('scroll', () => { if (glide.busy && Math.abs(scrollY - glide.y) > 4) glide.busy = false; if (!glide.busy) glide.y = glide.to = scrollY; }, { passive: true });
+
+  // touch screens: when a swipe comes to rest part-way between two steps of a scene, glide on to the next step in the swipe's
+  // direction (or from the end of one scene on to the start of the next), so one swipe moves one step. Plain sections scroll freely.
+  const coarse = matchMedia('(pointer: coarse)').matches;
+  // where each scene holds still with a step fully shown, as ranges of its progress
+  const RESTS = { [HERO]: [[0, .04], [.36, .5], [.84, 1]], [WHO]: [[0, .17], [.45, .55], [.83, 1]],
+    [FW]: [[0, .075], [.235, .3], [.457, .52], [.68, .742], [.9, 1]], [PRI]: [[0, .095], [.252, .313], [.469, .53], [.687, .748], [.904, 1]],
+    [VEN]: [[0, .17], [.45, .55], [.83, 1]], [PRO]: [[0, .14], [.34, .4], [.6, .68], [.9, 1]] };
+  // scenes that hand straight on to the next
+  const LINKED = [[HERO, WHO], [WHO, FW], [FW, PRI], [MIL, PRO]];
+  const restY = (i, p) => M[i].top + p * Math.max(1, M[i].h - PH);
+  const settleTarget = (y, dir) => {
+    if (!dir) return null;
+    for (const k in RESTS) { const i = +k, a = M[i].top, b = a + M[i].h - PH; if (y < a - 1 || y > b + 1) continue;
+      const r = RESTS[i].map(([p0, p1]) => [restY(i, p0), restY(i, p1)]);
+      if (r.some(([y0, y1]) => y >= y0 - 2 && y <= y1 + 2)) return null;
+      if (dir > 0) { const n = r.find(([y0]) => y0 > y); return n ? n[0] + 6 : null; }
+      const pv = [...r].reverse().find(([, y1]) => y1 < y); return pv ? pv[1] - 6 : null; }
+    for (const [i, j] of LINKED) { const end = M[i].top + M[i].h - PH, top = M[j].top;
+      if (y > end + 1 && y < top - 1) return dir > 0 ? top + 2 : (RESTS[i] ? end - 2 : null); }
+    return null; };
+  let touching = false, lastSY = scrollY, sDir = 0, settleT = 0, tY0 = null;
+  // the swipe's direction: from where the page was when the finger went down (scroll steps only if there was no touch)
+  const settle = () => { if (touching || glide.busy) return; const y = scrollY, dir = tY0 !== null && Math.abs(y - tY0) > 2 ? Math.sign(y - tY0) : sDir;
+    tY0 = null; const t = settleTarget(y, dir);
+    if (t !== null && Math.abs(t - y) > 3) { glide.y = y; glide.to = t; glide.busy = true; } };
+  if (coarse) {
+    const arm = () => { clearTimeout(settleT); settleT = setTimeout(settle, 160); };
+    addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); glide.busy = false; tY0 = scrollY; }, { passive: true });
+    const up = () => { touching = false; arm(); };
+    addEventListener('touchend', up, { passive: true }); addEventListener('touchcancel', up, { passive: true });
+    addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastSY) > .5) sDir = Math.sign(y - lastSY); lastSY = y; if (!glide.busy) arm(); }, { passive: true });
+  }
 
   // ---- poses: every scene says where the shared gem is and how the light looks; the frame blends neighbours ----
   // env is how bright the stone is, fl the lens streak across it
@@ -1285,7 +1421,7 @@ function start(renderer) {
   const heroDip = (h) => (L.mob ? -L.y0 * .55 * (h.p1 + h.p2) : 0);
   const poses = [
     (p, pin) => { const h = heroBits(p), gx = heroX(h);
-      return base({ gx, gy: lerp(L.y0, L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * .95, L.rs, h.rev) * (1 + (L.mob ? .25 : .4) * h.p2)), grx: lerp(.5, .1, h.rev),
+      return base({ gx, gy: lerp(lerp(L.y0, L.y2, h.grow), L.ry, h.rev) + heroDip(h) + ptW(pin), gs: Math.max(.001, lerp(h.grow * L.g2, L.rs, h.rev) * (1 + (L.mob ? .12 : .4) * h.p2)), grx: lerp(.5, .1, h.rev),
         spin: .55 * (1 - h.rev) + .08, edge: h.lines > 0 ? (1 - .55 * seg(p, .5, .62)) * (1 - h.rev) : 0, er: h.lines, tw: seg(p, .5, .62), env: 1.5 + h.burst * 1.4 + h.rev * .5, fl: h.rev * .65,
         bloom: .3 + h.burst * .35 + h.rev * .14, cz: -h.rev * .3, bx: clamp(.5 + gx / L.vw * .9, .2, .8), by: .53, dust: .35 + .35 * h.cut }); },
     // 4: her photo is there from the first step, and the gem flies in from the hero to sit as the one jewel on the frame's corner,
@@ -1301,7 +1437,9 @@ function start(renderer) {
       if (st >= 1 && st <= 3) { const sw = swing(st - 1, [a.x, -a.x, a.x]); gx = sw.x; pulse = sw.pulse; gs = a.s * (1 + (L.mob ? .12 : .3) * pulse); }
       else if (st < 1) gs = lerp(a.s * 1.12, a.s, smooth(st));
       else { const f = smooth(st - 3); gx = lerp(a.x, 0, f); yc = lerp(a.y, a.vy || a.y, f); gs = lerp(a.s, a.big, f); }
-      if (L.mob) { gx = 0; yc = a.y - a.y * .3 * pulse; }
+      // phones: centred, sitting just above whichever text is showing (fitted by measure()), and growing a touch as it turns
+      if (L.mob && a.fit) { const i = Math.min(3, Math.floor(st)), f = smooth(clamp(st - i)), A = a.fit[i], B = a.fit[i + 1];
+        gx = 0; yc = lerp(A.y, B.y, f); gs = lerp(A.s, B.s, f) * (1 + .06 * pulse); }
       return base({ gx, gy: yc + .3675 * gs + ptW(pin), gs, grx: .34, rot: st * TAU / 4, spin: lerp(.07, .22, clamp(1 - Math.abs(st - 2))),
         tw: lk[3], env: lk[0] + pulse * .8, fl: lk[1] + pulse * .3, bloom: lk[2] + pulse * .08, warm: lk[4],
         bx: L.mob ? .5 : clamp(.5 + gx / L.vw * .9, .2, .8), by: L.mob ? .3 : .5, tr: .3 + lk[4], tg: .45, tb: 1, ta: .03 + lk[4] * .25, dust: .45 + lk[4] }); },
@@ -1334,12 +1472,12 @@ function start(renderer) {
       if (Math.abs(glide.to - glide.y) < .5) { glide.y = glide.to; glide.busy = false; }
       scrollTo(0, glide.y);
     }
-    const y = scrollY; sy += (y - sy) * (1 - Math.exp(-dt * 8)); if (Math.abs(y - sy) < .5) sy = y;
+    const y = scrollY; sy += (y - sy) * (1 - Math.exp(-dt * (coarse ? 14 : 8))); if (Math.abs(y - sy) < .5) sy = y;
     // below about 48 frames a second over two seconds of drawing, render at a slightly lower resolution
     if (M[BOOK].top - y > 0 && raw < .25) { fAcc += raw; fN++;
       if (fAcc > 2) { if (fAcc / fN > 1 / 48 && prNow > 1) { prCap = Math.max(1, prNow - .25); setRes(); } fAcc = fN = 0; } }
     for (let i = 0; i < secs.length; i++) { const m = M[i], s = S[i], tr = m.top - y, ts = m.top - sy;
-      s.pin = Math.min(Math.max(tr, 0), tr + m.h - H); s.enter = clamp((H - ts) / H); s.prog = clamp(-ts / Math.max(1, m.h - H)); }
+      s.pin = Math.min(Math.max(tr, 0), tr + m.h - PH); s.enter = clamp((PH - ts) / PH); s.prog = clamp(-ts / Math.max(1, m.h - PH)); }
     mx += (tmx - mx) * Math.min(1, dt * 3); my += (tmy - my) * Math.min(1, dt * 3);
     if (M[BOOK].top - y > 0 && !(XP.top <= y && XP.top + XP.h >= y + H)) draw(dt);
     requestAnimationFrame(frame);
