@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Manrope:wght@400..800&display=swap">
 <style>
-:root{color-scheme:dark;--navy:#0A1830;--deep:#060F20;--royal:#14305C;--silver:#B9C0CB;--plat:#E6EAF0;--ink:#F4F6FA;--muted:#AEB8C7;--blue:#1E88C7;--line:rgba(185,192,203,.25);--gx:clamp(20px,6vw,96px)}
+:root{color-scheme:dark;--navy:#0A1428;--deep:#060C1A;--royal:#12233F;--silver:#C3CAD5;--plat:#E6EAF0;--ink:#F7F9FC;--muted:#C2CBD9;--blue:#1E88C7;--line:rgba(185,192,203,.25);--gx:clamp(20px,6vw,96px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -30,6 +30,13 @@ html:not(.live) .nav,.nav.solid{background:rgba(6,15,32,.95);padding-bottom:12px
 .nav nav{margin-left:auto;display:flex;gap:26px;font-size:15px}
 .nav nav a{text-decoration:none;color:var(--muted);padding:10px 0}
 .nav nav a:hover{color:var(--ink)}
+.nav nav .m{display:none}
+.mb{display:none;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:99px;border:1px solid rgba(230,234,240,.45);background:rgba(6,12,26,.6);color:var(--ink);font:700 15px/1 Manrope,system-ui,sans-serif;cursor:pointer}
+.mb i{position:relative;flex:none;width:17px;height:10px}
+.mb i::before,.mb i::after{content:"";position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:transform .25s}
+.mb i::before{top:0}.mb i::after{bottom:0}
+.nav.open .mb i::before{transform:translateY(4px) rotate(45deg)}
+.nav.open .mb i::after{transform:translateY(-4px) rotate(-45deg)}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:99px;background:var(--ink);color:var(--navy);font:800 15px/1 Manrope,system-ui,sans-serif;text-decoration:none;border:1px solid var(--ink);white-space:nowrap;cursor:pointer;transition:background .2s,color .2s}
 .btn:hover{background:var(--plat)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:rgba(230,234,240,.4)}
@@ -51,8 +58,22 @@ html:not(.live) .nav,.nav.solid{background:rgba(6,15,32,.95);padding-bottom:12px
 .mo-x{flex:none;width:40px;height:40px;margin-left:auto;border:0;border-radius:50%;background:transparent;color:var(--muted);font:400 24px/1 system-ui,sans-serif;cursor:pointer}
 .mo-x:hover{color:var(--ink);background:rgba(230,234,240,.1)}
 @media(max-width:1200px){.nav nav{gap:20px;font-size:14px}}
-@media(max-width:1060px){.nav nav{display:none}.mo{margin-left:auto}.mo[hidden]+.btn{margin-left:auto}}
-@media(max-width:760px){.nav{gap:10px}.nav nav{display:none}.mo{margin-left:auto;padding:0 12px 0 10px}.mo[hidden]+.btn{margin-left:auto}.mo-l2{display:none}.nav .logo svg{height:30px}}
+/* phones and tablets: the links open as a full-screen list from the Menu button, with the 3D switch at its foot */
+@media(max-width:1060px){
+  .nav{gap:10px}
+  .nav>.btn{margin-left:auto}
+  .mb{display:inline-flex}
+  .nav>.logo,.nav>.btn,.mb{position:relative;z-index:1}
+  .nav nav{display:none}
+  .nav.open{background:none;box-shadow:none}
+  .nav.open nav{position:fixed;inset:0;z-index:0;display:flex;flex-direction:column;gap:0;margin:0;padding:80px clamp(20px,4vw,40px) max(24px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;background:#070E1D}
+  .nav nav .m{display:flex}
+  .nav nav a{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0;border-bottom:1px solid rgba(185,192,203,.16);font:500 22px/1.2 'Bodoni Moda',Georgia,serif;color:var(--ink)}
+  .nav nav a[aria-current]::after{content:"You are here";font:700 12px/1 Manrope,system-ui,sans-serif;color:var(--silver)}
+  .nav nav .mo{align-self:flex-start;margin-top:20px;flex:none}
+}
+@media(max-width:760px){.nav .logo svg{height:30px}.nav>.btn,.mb{padding:0 14px}.bk2{display:none}}
+@media(max-width:340px){.mb span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}html.live .q.q blockquote{font-size:15px}}
 
 /* the 3D layer sits behind every scene once html.live is on (WebGL works and motion is welcome) */
 .gl-layer{display:none}
@@ -61,10 +82,29 @@ html.live .gl-layer{display:block;position:fixed;inset:0;z-index:0;pointer-event
 #gl.on{opacity:1}
 main{position:relative;z-index:1}
 html.live body{background:var(--deep)}
+html.live{scroll-padding-top:0}
+/* links to a section fade out and in instead of racing through every scene on the way */
+html.live main,html.live .gl-layer{transition:opacity .2s}
+html.jump main,html.jump .gl-layer{opacity:0}
+main section:focus,main [id]:focus:not(:focus-visible){outline:none}
+/* phones: the browser itself stops the scroll on each step (the script places one marker per step). A gentle swipe moves one step,
+   a hard one at most to the start of the next section. The script turns it off inside the long plain sections, which scroll freely. */
+.sn{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
+html.snap{scroll-snap-type:y mandatory}
+html.snap .sn{scroll-snap-align:start none}
+html.snap .sn.st{scroll-snap-stop:always}
+/* phones: a button to the next section, always in the same place under the thumb */
+.nx{display:none}
+@media(max-width:760px){
+  html.live .nx{position:fixed;z-index:20;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px 0 18px;border-radius:99px;border:1px solid rgba(230,234,240,.34);background:rgba(9,17,35,.94);color:var(--muted);font:600 14px/1 Manrope,system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 26px rgba(0,0,0,.45);transition:opacity .25s,visibility .25s}
+  html.live .nx b{color:var(--ink)}
+  .nx svg{width:15px;height:15px;color:var(--ink)}
+  html.live .nx.off{opacity:0;visibility:hidden}
+}
 
 /* 1-3 hero: static by default, scroll journey when live */
 .journey{position:relative}
-.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(110% 80% at 68% 42%,#1a3a70 0%,#0c1c3a 42%,#060f20 100%)}
+.stage{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:radial-gradient(110% 80% at 68% 42%,#14264a 0%,#0a152b 42%,#060c1a 100%)}
 .art{position:absolute;right:5vw;top:15vh;top:15svh;height:70vh;height:70svh;aspect-ratio:1.25;pointer-events:none}
 .backdrop{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 30px rgba(170,200,255,.35))}
 .flash{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,60%) var(--fy,45%),rgba(240,246,255,.95) 0,rgba(170,200,255,.35) 14%,rgba(10,24,48,0) 42%)}
@@ -93,17 +133,19 @@ html.live .cap{display:block;opacity:0;will-change:opacity,translate}
 @media(min-width:761px){html.live .cap.c2{left:auto;right:calc(var(--gx) + 72px)}}
 html.live .c1{opacity:1}
 html.live .rail,html.live .cue{display:flex}
+@media(min-width:761px) and (max-width:1100px){.art{opacity:.2}}
 html.live .art{display:none}
 @media(max-width:760px){
   .art{right:50%;transform:translateX(50%);top:9svh;height:30svh}
   .stage::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(6,15,32,.96) 40%,rgba(6,15,32,0));pointer-events:none;z-index:2}
-  .cap,.cap.c1{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  .cap,.cap.c1{left:20px;right:20px;width:auto;top:auto;bottom:28px;transform:none}
+  html.live .cap{bottom:calc(70px + env(safe-area-inset-bottom))}
   .cap h1,.cap h2,.c1 h1{font-size:31px}
   .c3 h2{font-size:42px}
   .cap p{font-size:15.5px;margin-top:12px}
   .cap .roles{font-size:14px}
-  .cap .cta{margin-top:20px}
-  .cap .cta .btn{padding:0 18px}
+  .cap .cta{margin-top:18px;gap:8px;flex-wrap:nowrap}
+  .cap .cta .btn{padding:0 clamp(10px,3.6vw,16px);font-size:clamp(13px,3.7vw,14.5px)}
   html.live .rail,html.live .cue{display:none}
 }
 
@@ -117,11 +159,11 @@ html.live .scene>.pin{position:sticky;top:0;width:auto;height:100vh;height:100sv
    the 3D layer is as tall as the screen with them hidden, so it never has to resize while you scroll. Scenes are shorter, so one swipe moves one step. */
 @media(max-width:760px){
   html.live .gl-layer{bottom:auto;height:100vh;height:100lvh}
-  html.live .journey.journey{height:380svh}
+  html.live .journey.journey{height:250svh}
   html.live .scene.s4{height:250vh}
   html.live .scene.fw{height:340vh}
   html.live .scene.s5{height:290vh}
-  html.live .scene.s6{height:260vh}
+  html.live .scene.s6{height:240vh}
   html.live .scene.s8{height:260vh}
 }
 @media(max-width:760px){html.live .s4>.pin::after,html.live .fw>.pin::after,html.live .s6>.pin::after{content:"";position:absolute;inset:auto 0 0;height:60%;background:linear-gradient(to top,rgba(6,15,32,.96) 38%,rgba(6,15,32,0));z-index:2;pointer-events:none}}
@@ -151,11 +193,12 @@ html.live .step{grid-area:1/1;opacity:0}
 html.live .step .ln{opacity:0;will-change:opacity,transform}
 html.live .dots{display:flex;gap:12px;margin-top:30px}
 @media(max-width:760px){
-  html.live .s4-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  html.live .s4-txt{left:20px;right:20px;width:auto;top:auto;bottom:calc(70px + env(safe-area-inset-bottom));transform:none}
   html.live .s4-txt .kicker,html.live .step{width:auto}
   html.live .step h2{font-size:30px}
-  html.live .step p:not(.num){font-size:16px}
-  html.live .dots{margin-top:20px}
+  html.live .step p:not(.num){font-size:15.5px;line-height:1.55;margin-top:10px}
+  html.live .s4-txt .kicker{display:none}
+  html.live .s4 .dots{position:absolute;right:2px;top:6px;margin:0}
 }
 
 /* the Diamond Touch Leadership Framework: the tagline, three stages, then the verse */
@@ -185,13 +228,13 @@ html.live .fw-step .ln{opacity:0;will-change:opacity,transform}
 html.live .fw-verse{position:absolute;z-index:3;left:var(--gx);right:var(--gx);bottom:clamp(36px,8vh,90px);margin:0;opacity:0;visibility:hidden;will-change:opacity,translate}
 html.live .fw .dots{display:flex;gap:12px;position:absolute;z-index:3;left:50%;bottom:clamp(24px,5vh,44px);transform:translateX(-50%);opacity:0}
 @media(max-width:760px){
-  html.live .fw-head,html.live .fw-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  html.live .fw-head,html.live .fw-txt{left:20px;right:20px;width:auto;top:auto;bottom:calc(70px + env(safe-area-inset-bottom));transform:none}
   html.live .fw-head h2{font-size:30px}
   html.live .fw-head .lead2{font-size:15px;margin-top:12px}
   html.live .fw-step{width:auto}
   html.live .fw-step h3{font-size:34px}
   html.live .fw-step p:not(.num){font-size:15px;margin-top:10px}
-  html.live .fw-verse{left:20px;right:20px;bottom:max(40px,env(safe-area-inset-bottom))}
+  html.live .fw-verse{left:20px;right:20px;bottom:calc(82px + env(safe-area-inset-bottom))}
   html.live .fw-verse blockquote{font-size:23px}
   html.live .fw .dots{display:none}
 }
@@ -209,9 +252,9 @@ html.live .s5-head{position:absolute;z-index:3;left:var(--gx);top:clamp(84px,12v
 html.live .s5-head h2{font-size:clamp(32px,3.2vw,44px)}
 html.live .s5-head .lead2{font-size:16px}
 html.live .ring{position:absolute;inset:0;margin:0;display:block}
-html.live .pc{position:absolute;left:0;top:0;width:184px;padding:14px 18px 15px;background:rgba(12,28,58,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(185,192,203,.3);transition:width .45s cubic-bezier(.2,.75,.2,1),background .45s,border-color .45s,box-shadow .45s;will-change:transform,opacity}
+html.live .pc{position:absolute;left:0;top:0;width:184px;padding:14px 18px 15px;background:rgba(10,19,38,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-color:rgba(185,192,203,.3);transition:width .45s cubic-bezier(.2,.75,.2,1),background .45s,border-color .45s,box-shadow .45s;will-change:transform,opacity}
 html.live .pc p{max-height:0;opacity:0;margin-top:0;overflow:hidden;transition:max-height .5s,opacity .35s,margin .5s}
-html.live .pc.open{width:min(330px,84vw);background:rgba(30,62,118,.72);border-color:rgba(230,234,240,.75);box-shadow:0 0 0 1px rgba(230,234,240,.18),0 0 46px rgba(140,185,255,.35)}
+html.live .pc.open{width:min(330px,84vw);background:rgba(17,31,60,.92);border-color:rgba(230,234,240,.75);box-shadow:0 0 0 1px rgba(230,234,240,.18),0 0 46px rgba(140,185,255,.35)}
 html.live .pc.open p{max-height:7em;opacity:1;margin-top:8px;transition:max-height .6s,opacity .5s .12s,margin .5s}
 @media(max-width:760px){
   html.live .s5-head{left:20px;right:20px;top:76px;max-width:none}
@@ -252,7 +295,7 @@ html.live .vplates{display:block;position:absolute;inset:0;z-index:2;pointer-eve
 .vplate.vid{padding:0;overflow:hidden;background:#000;width:min(640px,42vw);box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 0 1px rgba(200,220,255,.28),0 0 80px rgba(80,140,255,.18)}
 .vplate.vid video{display:block;width:100%;height:auto}
 @media(max-width:760px){
-  html.live .s6-txt{left:20px;right:20px;width:auto;top:auto;bottom:max(28px,env(safe-area-inset-bottom));transform:none}
+  html.live .s6-txt{left:20px;right:20px;width:auto;top:auto;bottom:calc(70px + env(safe-area-inset-bottom));transform:none}
   html.live .s6-txt h2{font-size:28px}
   html.live .vtabs{margin:14px 0 18px}
   .vtabs button{min-height:36px;padding:0 12px;font-size:13px}
@@ -266,7 +309,7 @@ html.live .vplates{display:block;position:absolute;inset:0;z-index:2;pointer-eve
 /* 7 milestones and stage */
 .s7{background:var(--deep)}
 .track{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin:32px 0 0;padding:6px 2px 22px}
-.mi{flex:none;margin:0;scroll-snap-align:start}
+.mi{flex:none;margin:0;scroll-snap-align:center}
 .card{width:min(340px,82vw);padding:26px 26px 28px;border-radius:14px;border:1px solid rgba(230,234,240,.22);background:linear-gradient(160deg,rgba(244,246,250,.12),rgba(244,246,250,.04));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 30px 60px rgba(0,0,0,.25)}
 .card .yr{font:500 54px/1 'Bodoni Moda',Georgia,serif;color:var(--plat)}
 .card h3{font-family:Manrope,sans-serif;font-size:19px;font-weight:800;letter-spacing:0;margin-top:14px}
@@ -308,6 +351,53 @@ html.live .cl-row>*{flex:none}
   html.live .clients .kicker{font-size:11px}
   .cl-row,html.live .cl-row{zoom:.68}
 }
+/* previous / next buttons and a count, wherever the timeline is swiped rather than driven by the page scroll */
+.tk-ctl{display:flex;justify-content:flex-end;gap:8px;margin-top:-44px}
+.tk-ctl button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(230,234,240,.45);background:rgba(6,12,26,.6);color:var(--ink);cursor:pointer;transition:opacity .2s}
+.tk-ctl button:disabled{opacity:.35;cursor:default}
+.tk-ctl svg{width:18px;height:18px}
+html.live:not(.sw7) .tk-ctl,html.live:not(.sw7) .tk-n{display:none}
+@media(max-width:760px){html:not(.live) .tk-ctl{margin-top:18px}}
+html.live.sw7 .tk-ctl{position:absolute;z-index:5;right:var(--gx);top:clamp(84px,12vh,118px);margin:0}
+html.live.sw7 .track{right:0;width:auto;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;will-change:auto}
+html.live.sw7 .track::-webkit-scrollbar{display:none}
+html.live.sw7 .mi{scroll-snap-align:center;scroll-snap-stop:always;translate:0 var(--y,0);will-change:auto}
+html.live.sw7 .mi:not([data-d="0"]){filter:none}
+/* wide touch screens: the timeline starts beside its heading, not on top of it */
+@media(min-width:761px){html.live.sw7 .mi:first-child{scroll-snap-align:start;scroll-margin-left:100vw}}
+@media(max-width:760px){
+  html.live.sw7 .s7-head{top:80px;right:124px}
+  html.live.sw7 .s7-head h2{font-size:28px}
+  html.live.sw7 .s7-head .kicker{margin-bottom:8px;font-size:12px;white-space:nowrap}
+  html.live.sw7 .tk-ctl{right:20px;top:92px}
+  html.live.sw7 .track{top:146px;bottom:calc(126px + env(safe-area-inset-bottom));padding:0 11vw;gap:16px}
+  html.live.sw7 .mi{translate:none}
+  html.live.sw7 .card{width:min(320px,78vw)}
+  html.live.sw7 .ph img{width:78vw;max-width:420px}
+  html.live.sw7 .ph.tall img{width:auto;max-width:78vw;height:min(420px,calc(100svh - 340px))}
+  html.live.sw7 .facet{width:min(220px,58vw,calc((100svh - 356px)*.5667))}
+  html.live.sw7 .clients{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+/* short phones: slightly smaller type, so the stones and her photo keep a proper size */
+@media(max-width:760px) and (max-height:620px){
+  html.live .c1 h1,html.live .cap h2{font-size:26px}
+  html.live .c3 h2{font-size:34px}
+  html.live .cap p{font-size:14.5px;line-height:1.5;margin-top:9px}
+  html.live .cap .roles{font-size:13px}
+  html.live .cap .cta{margin-top:13px}
+  html.live .step h2{font-size:24px;margin-top:6px}
+  html.live .step p:not(.num){font-size:14.5px;line-height:1.5}
+  html.live .fw-head h2{font-size:26px}
+  html.live .fw-head .lead2{font-size:14.5px;line-height:1.5}
+  html.live .fw-step h3{font-size:28px;margin-top:6px}
+  html.live .fw-step p:not(.num){font-size:14px;line-height:1.5;margin-top:7px}
+  html.live .s6-txt h2{font-size:24px}
+  html.live .s6-txt .kicker{margin-bottom:6px}
+  html.live .vtabs{margin:10px 0 12px}
+  html.live .vp h3{font-size:21px}
+  html.live .vp p:not(.meta){font-size:14px;line-height:1.5;margin-top:7px}
+  html.live .q blockquote{font-size:16.5px}
+}
 
 /* 8 proof, then her logo */
 .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px}
@@ -342,8 +432,8 @@ html.live .flogo.open{display:block}
 }
 
 /* signature expertise and speaking: a plain section that scrolls over the 3D layer */
-.xp{position:relative;z-index:1;background:linear-gradient(180deg,var(--deep) 0,#0b1a34 45%,var(--deep) 100%);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
-.xp::before{content:"";position:absolute;right:-12vw;top:-8vw;width:46vw;aspect-ratio:1;background:radial-gradient(circle,rgba(46,111,200,.22),rgba(46,111,200,0) 62%);pointer-events:none}
+.xp{position:relative;z-index:1;background:linear-gradient(180deg,var(--deep) 0,#0a1429 45%,var(--deep) 100%);padding:clamp(80px,11vw,140px) 0;overflow:hidden}
+.xp::before{content:"";position:absolute;right:-12vw;top:-8vw;width:46vw;aspect-ratio:1;background:radial-gradient(circle,rgba(46,90,160,.12),rgba(46,90,160,0) 62%);pointer-events:none}
 .xp>.wrap{position:relative}
 .xp-head{max-width:760px}
 .xp-head h2,.sp h2{font-size:clamp(34px,4vw,52px)}
@@ -353,7 +443,7 @@ html.live .flogo.open{display:block}
 .xp-grid .xn{position:absolute;right:20px;top:22px;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--silver)}
 .xp-grid h3{font-size:24px;line-height:1.12}
 .xp-grid p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:10px}
-.xp-grid .boss{background:linear-gradient(160deg,rgba(46,111,200,.42),rgba(20,48,92,.28));border-color:rgba(230,234,240,.36)}
+.xp-grid .boss{background:linear-gradient(160deg,rgba(60,95,160,.26),rgba(20,38,72,.3));border-color:rgba(230,234,240,.36)}
 .xp-grid .boss b{color:var(--ink)}
 .sp{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,5vw,84px);align-items:center;margin-top:clamp(80px,11vw,140px);scroll-margin-top:80px}
 .sp .lead2{max-width:52ch}
@@ -375,7 +465,7 @@ html.live .flogo.open{display:block}
 
 /* booking */
 .book{position:relative;z-index:1;background:var(--plat);color:var(--navy);padding:clamp(72px,10vw,120px) 0}
-.book .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
+.book .head{scroll-margin-top:92px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px}
 .book h2{font-size:clamp(40px,5vw,52px)}
 .book .lead{font-size:18px;color:#3B4A60;max-width:46ch}
 /* hear her speak: the two full video stories, with sound, above the booking form */
@@ -484,10 +574,12 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
 </svg>
 <header class="nav">
   <a class="logo" href="#story" aria-label="Doric Sithole, home"><svg viewBox="0 0 473.22 124"><use href="#logo-h"></use></svg></a>
-  <nav aria-label="Main"><a href="#who">About</a><a href="#framework">The Framework</a><a href="#expertise">Expertise</a><a href="#ventures">Ventures</a><a href="#watch">Watch</a></nav>
+  <nav id="menu" aria-label="Main"><a class="m" href="#story">Home</a><a href="#who">About</a><a href="#framework">The Framework</a><a class="m" href="#principles">Five facets</a><a href="#expertise">Expertise</a><a class="m" href="#speaking">Speaking</a><a href="#ventures">Ventures</a><a class="m" href="#milestones">Her story so far</a><a class="m" href="#proof">Testimonials</a><a href="#watch">Watch</a><a class="m" href="#booking">Book Doric</a></nav>
   <button class="mo" type="button" aria-label="3D motion" aria-pressed="false" hidden><span class="mo-sw" aria-hidden="true"></span><span class="mo-l" aria-hidden="true">3D<span class="mo-l2"> motion</span></span></button>
-  <a class="btn" href="#book">Book Doric</a>
+  <a class="btn" href="#booking" aria-label="Book Doric">Book<span class="bk2">&nbsp;Doric</span></a>
+  <button class="mb" type="button" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i><span>Menu</span></button>
 </header>
+<a class="nx" href="#who"><span>Next: <b>About Doric</b></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 <div class="mo-tip" role="region" aria-label="About the 3D version" hidden>
   <p class="mo-msg"></p>
   <button class="btn mo-on" type="button">Turn on 3D</button>
@@ -511,7 +603,7 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
     <div class="cap c1">
       <h1><span>Lead with Purpose.</span> <span>Communicate with Power.</span> <span>Shine with Excellence.</span></h1>
       <p>Faith-Driven Leadership, Personal Branding &amp; Communication Coaching designed to help you discover your identity, clarify your purpose, and lead with excellence for God’s glory.</p>
-      <div class="cta"><a class="btn" href="#book">Book Doric to Speak</a><a class="btn ghost" href="#expertise">Work With Doric</a></div>
+      <div class="cta"><a class="btn" href="#booking">Book Doric to Speak</a><a class="btn ghost" href="#expertise">Work With Doric</a></div>
     </div>
     <div class="cap c2">
       <h2>Every diamond begins hidden beneath layers of pressure and obscurity.</h2>
@@ -688,11 +780,12 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
 <section class="scene s7" id="milestones" aria-labelledby="mi-h">
   <div class="pin">
     <header class="s7-head">
-      <p class="kicker">Milestones &amp; stage</p>
+      <p class="kicker">Milestones &amp; stage<span class="tk-n"></span></p>
       <h2 id="mi-h">Her story so far</h2>
       <p class="lead2">From founding her company to coaching founders across South Africa.</p>
     </header>
-    <div class="track">
+    <div class="tk-ctl"><button type="button" aria-label="Previous milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" aria-label="Next milestone"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+    <div class="track" role="group" aria-label="Milestones and photos">
       <article class="mi card" data-d="0"><p class="yr">2020</p><h3>Blue Diamond Communications</h3><p>In October she founded her own communications company and became its Managing Director.</p></article>
       <figure class="mi ph" data-d=".7" style="--y:-15vh"><img src="event-panel.webp" alt="Doric Sithole, microphone in hand, in conversation at a launch event" width="960" height="640" loading="lazy"><figcaption>At a launch event</figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2020</p><h3>Diamond Women Africa goes live</h3><p>An online community for dialogue about authenticity, purpose and leadership, with women from 16 African countries.</p></article>
@@ -702,7 +795,7 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
       <article class="mi card" data-d="0"><p class="yr">2023</p><h3>#UnlockWomen</h3><p>Co-created with Khanya Sosibo and hosted by Doric: a podcast on financial freedom for women, sponsored by African Bank with Mail &amp; Guardian for 2 seasons and 15 episodes.</p></article>
       <figure class="mi vid" data-d=".35" style="--y:-7vh"><div class="facet"><video data-auto muted loop playsinline preload="none" poster="story-2.webp" width="544" height="960" aria-label="Doric Sithole talking to camera at a podcast microphone"><source src="story-2.mp4" type="video/mp4"></video></div><figcaption>From her video stories<a class="wlink" href="#watch-2"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Watch with sound</a></figcaption></figure>
       <article class="mi card" data-d="0"><p class="yr">2024</p><h3>54Collective Accelerator</h3><p>One of 20 business coaches in South Africa chosen for the Mastercard Foundation programme. She coached 10 of its 201 businesses over 12 weeks, judged Pitch Day and ran a sales, marketing and branding workshop.</p></article>
-      <article class="mi card" data-d="0"><p class="yr">Next</p><h3>Bring Doric to your stage</h3><p>Keynotes, coaching, personal branding and training.</p><a class="btn" href="#book">Book Doric</a></article>
+      <article class="mi card" data-d="0"><p class="yr">Next</p><h3>Bring Doric to your stage</h3><p>Keynotes, coaching, personal branding and training.</p><a class="btn" href="#booking">Book Doric</a></article>
     </div>
     <div class="clients">
       <p class="kicker">Clients and partners</p>
@@ -735,7 +828,7 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
       <svg class="flogo full" viewBox="0 0 380.49 217.85" role="img" aria-label="Doric Sithole"><use href="#logo-st"></use></svg>
       <svg class="flogo open" viewBox="0 0 380.49 217.85" role="img" aria-label="Doric Sithole"><use href="#logo-st-open"></use></svg>
       <p>Reveal. Refine. Radiate.</p>
-      <a class="btn" href="#book">Book Doric to Speak</a>
+      <a class="btn" href="#booking">Book Doric to Speak</a>
     </div>
   </div>
 </section>
@@ -753,7 +846,7 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
         <figure class="wv"><video id="watch-2" controls playsinline preload="none" poster="story-2.webp" width="540" height="960" aria-label="Doric Sithole video story, 43 seconds"><source src="doric-story-2.mp4" type="video/mp4"></video><figcaption><b>Video story</b><span>0:43</span></figcaption></figure>
       </div>
     </div>
-    <div class="head">
+    <div class="head" id="booking">
       <div>
         <p class="kicker">Book Doric</p>
         <h2 class="big"><span>Your life carries purpose.</span> <span>Your voice carries influence.</span> <span>Your leadership carries impact.</span></h2>
@@ -811,6 +904,44 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
   if (navEl && xpS && 'IntersectionObserver' in window) new IntersectionObserver(function (en) { navEl.classList.toggle('solid', en[0].isIntersecting); }, { rootMargin: '0px 0px -90% 0px' }).observe(xpS);
 })();
 (function () {
+  // the menu: a full-screen list on phones and tablets
+  var bar = document.querySelector('.nav'), menu = document.getElementById('menu'), mb = document.querySelector('.mb'), links = [].slice.call(menu.querySelectorAll('a'));
+  function set(open, back) {
+    bar.classList.toggle('open', open); mb.setAttribute('aria-expanded', String(open)); mb.querySelector('span').textContent = open ? 'Close' : 'Menu';
+    if (open) { var cur = links[0];
+      links.forEach(function (a) { a.removeAttribute('aria-current'); var el = document.querySelector(a.getAttribute('href')); if (el && el.getBoundingClientRect().top < innerHeight / 2) cur = a; });
+      cur.setAttribute('aria-current', 'location'); menu.scrollTop = 0; }
+    else if (back) mb.focus();
+  }
+  mb.addEventListener('click', function () { set(!bar.classList.contains('open')); });
+  bar.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) set(false, true); });
+  // the page behind stays still while the list is open
+  menu.addEventListener('touchmove', function (e) { if (bar.classList.contains('open') && menu.scrollHeight <= menu.clientHeight) e.preventDefault(); }, { passive: false });
+  // the 3D switch lives in the bar on wide screens and at the foot of the list on small ones
+  var mo = document.querySelector('.mo'), book = bar.querySelector(':scope > .btn'), small = matchMedia('(max-width:1060px)');
+  function seat() { if (small.matches) menu.appendChild(mo); else { bar.insertBefore(mo, book); set(false); } }
+  small.addEventListener('change', seat); seat();
+
+  // the timeline: previous / next buttons and the count
+  var track = document.querySelector('.track'), items = [].slice.call(track.querySelectorAll('.mi')), b = document.querySelectorAll('.tk-ctl button'), num = document.querySelector('.tk-n'), at = 0;
+  function near() { var mid = track.getBoundingClientRect().left + track.clientWidth / 2, best = 0, bd = 1e9;
+    if (track.scrollLeft < 8) return 0; if (track.scrollLeft > track.scrollWidth - track.clientWidth - 8) return items.length - 1;
+    items.forEach(function (it, i) { var r = it.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } }); return best; }
+  function show() { at = near(); num.textContent = ' \u00b7 ' + (at + 1) + ' of ' + items.length; b[0].disabled = at === 0; b[1].disabled = at === items.length - 1; }
+  // the buttons slide the track themselves (snapping is off meanwhile, so the two don't fight); quick taps add up
+  var goal = null, raf = 0;
+  function stop() { cancelAnimationFrame(raf); goal = null; track.style.scrollSnapType = ''; }
+  function step(d) { goal = Math.max(0, Math.min(items.length - 1, (goal === null ? at : goal) + d));
+    var r = items[goal].getBoundingClientRect(), t = track.getBoundingClientRect(), from = track.scrollLeft, t0 = performance.now(), ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 420,
+      to = goal === 0 ? 0 : Math.max(0, Math.min(track.scrollWidth - track.clientWidth, from + r.left + r.width / 2 - t.left - t.width / 2));
+    cancelAnimationFrame(raf); track.style.scrollSnapType = 'none';
+    (function run() { var k = Math.min(1, (performance.now() - t0) / ms); track.scrollLeft = from + (to - from) * (1 - Math.pow(1 - k, 3)); if (k < 1) raf = requestAnimationFrame(run); else { stop(); show(); } })(); }
+  track.addEventListener('touchstart', stop, { passive: true }); track.addEventListener('wheel', stop, { passive: true });
+  b[0].addEventListener('click', function () { step(-1); }); b[1].addEventListener('click', function () { step(1); });
+  track.addEventListener('scroll', show, { passive: true }); show();
+})();
+(function () {
   var M = window.DS_MOTION, btn = document.querySelector('.mo'), tip = document.querySelector('.mo-tip');
   var msg = tip.querySelector('.mo-msg'), on = tip.querySelector('.mo-on'), x = tip.querySelector('.mo-x');
   var ids = ['story', 'who', 'framework', 'principles', 'expertise', 'ventures', 'milestones', 'proof', 'book', 'follow'], settled = false;
@@ -860,7 +991,7 @@ h3 sup,h2 sup{font-size:.42em;vertical-align:super;line-height:0;margin-left:2px
   [].forEach.call(document.querySelectorAll('.wlink'), function (a) {
     a.addEventListener('click', function (e) {
       var v = document.getElementById(a.getAttribute('href').slice(1)); if (!v) return;
-      e.preventDefault();
+      e.preventDefault(); document.documentElement.classList.remove('snap');
       v.scrollIntoView({ block: 'center' }); v.focus({ preventScroll: true });
       v.muted = false; var p = v.play(); if (p && p.catch) p.catch(function () {});
     });
@@ -958,8 +1089,9 @@ function start(renderer) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, .1, 60);
 
-  // background: a full-screen navy glow whose centre and tint follow the story
-  const bgU = { c0: { value: new THREE.Color('#1d3f78') }, c1: { value: new THREE.Color('#0c1c3a') }, c2: { value: new THREE.Color('#050d1c') },
+  // background: dark navy, only a little lighter behind the stone, so white text stays easy to read everywhere and the diamond is the
+  // brightest thing on the page. Its centre follows the story; each scene's tint is kept to a hint of colour.
+  const bgU = { c0: { value: new THREE.Color('#1a2a49') }, c1: { value: new THREE.Color('#101c34') }, c2: { value: new THREE.Color('#0a1120') },
     ctr: { value: new THREE.Vector2(.62, .53) }, tint: { value: new THREE.Color(0, 0, 0) } };
   const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: bgU, depthTest: false, depthWrite: false,
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
@@ -1225,11 +1357,17 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
   // ---- layout per screen shape (world units on the z = 0 plane) ----
   // H is the 3D layer's height; PH the height of a pinned scene. They differ only on phones: the layer is the screen with the
   // browser's bars hidden (so it never resizes as they come and go), a scene the screen with them showing (so no text hides under them)
+  const coarse = matchMedia('(pointer: coarse)').matches;
   let L = {}, W = 1, H = 1, PH = 1, travel = 0, bandTravel = 0, splitW = 0;
   const probe = (u) => { const d = document.createElement('div'); d.style.cssText = `position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:100vh;height:100${u}`; document.body.append(d); return d; };
   const lvhEl = probe('lvh'), svhEl = probe('svh');
   let s4shift = 0, s6shift = 0, s8shift = 0; // how far text moves to reach the right-hand side (0 on phones)
   const itemC = [];
+  // where each scene holds still with a step fully shown, as ranges of its progress
+  const RESTS = { [HERO]: [[0, .04], [.36, .5], [.84, 1]], [WHO]: [[0, .17], [.45, .55], [.83, 1]],
+    [FW]: [[0, .075], [.235, .3], [.457, .52], [.68, .742], [.9, 1]], [PRI]: [[0, .095], [.252, .313], [.469, .53], [.687, .748], [.904, 1]],
+    [VEN]: [[0, .17], [.45, .55], [.83, 1]], [PRO]: [[0, .14], [.34, .4], [.6, .68], [.9, 1]] };
+  const restY = (i, p) => M[i].top + p * Math.max(1, M[i].h - PH);
   const W2 = (px, py, d = L.camZ) => { const vh = 2 * d * TAN; return [(px / W - .5) * vh * W / H, (.5 - py / H) * vh]; };
   // render resolution; lowered a step at a time if the computer can't keep the frame rate up (see frame)
   let prCap = 2, prNow = 1;
@@ -1242,6 +1380,7 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
     camera.aspect = asp; camera.updateProjectionMatrix();
     const camZ = mob ? 9 : 7, vh = 2 * camZ * TAN, vw = vh * asp;
     L = { camZ, vh, vw, mob };
+    root.classList.toggle('sw7', mob || coarse);
     if (mob) { const s = Math.min(.95, vw * .34); Object.assign(L, { x0: 0, y0: vh * .17, rock: Math.min(.7, vw * .22), rx: 0, rs: s, ry: vh / 2 - vh * .31 + .3675 * s }); }
     else { const rs = Math.min(1.45, vh * .6 / 1.635, vw * .3 / 2); Object.assign(L, { x0: asp > 1.15 ? vw * .17 : 0, y0: 0, rock: .8, rx: asp > 1.15 ? vw * .19 : 0, rs, ry: .3675 * rs }); }
     // the newly cut gem during the second line: its size and where its girdle sits (on phones measure() fits it above the text)
@@ -1285,10 +1424,26 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
     linesFw = fwSteps.map((st) => [...st.querySelectorAll('.ln')]);
   }
 
+  // phones: one marker for every step of every scene, plus the start and end of the plain Expertise section and the start of booking.
+  // CSS scroll snapping stops on them; they sit in <main> because its sections may clip.
+  const mainEl = $('main'); let marks = [], snEls = [];
+  function placeMarks() {
+    marks = []; if (!L.mob) { snEls.forEach((e) => e.remove()); snEls = []; root.classList.remove('snap'); return; }
+    const add = (y, st) => marks.push({ y: Math.round(y), st });
+    for (const k in RESTS) { const r = RESTS[k]; r.forEach(([a, b], j) => add(restY(+k, j === 0 ? 0 : j === r.length - 1 ? 1 : (a + b) / 2), j === 0)); }
+    add(M[MIL].top, true); add(XP.top, true); add(XP.top + XP.h - PH, true); add(M[BOOK].top, true);
+    marks.sort((a, b) => a.y - b.y);
+    while (snEls.length < marks.length) { const e = document.createElement('i'); e.setAttribute('aria-hidden', 'true'); mainEl.append(e); snEls.push(e); }
+    const top = mainEl.getBoundingClientRect().top + scrollY;
+    marks.forEach((m, i) => { snEls[i].className = m.st ? 'sn st' : 'sn'; snEls[i].style.top = m.y - top + 'px'; });
+  }
+
   function measure() {
     // 7: one pixel of scroll moves the track about one pixel
+    // (on touch screens and phones it is swiped sideways by hand instead, and the section is one screen tall)
+    const sw7 = L.mob || coarse;
     track.style.transform = 'none'; items.forEach((it) => (it.style.transform = 'none'));
-    travel = Math.max(0, track.scrollWidth - W);
+    travel = sw7 ? 0 : Math.max(0, track.scrollWidth - W);
     secs[MIL].style.height = Math.round(travel * 1.1 + PH) + 'px';
     items.forEach((it, i) => (itemC[i] = it.offsetLeft + it.offsetWidth / 2 - W / 2));
     band.style.transform = 'none';
@@ -1320,17 +1475,21 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
       const fs = fit(fwTxt.offsetTop, GH, Math.min(.85, L.vw * .3));
       L.fw.fit = [fit(fwHead.offsetTop, GH, Math.min(.85, L.vw * .3)), fs, fs, fs, fit(fwVerse.offsetTop, GH, Math.min(1, L.vw * .38))];
       // 8: between the heading and the quotes
+      // (the quotes move up when the longest one would reach the next-section button)
+      const tall = Math.max(...quotes.map((q) => q.offsetHeight)), kb = s8k.offsetTop + s8k.offsetHeight;
+      qbox.style.top = Math.round(Math.max(kb + 60, Math.min(PH * .47, PH - 84 - tall))) + 'px';
       const f8 = fit(qbox.offsetTop, GH, Math.min(.5, L.vw * .17), s8k.offsetTop + s8k.offsetHeight + 10, 22); L.s8.y = f8.y + .3675 * f8.s; L.s8.s = f8.s;
       // 6: each venture's clip or logo
       const pt = nb + 12, pb = s6txt.offsetTop - 22;
       plates.forEach((pl) => { pl.style.width = ''; let h = pl.offsetHeight; if (h > pb - pt) { pl.style.width = (pl.offsetWidth * (pb - pt) / h).toFixed(1) + 'px'; h = pl.offsetHeight; }
         pl.style.top = Math.max(pt + h / 2, pb - h / 2).toFixed(1) + 'px'; });
-    } else plates.forEach((pl) => { pl.style.width = pl.style.top = ''; });
+    } else { qbox.style.top = ''; plates.forEach((pl) => { pl.style.width = pl.style.top = ''; }); }
     fwShift = L.mob ? 0 : Math.max(0, fwTxt.clientWidth - fwSteps[0].offsetWidth);
     { const r = xpEl.getBoundingClientRect(); XP.top = r.top + scrollY; XP.h = r.height; }
     s6shift = L.mob ? 0 : Math.max(0, W - 2 * s6txt.offsetLeft - s6txt.offsetWidth);
     s8shift = L.mob ? 0 : Math.max(0, qbox.clientWidth - quotes[0].offsetWidth);
     secs.forEach((s, i) => { const r = s.getBoundingClientRect(); M[i].top = r.top + scrollY; M[i].h = r.height; });
+    placeMarks();
   }
   function resize() { layout(); splitLines(); measure(); }
   // on phones the browser's bars sliding in and out change only the height: nothing needs redoing then
@@ -1340,7 +1499,7 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
   addEventListener('load', measure);
 
   // scene 6 buttons jump to each venture's stretch of the scroll
-  vtabs.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: M[VEN].top + (M[VEN].h - PH) * clamp((i + .4) / 2.6), behavior: 'smooth' })));
+  vtabs.forEach((b, i) => b.addEventListener('click', () => { root.classList.remove('snap'); scrollTo({ top: Math.round(M[VEN].top + (M[VEN].h - PH) * (L.mob ? i / 2 : clamp((i + .4) / 2.6))), behavior: 'smooth' }); }));
   let mx = 0, my = 0, tmx = 0, tmy = 0;
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { tmx = e.clientX / W * 2 - 1; tmy = e.clientY / H * 2 - 1; } }, { passive: true });
 
@@ -1359,16 +1518,21 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
   // any other scroll (keyboard, scrollbar, a link) takes over from the glide
   addEventListener('scroll', () => { if (glide.busy && Math.abs(scrollY - glide.y) > 4) glide.busy = false; if (!glide.busy) glide.y = glide.to = scrollY; }, { passive: true });
 
+  // Links to a section (menu, buttons, next-section button) go straight there with a quick fade, instead of racing through the scenes between
+  const goTo = (el, hash) => { root.classList.remove('snap'); glide.busy = false; root.classList.add('jump');
+    setTimeout(() => { const m = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      const y = Math.round(el.getBoundingClientRect().top + scrollY - m), at = marks.find((k) => Math.abs(k.y - y) < 90);
+      scrollTo(0, at ? at.y : y); sy = glide.y = glide.to = lastSY = scrollY; sDir = 0; tY0 = null;
+      if (!el.hasAttribute('tabindex')) el.tabIndex = -1; el.focus({ preventScroll: true });
+      try { history.replaceState(null, '', hash); } catch (e) {}
+      root.classList.remove('jump'); }, 190); };
+  document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const h = a.getAttribute('href'), el = h.length > 1 && document.querySelector(h); if (!el) return; e.preventDefault(); goTo(el, h); });
+
   // touch screens: when a swipe comes to rest part-way between two steps of a scene, glide on to the next step in the swipe's
   // direction (or from the end of one scene on to the start of the next), so one swipe moves one step. Plain sections scroll freely.
-  const coarse = matchMedia('(pointer: coarse)').matches;
-  // where each scene holds still with a step fully shown, as ranges of its progress
-  const RESTS = { [HERO]: [[0, .04], [.36, .5], [.84, 1]], [WHO]: [[0, .17], [.45, .55], [.83, 1]],
-    [FW]: [[0, .075], [.235, .3], [.457, .52], [.68, .742], [.9, 1]], [PRI]: [[0, .095], [.252, .313], [.469, .53], [.687, .748], [.904, 1]],
-    [VEN]: [[0, .17], [.45, .55], [.83, 1]], [PRO]: [[0, .14], [.34, .4], [.6, .68], [.9, 1]] };
   // scenes that hand straight on to the next
   const LINKED = [[HERO, WHO], [WHO, FW], [FW, PRI], [MIL, PRO]];
-  const restY = (i, p) => M[i].top + p * Math.max(1, M[i].h - PH);
   const settleTarget = (y, dir) => {
     if (!dir) return null;
     for (const k in RESTS) { const i = +k, a = M[i].top, b = a + M[i].h - PH; if (y < a - 1 || y > b + 1) continue;
@@ -1381,14 +1545,37 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
     return null; };
   let touching = false, lastSY = scrollY, sDir = 0, settleT = 0, tY0 = null;
   // the swipe's direction: from where the page was when the finger went down (scroll steps only if there was no touch)
-  const settle = () => { if (touching || glide.busy) return; const y = scrollY, dir = tY0 !== null && Math.abs(y - tY0) > 2 ? Math.sign(y - tY0) : sDir;
+  // phones: the browser's own snapping does the stopping (see placeMarks). It is only on while the page rests on a marker of a pinned scene;
+  // the plain sections scroll freely. A free swipe that ends inside a pinned scene glides on to its next marker, and snapping comes back on.
+  const SNAP = CSS.supports('scroll-snap-stop', 'always');
+  const freeAt = (y) => (y >= XP.top - 2 && y <= XP.top + XP.h - PH + 2) || y >= M[BOOK].top - 2;
+  const markTarget = (y, dir, moved) => { if (freeAt(y) || !marks.length) return null;
+    const nearest = marks.reduce((a, b) => (Math.abs(b.y - y) < Math.abs(a.y - y) ? b : a)).y;
+    if (Math.abs(nearest - y) <= 2 || !dir || moved < PH * .06) return nearest;
+    // a swipe that began on a marker always moves on; otherwise a step that is already fully shown is kept
+    if (tY0 === null || !marks.some((m) => Math.abs(m.y - tY0) <= 3)) for (const k in RESTS) if (RESTS[k].some(([a, b]) => y >= restY(+k, a) && y <= restY(+k, b))) return nearest;
+    if (dir > 0) { const n = marks.find((m) => m.y > y); return n ? n.y : null; }
+    const p = [...marks].reverse().find((m) => m.y < y); return p ? p.y : null; };
+  const settle = () => { if (touching || glide.busy) return; const y = scrollY, moved = tY0 === null ? 1e4 : Math.abs(y - tY0), dir = tY0 !== null && moved > 2 ? Math.sign(y - tY0) : sDir;
+    if (L.mob) { const on = root.classList.contains('snap'); if (freeAt(y)) { root.classList.remove('snap'); tY0 = null; return; } if (on) { tY0 = null; return; }
+      const m = markTarget(y, dir, moved); tY0 = null; if (m === null) return;
+      if (Math.abs(m - y) <= 2) { if (SNAP) root.classList.add('snap'); } else { glide.y = y; glide.to = m; glide.busy = true; }
+      return; }
     tY0 = null; const t = settleTarget(y, dir);
     if (t !== null && Math.abs(t - y) > 3) { glide.y = y; glide.to = t; glide.busy = true; } };
   if (coarse) {
-    const arm = () => { clearTimeout(settleT); settleT = setTimeout(settle, 160); };
-    addEventListener('touchstart', () => { touching = true; clearTimeout(settleT); glide.busy = false; tY0 = scrollY; }, { passive: true });
+    const arm = () => { clearTimeout(settleT); settleT = setTimeout(settle, 140); };
+    let fy = 0, ft = 0, fv = 0; // the finger: last height, time and speed (pixels per millisecond)
+    addEventListener('touchstart', (e) => { touching = true; clearTimeout(settleT); glide.busy = false; tY0 = scrollY; if (freeAt(tY0)) root.classList.remove('snap');
+      fy = e.touches[0].clientY; ft = e.timeStamp; fv = 0; }, { passive: true });
+    addEventListener('touchmove', (e) => { const y = e.touches[0].clientY, dt = e.timeStamp - ft; if (dt > 0) fv = fv * .4 + Math.abs(y - fy) / dt * .6; fy = y; ft = e.timeStamp; }, { passive: true });
+    // typing or a screen reader may bring any part of the page into view: never hold it back
+    addEventListener('focusin', () => root.classList.remove('snap'));
+    arm();
     const up = () => { touching = false; arm(); };
-    addEventListener('touchend', up, { passive: true }); addEventListener('touchcancel', up, { passive: true });
+    // a slow swipe has no momentum, and the browser would spring back to where it began: carry it on to the next step instead
+    addEventListener('touchend', (e) => { if (e.touches.length) return; up();
+      if (L.mob && tY0 !== null && !freeAt(tY0) && Math.abs(scrollY - tY0) >= PH * .06 && (fv < .35 || e.timeStamp - ft > 80)) { root.classList.remove('snap'); clearTimeout(settleT); settle(); } }, { passive: true }); addEventListener('touchcancel', up, { passive: true });
     addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastSY) > .5) sDir = Math.sign(y - lastSY); lastSY = y; if (!glide.busy) arm(); }, { passive: true });
   }
 
@@ -1465,14 +1652,22 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
   const onScr = (i) => S[i].pin < H && S[i].pin > -H;
   let sy = scrollY, last = performance.now(), T = 0, first = true, fAcc = 0, fN = 0;
 
+  // the next-section button names the section after the one on screen, and leaves once the booking part is reached
+  const nx = $('.nx'), nxB = nx.querySelector('b'); let nxAt = -1;
+  const NX = [['who', 'About Doric'], ['framework', 'The Framework'], ['principles', 'Five facets'], ['expertise', 'Expertise'], ['ventures', 'Her ventures'], ['milestones', 'Her story so far'], ['proof', 'Testimonials'], ['watch', 'Hear Doric speak']];
+  const nxTop = (i) => (NX[i][0] === 'expertise' ? XP.top : M[[WHO, FW, PRI, 0, VEN, MIL, PRO, BOOK][i]].top);
+  const nextBtn = (y) => { let i = 0; while (i < NX.length && nxTop(i) <= y + PH * .5) i++;
+    if (i === nxAt) return; nxAt = i; nx.classList.toggle('off', i >= NX.length); if (i < NX.length) { nx.setAttribute('href', '#' + NX[i][0]); nxB.textContent = NX[i][1]; } };
+
   function frame(now) {
     const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; T += dt;
     if (glide.busy) {
       glide.y += (glide.to - glide.y) * (1 - Math.exp(-dt * 9));
-      if (Math.abs(glide.to - glide.y) < .5) { glide.y = glide.to; glide.busy = false; }
+      if (Math.abs(glide.to - glide.y) < .5) { glide.y = glide.to; glide.busy = false; if (coarse) { clearTimeout(settleT); settleT = setTimeout(settle, 140); } }
       scrollTo(0, glide.y);
     }
-    const y = scrollY; sy += (y - sy) * (1 - Math.exp(-dt * (coarse ? 14 : 8))); if (Math.abs(y - sy) < .5) sy = y;
+    const y = scrollY; sy += (y - sy) * (1 - Math.exp(-dt * (coarse && !L.mob ? 14 : 9))); if (Math.abs(y - sy) < .5) sy = y;
+    if (L.mob) nextBtn(y);
     // below about 48 frames a second over two seconds of drawing, render at a slightly lower resolution
     if (M[BOOK].top - y > 0 && raw < .25) { fAcc += raw; fN++;
       if (fAcc > 2) { if (fAcc / fN > 1 / 48 && prNow > 1) { prCap = Math.max(1, prNow - .25); setRes(); } fAcc = fN = 0; } }
@@ -1497,7 +1692,7 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
     dU.gain.value = GAIN * (P.env > 1.8 ? 1.8 + (P.env - 1.8) * .35 : P.env); bloom.strength = P.bloom;
     twinkles.forEach((s) => { const f = Math.max(0, Math.sin(T * s.userData.sp + s.userData.ph)) ** 14; s.material.opacity = P.tw * f; s.scale.setScalar(.12 + .3 * f); });
     streak.material.opacity = P.fl * (.6 + .4 * Math.sin(T * 1.1) ** 2);
-    bgU.ctr.value.set(P.bx, P.by); bgU.tint.value.setRGB(P.tr * P.ta, P.tg * P.ta, P.tb * P.ta);
+    bgU.ctr.value.set(P.bx, P.by); bgU.tint.value.setRGB(P.tr * P.ta, P.tg * P.ta, P.tb * P.ta).multiplyScalar(.12);
     key.color.copy(keyCool).lerp(keyWarm, P.warm);
     dust.material.opacity = P.dust; dust.rotation.y += dt * .02;
 
@@ -1578,7 +1773,12 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
       } }
 
     // 7: vertical scroll drives the timeline sideways; deeper layers drift slower
-    if (onScr(MIL)) {
+    if (onScr(MIL) && (L.mob || coarse)) {
+      // swiped by hand: only the client logos move by themselves, drifting slowly to and fro
+      band.style.transform = `translate3d(${(-(.5 - .5 * Math.cos(T * .16)) * bandTravel).toFixed(1)}px,0,0)`;
+      s7head.style.opacity = L.mob ? 1 : (1 - seg(track.scrollLeft / Math.max(1, track.scrollWidth - W), .02, .12)).toFixed(3);
+      dust.position.x += (-3 * track.scrollLeft / Math.max(1, track.scrollWidth - W) - dust.position.x) * Math.min(1, dt * 4);
+    } else if (onScr(MIL)) {
       const pm = S[MIL].prog, t = pm * travel;
       track.style.transform = `translate3d(${(-t).toFixed(1)}px,0,0)`;
       items.forEach((it, i) => { const d = +it.dataset.d; if (!d) return;
@@ -1586,7 +1786,7 @@ float fbm(vec3 p){ float s = 0.0, a = .5; for (int i = 0; i < 4; i++) { s += a *
       s7head.style.opacity = (1 - seg(pm, .02, .12)).toFixed(3);
       band.style.transform = `translate3d(${(-pm * bandTravel).toFixed(1)}px,0,0)`;
     }
-    dust.position.x = -S[MIL].prog * 3;
+    if (!(L.mob || coarse)) dust.position.x = -S[MIL].prog * 3;
 
     // 8: quotes rise like sparks, then the gem settles into her logo
     { const wp = Wt[PRO]; sparks.visible = wp > .01; sparks.material.opacity = .75 * wp;
